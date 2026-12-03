@@ -1,0 +1,103 @@
+{
+  "name": "Jaswanth Dangeti",
+  "fullName": "Jaswanth Sri Sai Venkat Dangeti",
+  "headline": "Full stack and AI engineer",
+  "contact": [
+    { "text": "Visakhapatnam, India" },
+    { "text": "+91 85009 23656", "href": "tel:+918500923656" },
+    { "text": "jaswanthsrisai0011@gmail.com", "href": "mailto:jaswanthsrisai0011@gmail.com" },
+    { "text": "github.com/jassu-Workspace", "href": "https://github.com/jassu-Workspace" },
+    { "text": "linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243", "href": "https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/" }
+  ],
+  "intro": "I build web apps and put AI inside them. Most of my work is in Python and TypeScript. I study Electronics and Computer Engineering, I work at Indus Network, and I send fixes to open source projects I use.",
+  "sections": [
+    {
+      "title": "Open source",
+      "entries": [
+        {
+          "name": "PhoneBox",
+          "note": "turns an old Android phone into a desk panel, 11k stars",
+          "href": "https://github.com/ersinkoc/phonebox/pulls?q=author%3Ajassu-Workspace",
+          "points": [
+            "Four changes shipped: a Glass look, better synced lyrics, PC audio output choice, and local quota reset times.",
+            "Two merged directly. The maintainer finished the other two with my commits. One more is in review."
+          ]
+        },
+        {
+          "name": "Recordly",
+          "note": "open source screen recorder, 37k stars, 3 pull requests in review",
+          "href": "https://github.com/webadderallorg/Recordly/pulls?q=author%3Ajassu-Workspace",
+          "points": [
+            "Wrote a discard and record again button, a keyboard shortcut for export, and backgrounds matched to the current video frame, with unit tests."
+          ]
+        },
+        {
+          "name": "redis-py",
+          "note": "Redis client for Python, 13k stars, pull request in review",
+          "href": "https://github.com/redis/redis-py/pull/4718",
+          "points": ["Changed the pub/sub worker so stopping its thread no longer waits out a long sleep time."]
+        }
+      ]
+    },
+    {
+      "title": "Work",
+      "entries": [
+        {
+          "name": "Full Stack Engineer, Indus Network LLC",
+          "note": "remote, started as an intern",
+          "date": "Nov 2024 – now",
+          "points": [
+            "Built the ID and driving licence check for Komute.org with face matching and OCR. It cut manual review by 42%.",
+            "Cropped the face on our own server first, so the cloud model never sees the licence number.",
+            "Added signed, time limited requests so an uploaded photo can't be replayed.",
+            "Wrote command line and web tools the team uses to check service health and run regression tests."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "entries": [
+        {
+          "name": "Browser agent that keeps private data on the device",
+          "note": "Smart India Hackathon, ISRO problem 26171",
+          "points": [
+            "A Chrome extension that reads the page, hides personal data and faces, then sends only the masked copy to a cloud model.",
+            "Runs YOLOv8n and OCR in the browser with ONNX Runtime Web."
+          ]
+        },
+        {
+          "name": "EduAnswer AI",
+          "note": "FastAPI, Celery, Redis, pgvector, React",
+          "points": ["Writes exam answer keys. It searches by keyword and by meaning, then a second agent checks each claim."]
+        },
+        {
+          "name": "Horizon AI",
+          "note": "React, Supabase, FAISS",
+          "href": "https://horizon-ai-v2.vercel.app/",
+          "points": ["Reads a student's resume and builds a 10 week study plan. I'm now turning it into a startup."]
+        },
+        {
+          "name": "AuthentiTrace",
+          "note": "FastAPI, Next.js, SQLite",
+          "points": ["Scores whether an image or video was tampered with and logs every result in a hash chain."]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    ["Languages", "Python, TypeScript, JavaScript, SQL, C"],
+    ["Web", "FastAPI, Node.js, Hono, React, Next.js, Tailwind CSS"],
+    ["AI", "ONNX Runtime Web, YOLOv8, MediaPipe, PaddleOCR, FAISS, pgvector, Gemini, Ollama"],
+    ["Data and tools", "PostgreSQL, Redis, Celery, Supabase, Docker, Git, GitHub Actions, Pytest"]
+  ],
+  "education": {
+    "name": "Vignan's Institute of Information Technology, Visakhapatnam",
+    "note": "B.Tech, Electronics and Computer Engineering",
+    "date": "expected May 2028"
+  },
+  "awards": [
+    "Smart India Hackathon 2025 finalist.",
+    "AICTE IDE Bootcamp certificate of appreciation for our idea pitch, among 72 teams from 10+ states."
+  ]
+}

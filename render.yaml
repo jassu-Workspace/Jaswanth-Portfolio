@@ -1,11 +1,13 @@
 services:
   - type: web
     name: portfolio
-    runtime: node
-    plan: free
+    runtime: static
     buildCommand: npm install && npm run build
-    startCommand: npm run start
-    healthCheckPath: /health
+    staticPublishPath: ./out
     envVars:
       - key: NODE_VERSION
         value: 20
+    headers:
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
