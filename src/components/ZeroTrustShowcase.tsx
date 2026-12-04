@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { useIntroDone } from "@/components/hooks/useIntroDone";
 import {
   Satellite,
   ShieldCheck,
@@ -11,15 +13,11 @@ import {
   Binary,
   Activity,
   Eye,
-  Lock,
   CheckCircle2,
-  ExternalLink,
-  ChevronRight,
   Layers,
   FileCheck,
   AlertTriangle,
   Flame,
-  ArrowRight,
   Terminal,
   Compass,
 } from "lucide-react";
@@ -27,6 +25,25 @@ import {
 export default function ZeroTrustShowcase() {
   const [activeTab, setActiveTab] = useState<"overview" | "architecture" | "pillars" | "benchmarks" | "isro">("overview");
   const [showCaseStudyModal, setShowCaseStudyModal] = useState(false);
+
+  const mounted = useIntroDone(); // The portal needs document, so wait for the client.
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!showCaseStudyModal) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowCaseStudyModal(false);
+    };
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      opener?.focus({ preventScroll: true });
+    };
+  }, [showCaseStudyModal]);
 
   const benchmarkStats = [
     { label: "Unified Test Suite", val: "515 / 515", sub: "100% Precision across all suites", icon: CheckCircle2, color: "text-[#2d5e83]" },
@@ -523,13 +540,19 @@ export default function ZeroTrustShowcase() {
       </div>
 
       {/* Full Technical Case Study Modal */}
+      {/* Portal to body: transformed cards would otherwise trap this fixed overlay. */}
+      {mounted && createPortal(
       <AnimatePresence>
         {showCaseStudyModal && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+            data-lenis-prevent
+            role="dialog"
+            aria-modal="true"
+            aria-label="Zero-Trust AI Web Agent case study"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
             onClick={() => setShowCaseStudyModal(false)}
           >
             <motion.div
@@ -552,6 +575,8 @@ export default function ZeroTrustShowcase() {
                   </p>
                 </div>
                 <button
+                  ref={closeRef}
+                  aria-label="Close case study"
                   onClick={() => setShowCaseStudyModal(false)}
                   className="rounded-full p-2 text-[#21405b]/60 hover:bg-[#21405b]/10 hover:text-[#12263a]"
                 >
@@ -619,7 +644,9 @@ export default function ZeroTrustShowcase() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </article>
   );
 }

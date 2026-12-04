@@ -1,10 +1,10 @@
 "use client";
-import { useRef, useEffect, Suspense, lazy, useState } from "react";
+import { useRef, Suspense, lazy } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Binoculars, Sparkles } from "lucide-react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, Binoculars, FileText, Sparkles } from "lucide-react";
 import SectionAmbient from "@/components/SectionAmbient";
 import { useScrollProgress } from "@/components/hooks/useScrollProgress";
+import { useIntroDone } from "@/components/hooks/useIntroDone";
 
 const HeroCanvas = lazy(() => import("./HeroCanvas"));
 
@@ -20,27 +20,25 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 34 },
+  hidden: { opacity: 0, y: 18 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const heroSignalRef = useRef<HTMLDivElement>(null);
-  const [lowQualityCanvas, setLowQualityCanvas] = useState(true);
-  const [introComplete, setIntroComplete] = useState(false);
-  const qualityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const introComplete = useIntroDone();
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const target = event.currentTarget;
     const rect = target.getBoundingClientRect();
     const x = event.clientX - (rect.left + rect.width / 2);
     const y = event.clientY - (rect.top + rect.height / 2);
-    target.style.setProperty("--hero-card-rotate-x", `-${(y / (rect.height / 2)) * 10}deg`);
+    target.style.setProperty("--hero-card-rotate-x", `${(-y / (rect.height / 2)) * 10}deg`);
     target.style.setProperty("--hero-card-rotate-y", `${(x / (rect.width / 2)) * 12}deg`);
   };
 
@@ -50,12 +48,6 @@ export default function HeroSection() {
     target.style.setProperty("--hero-card-rotate-x", "0deg");
     target.style.setProperty("--hero-card-rotate-y", "0deg");
   };
-
-  useEffect(() => {
-    const onIntroComplete = () => setIntroComplete(true);
-    window.addEventListener("intro:complete", onIntroComplete);
-    return () => window.removeEventListener("intro:complete", onIntroComplete);
-  }, []);
 
   useScrollProgress(sectionRef, {
     items: [
@@ -83,34 +75,20 @@ export default function HeroSection() {
     scrub: true,
   });
 
-  useEffect(() => {
-    if (!introComplete) return;
-
-    // Refresh ScrollTrigger after display:none is removed (parallax needs accurate dimensions)
-    ScrollTrigger.refresh();
-
-    // Brief low-quality window around the morph, then restore full quality.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLowQualityCanvas(true);
-    qualityTimerRef.current = setTimeout(() => setLowQualityCanvas(false), 700);
-    return () => {
-      if (qualityTimerRef.current) clearTimeout(qualityTimerRef.current);
-    };
-  }, [introComplete]);
-
   return (
     <motion.section
       id="hero"
       ref={sectionRef}
       className="site-section relative flex min-h-screen items-center overflow-hidden pt-20"
-      style={introComplete ? undefined : { display: "none" }}
     >
       <SectionAmbient />
 
       <div className="hero-parallax-bg absolute inset-0 z-0 opacity-80">
-        <Suspense fallback={null}>
-          <HeroCanvas lowQuality={lowQualityCanvas} />
-       </Suspense>
+        {introComplete && (
+          <Suspense fallback={null}>
+            <HeroCanvas />
+          </Suspense>
+        )}
      </div>
 
       <div className="hero-depth-layer absolute inset-0 z-[1] bg-gradient-to-b from-[#f6f2e7]/70 via-transparent to-[#ecdfc7]/88" />
@@ -131,7 +109,10 @@ export default function HeroSection() {
             >
               AI Systems | Full-Stack Product Engineering
            </motion.p>
+            {/* Remounts when the intro ends, which makes Framer morph the intro name into this one. */}
             <motion.h1
+              key={introComplete ? "landed" : "waiting"}
+              layoutId={introComplete ? "portfolio-name" : undefined}
               className="morph-name-shared text-depth-main mt-5 text-[clamp(3.2rem,10vw,7.5rem)] leading-[0.92] text-[#0e1d2b]"
               style={{ willChange: "transform, opacity" }}
               initial={{ opacity: 0, y: 18 }}
@@ -149,8 +130,7 @@ export default function HeroSection() {
            </motion.p>
 
             <motion.p className="section-copy max-w-[60ch]" variants={itemVariants}>
-              I build production-ready AI experiences from concept to deployment: thoughtful interfaces,
-              scalable architecture, and practical intelligence that actually ships.
+              📍 Visakhapatnam • Electronics and Computer Engineering student, building AI systems that actually ship. Last 2 years: ID verification at Komute (Python / FastAPI, cut manual review by 42%) and on-device vision for SIH PS 26171. I obsess over latency, clean errors, and boring reliability so features hold up in the wild.
            </motion.p>
 
             <motion.div className="mt-8 flex flex-wrap items-center gap-3" variants={itemVariants}>
@@ -177,6 +157,14 @@ export default function HeroSection() {
                 Explore Projects
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
              </a>
+              <a
+                href="/resume"
+                className="cta-secondary !border-[#2d5e83]/40 !bg-[#2d5e83]/10 !text-[#2d5e83] hover:!bg-[#2d5e83]/20"
+                title="View resume"
+              >
+                <FileText className="h-4 w-4 text-[#2d5e83]" aria-hidden="true" />
+                Resume
+             </a>
               <a href="#about" className="cta-secondary">
                 <Binoculars className="h-4 w-4" aria-hidden="true" />
                 About Me
@@ -197,13 +185,13 @@ export default function HeroSection() {
            </motion.div>
          </div>
 
-          <motion.div
+          <div
             ref={heroSignalRef}
             onPointerMove={handlePointerMove}
             onPointerLeave={resetHeroSignal}
             className="hero-signal relative"
-            variants={itemVariants}
           >
+           <motion.div variants={itemVariants}>
             <div className="map-card map-card-hover p-6 md:p-7">
               <div className="mb-5 flex items-center justify-between">
                 <p className="section-kicker !text-[0.62rem]">Navigation Brief</p>
@@ -211,11 +199,11 @@ export default function HeroSection() {
              </div>
 
               <h2 className="text-depth-soft text-[clamp(1.45rem,3.2vw,2.1rem)] leading-tight text-[#12263a]">
-                Horizon AI and beyond: human-centered systems with measurable impact.
+                Horizon AI. I am building it out as a startup.
              </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-[#21405b]/80">
-                Current route focuses on AI education tooling, health intelligence, and trustworthy document workflows.
+                Now: education, health, and verification.
              </p>
 
               <div className="mt-6 space-y-3 text-sm text-[#21405b]/86">
@@ -234,6 +222,7 @@ export default function HeroSection() {
              </div>
            </div>
          </motion.div>
+         </div>
        </div>
 
         <motion.div
@@ -252,3 +241,7 @@ export default function HeroSection() {
    </motion.section>
   );
 }
+
+
+
+
