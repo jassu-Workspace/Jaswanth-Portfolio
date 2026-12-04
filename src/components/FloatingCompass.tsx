@@ -1,7 +1,6 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { useIntroDone } from "@/components/hooks/useIntroDone";
 import { Compass, Navigation, Waves } from "lucide-react";
 
 const SHARED_MORPH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -15,10 +14,11 @@ const sections = [
 ];
 
 export default function FloatingCompass() {
-  const introComplete = useIntroDone();
-  const pctRef = useRef<HTMLSpanElement>(null);
-  const statusRef = useRef<HTMLParagraphElement>(null);
-  const dialRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState(sections[0].label);
+  const [rotation, setRotation] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [isScrewing, setIsScrewing] = useState(false);
+  const [introComplete, setIntroComplete] = useState(false);
 
   useEffect(() => {
     let rafId = 0;
@@ -31,15 +31,14 @@ export default function FloatingCompass() {
         const safeTotal = totalH <= 0 ? 1 : totalH;
         const ratio = Math.min(Math.max(scrollPos / safeTotal, 0), 1);
 
-        if (dialRef.current) {
-          dialRef.current.style.transform = `rotate(${ratio * 1080}deg)`;
-        }
+        setRotation(ratio * 1080);
+        setProgress(ratio);
 
-        const idx = Math.min(Math.floor(ratio * sections.length), sections.length - 1);
-        // Write straight to the DOM: no React re-render while scrolling.
-        if (pctRef.current) pctRef.current.textContent = `${Math.round(ratio * 100)}%`;
-        if (statusRef.current) statusRef.current.textContent = sections[idx].label;
-
+        const idx = Math.min(
+          Math.floor(ratio * sections.length),
+          sections.length - 1
+        );
+        setStatus(sections[idx]?.label ?? sections[0].label);
         rafId = 0;
       });
     };
@@ -52,7 +51,20 @@ export default function FloatingCompass() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [introComplete]);
+  }, []);
+
+  useEffect(() => {
+    const onIntroComplete = () => setIntroComplete(true);
+    window.addEventListener("intro:complete", onIntroComplete);
+    return () => window.removeEventListener("intro:complete", onIntroComplete);
+  }, []);
+
+  useEffect(() => {
+    if (!isScrewing) return;
+
+    const timeout = window.setTimeout(() => setIsScrewing(false), 1000);
+    return () => window.clearTimeout(timeout);
+  }, [isScrewing]);
 
   return (
     <aside
@@ -62,12 +74,10 @@ export default function FloatingCompass() {
       <div className="float-slow map-card map-card-hover w-[196px] p-4">
         <div className="mb-3 flex items-center justify-between">
           <p className="fan-mark">Vivre Signal</p>
-          <span ref={pctRef} className="chip !min-h-0 !px-2 !py-1 text-[10px]">0%</span>
+          <span className="chip !min-h-0 !px-2 !py-1 text-[10px]">{Math.round(progress * 100)}%</span>
         </div>
 
         <motion.div
-          key={introComplete ? "landed" : "waiting"}
-          layoutId={introComplete ? "vivre-signal-dial" : undefined}
           className="relative mx-auto flex h-24 w-24 items-center justify-center"
           style={{ willChange: "transform, opacity" }}
           transition={{
@@ -77,12 +87,13 @@ export default function FloatingCompass() {
         >
           <div className="compass-ring-anim absolute inset-0 rounded-full border border-dashed border-[#3f769d]/45" />
           <div className="absolute inset-2 rounded-full border border-[#21405b]/25" />
-          <div
-            ref={dialRef}
-            className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[#21405b]/20 bg-white/65 will-change-transform"
+          <motion.div
+            className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[#21405b]/20 bg-white/65"
+            animate={{ rotate: rotation }}
             style={{ transformOrigin: "center center" }}
+            transition={{ duration: 0.6, ease: SHARED_MORPH_EASE }}
           >
-            <div className={`compass-dial-rotor`} aria-hidden="true">
+            <div className={`compass-dial-rotor ${isScrewing ? "compass-screw-active" : ""}`} aria-hidden="true">
               <div className="absolute inset-0 text-[8px] font-semibold text-[#21405b]/75">
                 <span className="absolute left-1/2 top-1 -translate-x-1/2">N</span>
                 <span className="absolute bottom-1 left-1/2 -translate-x-1/2">S</span>
@@ -91,7 +102,7 @@ export default function FloatingCompass() {
               </div>
               <div className="h-9 w-[2px] rounded-full bg-gradient-to-b from-[#12263a] via-[#3f769d] to-[#c39a4a]" />
             </div>
-          </div>
+          </motion.div>
 
           <div className="absolute -right-3 bottom-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#21405b]/25 bg-[#f6f2e7]">
             <Compass className="h-3.5 w-3.5 text-[#2d5e83]" aria-hidden="true" />
@@ -100,7 +111,7 @@ export default function FloatingCompass() {
 
         <div className="text-center">
           <p className="section-kicker mt-3 !text-[9px] !tracking-[0.34em]">Current Zone</p>
-          <p ref={statusRef} className="mt-1 text-sm font-semibold text-[#12263a]">{sections[0].label}</p>
+          <p className="mt-1 text-sm font-semibold text-[#12263a]">{status}</p>
           <p className="mt-1 text-[11px] text-[#21405b]/70">Log Pose calibrated for smooth waters</p>
         </div>
 

@@ -1,47 +1,40 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Compass, Sparkles, Waves } from "lucide-react";
-import { finishIntro, useIntroDone } from "@/components/hooks/useIntroDone";
 
-const INTRO_DURATION_MS = 2000;
-const REDUCED_INTRO_DURATION_MS = 600;
-const SEEN_KEY = "intro-seen";
+const INTRO_DURATION_MS = 5000;
+const REDUCED_INTRO_DURATION_MS = 1400;
 const SHARED_MORPH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function IntroOverlay() {
   const reduceMotion = useReducedMotion();
-  const isVisible = !useIntroDone();
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    if (!isVisible) return;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {
-      // Storage can be blocked; then the intro simply plays.
-    }
-    // Plays once per browser session.
-    const duration = seen ? 0 : reduceMotion ? REDUCED_INTRO_DURATION_MS : INTRO_DURATION_MS;
-    const timeout = window.setTimeout(finishIntro, duration);
+    // Hide overlay and dispatch intro complete event on timer
+    const duration = reduceMotion ? REDUCED_INTRO_DURATION_MS : INTRO_DURATION_MS;
+    const timeout = window.setTimeout(() => {
+      setIsVisible(false);
+      // Remove scroll lock immediately so user can scroll during exit animation
+      document.body.style.overflow = "";
+      window.dispatchEvent(new Event("intro:complete"));
+    }, duration);
 
+    // Prevent body scroll while intro is visible
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
       window.clearTimeout(timeout);
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {}
     };
-  }, [isVisible, reduceMotion]);
+  }, [reduceMotion]);
 
   return (
     <AnimatePresence mode="wait">
       {isVisible ? (
         <motion.div
           className="intro-overlay"
-          data-lenis-prevent
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{
@@ -63,7 +56,6 @@ export default function IntroOverlay() {
             className="intro-content"
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -18, scale: 0.985 }}
             transition={{ duration: reduceMotion ? 0.25 : 0.72, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="intro-ring" aria-hidden="true">
@@ -75,7 +67,7 @@ export default function IntroOverlay() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduceMotion ? 0.2 : 0.5, delay: reduceMotion ? 0 : 0.08 }}
             >
-              Jaswanth portfolio
+              Welcome to the Jaswanth Portfolio Site
             </motion.p>
 
             <motion.p
@@ -84,7 +76,7 @@ export default function IntroOverlay() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduceMotion ? 0.2 : 0.45, delay: reduceMotion ? 0 : 0.15 }}
             >
-              I build AI and full-stack products from Visakhapatnam.
+              A curated experience in intelligent systems, product depth, and modern engineering craft.
             </motion.p>
 
             <motion.div
@@ -119,12 +111,11 @@ export default function IntroOverlay() {
             </motion.div>
 
             <motion.h1
-              layoutId="portfolio-name"
               className="intro-title morph-name-shared"
               style={{ willChange: "transform, opacity" }}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12, transition: { duration: 0.35 } }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
               transition={{
                 duration: reduceMotion ? 0.2 : 0.6,
                 delay: reduceMotion ? 0 : 0.24,
@@ -154,7 +145,7 @@ export default function IntroOverlay() {
               exit={{ opacity: 0, transition: { duration: 0.2 } }}
               transition={{ duration: reduceMotion ? 0.2 : 0.45, delay: reduceMotion ? 0 : 0.43 }}
             >
-              Scroll for projects. Resume is on the next page.
+              Explore startup-ready execution, interface storytelling, and robust AI-driven delivery across real products.
             </motion.p>
 
             <motion.div
@@ -169,7 +160,7 @@ export default function IntroOverlay() {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{
-                  duration: reduceMotion ? 0.35 : 1.3,
+                  duration: reduceMotion ? 0.35 : 1.7,
                   ease: reduceMotion ? "easeOut" : [0.65, 0, 0.35, 1],
                   delay: reduceMotion ? 0 : 0.42,
                 }}
@@ -185,11 +176,11 @@ export default function IntroOverlay() {
             >
               <span className="intro-badge">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Visakhapatnam
+                Light Theme Experience
               </span>
               <span className="intro-badge">
                 <Waves className="h-3.5 w-3.5" aria-hidden="true" />
-                SIH 2025 finalist
+                Motion Calibrated
               </span>
               <motion.span
                 className="intro-badge"
@@ -211,7 +202,11 @@ export default function IntroOverlay() {
           <motion.button
             type="button"
             className="intro-skip"
-            onClick={finishIntro}
+            onClick={() => {
+              setIsVisible(false);
+              document.body.style.overflow = "";
+              window.dispatchEvent(new Event("intro:complete"));
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2, delay: reduceMotion ? 0 : 0.45 }}

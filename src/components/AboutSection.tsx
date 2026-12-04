@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import SectionAmbient from "@/components/SectionAmbient";
-import { ArrowUpRight, BrainCircuit, Code2, FileText, Handshake, Link2, Mail, PhoneCall, Rocket, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BrainCircuit, Code2, Handshake, Link2, Mail, PhoneCall, Rocket, ShieldCheck } from "lucide-react";
 
 const traits = [
   {
@@ -35,7 +35,7 @@ const socials = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/",
+    href: "https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-639aa9348/",
     icon: Link2,
   },
 ];
@@ -79,12 +79,13 @@ export default function AboutSection() {
                 </div>
                 <div>
                   <p className="text-lg font-semibold text-[#12263a]">Jaswanth</p>
-                  <p className="text-sm text-[#21405b]/72">Electronics and Computer Engineering student, AI and full-stack developer</p>
+                  <p className="text-sm text-[#21405b]/72">AI Systems and Full-Stack Product Engineer</p>
                 </div>
               </div>
 
               <p className="text-base leading-relaxed text-[#21405b]/84">
-                I build software that ships and holds up, with care for the interface and practical AI capability.
+                I focus on building software that is both ambitious and dependable, combining thoughtful interaction design
+                with practical AI capability.
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-[#21405b]/82">
@@ -118,16 +119,6 @@ export default function AboutSection() {
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ))}
-
-                <a
-                  href="/resume"
-                  className="legend-link inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#2d5e83]/30 bg-[#2d5e83]/10 px-4 py-2 text-sm font-semibold text-[#2d5e83] hover:bg-[#2d5e83]/20 transition"
-                  title="View resume"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  View Resume
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
 
                 <a href={`mailto:${CONTACT_EMAIL}`} className="cta-primary">
                   Let&apos;s Collaborate
@@ -197,4 +188,3 @@ export default function AboutSection() {
     </section>
   );
 }
-

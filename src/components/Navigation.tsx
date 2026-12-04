@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Compass, FileText, Mail, Menu, X } from "lucide-react";
+import { Compass, Mail, Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "#hero", id: "hero", label: "Home" },
@@ -19,25 +19,31 @@ export default function Navigation() {
   const [active, setActive] = useState("hero");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        const topOffset = window.scrollY + 180;
+        setScrolled(window.scrollY > 40);
+
+        for (const link of [...navLinks].reverse()) {
+          const section = document.getElementById(link.id);
+          if (section && section.offsetTop <= topOffset) {
+            setActive(link.id);
+            break;
+          }
+        }
+        rafId = 0;
+      });
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Active section via IntersectionObserver: no getBoundingClientRect loop = no reflow jank.
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-20% 0px -70% 0px" }
-    );
-    navLinks.forEach((link) => {
-      const el = document.getElementById(link.id);
-      if (el) io.observe(el);
-    });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
-      io.disconnect();
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -62,7 +68,7 @@ export default function Navigation() {
           </div>
         </a>
 
-        <div className="hidden items-center gap-5 text-sm font-medium text-[#21405b] lg:flex">
+        <div className="hidden items-center gap-6 text-sm font-medium text-[#21405b] lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -75,14 +81,6 @@ export default function Navigation() {
               {link.label}
             </a>
           ))}
-          <a
-            href="/resume"
-            className="legend-link inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-[#2d5e83] font-semibold hover:text-[#0e1d2b] transition-colors"
-            title="View resume"
-          >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            Resume
-          </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="cta-primary min-h-[44px]"
@@ -129,14 +127,6 @@ export default function Navigation() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="/resume"
-              onClick={() => setMobileOpen(false)}
-              className="min-h-[44px] rounded-2xl px-4 py-3 text-base font-semibold text-[#2d5e83] hover:bg-white/60 flex items-center gap-2"
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              View resume
-            </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="cta-primary mt-2"

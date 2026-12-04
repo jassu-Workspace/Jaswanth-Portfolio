@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 import SectionAmbient from "@/components/SectionAmbient";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Bot, BrainCircuit, Gauge, Layers3, Rocket, ShieldCheck, Trophy } from "lucide-react";
+import { ArrowUpRight, Bot, BrainCircuit, Gauge, Layers3, Rocket, ShieldCheck, Trophy, Satellite } from "lucide-react";
 import ZeroTrustShowcase from "@/components/ZeroTrustShowcase";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +26,29 @@ type Lane = {
 };
 
 const lanes: Lane[] = [
+  {
+    title: "Sovereign Systems & Autonomous Agents",
+    marker: "Lane 00 · Flagship",
+    chipClass: "!border-[#2d5e83] !bg-[#2d5e83]/10 !text-[#2d5e83]",
+    projects: [
+      {
+        title: "Zero-Trust AI Web Agent (Project 171)",
+        description:
+          "Sovereign on-device privacy-preserving browser automation platform engineered for ISRO (SIH PS 26171). Features split-brain architecture where all perception, 25-class PII sanitization, MediaPipe face blurring, and INT8 PP-OCRv4 execute strictly in-tab via WebGPU/WASM, guaranteeing zero raw PII cloud egress.",
+        stack: [
+          "React 18",
+          "TypeScript",
+          "WXT (MV3)",
+          "ONNX Runtime Web",
+          "YOLOv8n",
+          "MediaPipe",
+          "Hono",
+          "Gemini 3.8 Flash",
+        ],
+        metrics: "515/515 Unified Tests Passing • 0.16 µs Firewall (6.08M scans/s) • 0 Raw Leaks",
+      },
+    ],
+  },
   {
     title: "Education & Academic Intelligence",
     marker: "Lane 01",
@@ -49,7 +72,6 @@ const lanes: Lane[] = [
           "Serverless career navigator with role-aware dashboards, RAG-backed learning paths, PDF resume interpretation, and AI tutor workflows.",
         stack: ["React 18", "TypeScript", "Supabase", "PostgreSQL", "FAISS", "RAG"],
         metrics: "10-week adaptive roadmaps and multi-role analytics",
-        link: "https://horizon-ai-v2.vercel.app/",
       },
       {
         title: "Horizon AI v1",
@@ -57,6 +79,7 @@ const lanes: Lane[] = [
           "SIH 2025 finalist project focused on OCR verification, learner profiling, and biometric-assisted trust for scholarship readiness.",
         stack: ["React", "Node.js", "Supabase", "Gemini", "PaddleOCR", "YuNet"],
         metrics: "Selected from 500+ teams",
+        link: "https://horizon-ai-v2.vercel.app/",
       },
     ],
   },
@@ -165,44 +188,40 @@ export default function ProjectsSection() {
   const inView = useInView(ref, { once: true, amount: 0.1 });
 
   useEffect(() => {
-    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ref.current) return;
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".project-card").forEach((card, index) => {
         gsap.fromTo(
           card,
-          { opacity: 0, y: 24 },
+          { opacity: 0, y: 40 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            delay: (index % 2) * 0.06,
+            duration: 1.05,
+            ease: "power3.out",
+            delay: index * 0.04,
             scrollTrigger: {
               trigger: card,
-              start: "top 90%",
-              once: true,
+              start: "top 88%",
             },
-            clearProps: "transform",
           }
         );
       });
 
-      gsap.utils.toArray<HTMLElement>(".project-lane").forEach((lane) => {
+      gsap.utils.toArray<HTMLElement>(".project-lane").forEach((lane, index) => {
         gsap.fromTo(
           lane,
-          { opacity: 0, y: 20 },
+          { x: index % 2 === 0 ? -72 : 72 },
           {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            ease: "power2.out",
+            x: 0,
+            ease: "none",
             scrollTrigger: {
               trigger: lane,
-              start: "top 90%",
-              once: true,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
             },
-            clearProps: "transform",
           }
         );
       });
@@ -227,7 +246,8 @@ export default function ProjectsSection() {
             Project command center with <span className="text-[#ac7b2f]">real-world execution</span>
           </h2>
           <p className="section-copy max-w-[67ch]">
-            A flagship agent plus eight projects across education, health, travel, and verification.
+            These builds represent my strongest blend of AI capability, interface quality, and product pragmatism across
+            education, health, travel, and verification workflows.
           </p>
         </motion.div>
 
@@ -409,4 +429,3 @@ export default function ProjectsSection() {
     </section>
   );
 }
-

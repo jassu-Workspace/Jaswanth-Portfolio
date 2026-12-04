@@ -78,7 +78,7 @@ export default function JourneySection() {
   const inView = useInView(ref, { once: true, amount: 0.1 });
 
   useEffect(() => {
-    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ref.current) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -99,19 +99,17 @@ export default function JourneySection() {
       gsap.utils.toArray<HTMLElement>(".journey-card").forEach((card, index) => {
         gsap.fromTo(
           card,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: 40 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.75,
-            ease: "power2.out",
-            delay: index * 0.04,
+            duration: 0.9,
+            ease: "power3.out",
+            delay: index * 0.05,
             scrollTrigger: {
               trigger: card,
               start: "top 88%",
-              once: true,
             },
-            clearProps: "transform",
           }
         );
       });
@@ -132,7 +130,7 @@ export default function JourneySection() {
   }, []);
 
   return (
-    <section id="journey" ref={ref} className="site-section overflow-x-clip">
+    <section id="journey" ref={ref} className="site-section overflow-hidden">
       <SectionAmbient />
 
       <div className="content-wrap relative z-10">
@@ -153,13 +151,11 @@ export default function JourneySection() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.78fr_1.22fr]">
-          {/* Wrapper: sticky and GSAP here, Framer entrance on the child. */}
-          <div className="journey-aside h-fit lg:sticky lg:top-24">
           <motion.aside
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="map-card map-card-hover p-6"
+            className="journey-aside map-card map-card-hover h-fit p-6 lg:sticky lg:top-24"
           >
             <p className="section-kicker">Current Heading</p>
             <h3 className="mt-3 text-[1.7rem] leading-tight text-[#12263a]">Startup Track: Horizon AI</h3>
@@ -184,7 +180,6 @@ export default function JourneySection() {
               <span className="chip">Startup Build: Active</span>
             </div>
           </motion.aside>
-          </div>
 
           <div className="relative">
             <div className="absolute left-[14px] top-2 bottom-2 w-[2px] rounded-full bg-[#21405b]/12" />
@@ -192,13 +187,11 @@ export default function JourneySection() {
 
             <div className="space-y-5 pl-10">
               {milestones.map((milestone) => (
-                <div key={milestone.title} className="journey-card relative">
-                  {/* Outside the card: the card clips its overflow. */}
+                <article key={milestone.title} className="journey-card map-card map-card-hover p-5">
                   <div className="absolute -left-[30px] top-8 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#21405b]/20 bg-[#f6f2e7] text-[#21405b] shadow-sm">
                     <milestone.icon className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>
 
-                  <article className="map-card map-card-hover p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="chip !text-[10px]">{milestone.phase}</span>
                     <span className="fan-mark">{milestone.tag}</span>
@@ -206,8 +199,7 @@ export default function JourneySection() {
 
                   <h4 className="mt-3 text-[1.35rem] text-[#12263a]">{milestone.title}</h4>
                   <p className="mt-2 text-sm leading-relaxed text-[#21405b]/82">{milestone.description}</p>
-                  </article>
-                </div>
+                </article>
               ))}
             </div>
           </div>

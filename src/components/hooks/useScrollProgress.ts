@@ -29,7 +29,7 @@ type Options = {
 export function useScrollProgress(ref: React.RefObject<HTMLElement | null>, options: Options) {
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();

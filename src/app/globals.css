@@ -114,11 +114,11 @@ html.lenis body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.08;
   z-index: 2;
-  transform: translateZ(0);
+  mix-blend-mode: multiply;
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(18, 38, 58, 0.22) 1px, transparent 0);
+    radial-gradient(circle at 1px 1px, rgba(18, 38, 58, 0.28) 1px, transparent 0);
   background-size: 3px 3px;
 }
 
@@ -133,8 +133,9 @@ html.lenis body {
 .global-wave {
   position: absolute;
   border-radius: 100%;
-  pointer-events: none;
-  transform: translateZ(0);
+  opacity: 0.18;
+  /* Reduced from blur(54px) — 54px blur on 42vmax circles is extremely expensive */
+  filter: blur(32px);
 }
 
 .global-wave-a {
@@ -142,8 +143,7 @@ html.lenis body {
   aspect-ratio: 1;
   top: -20vmax;
   left: -18vmax;
-  opacity: 0.16;
-  background: radial-gradient(circle, rgba(95, 153, 188, 0.38) 0%, rgba(95, 153, 188, 0.12) 40%, rgba(95, 153, 188, 0) 70%);
+  background: radial-gradient(circle, rgba(95, 153, 188, 0.4), rgba(95, 153, 188, 0));
   animation: global-wave-float 24s ease-in-out infinite;
 }
 
@@ -152,8 +152,7 @@ html.lenis body {
   aspect-ratio: 1;
   bottom: -22vmax;
   right: -14vmax;
-  opacity: 0.14;
-  background: radial-gradient(circle, rgba(208, 103, 82, 0.32) 0%, rgba(208, 103, 82, 0.10) 40%, rgba(208, 103, 82, 0) 70%);
+  background: radial-gradient(circle, rgba(208, 103, 82, 0.32), rgba(208, 103, 82, 0));
   animation: global-wave-float 28s ease-in-out infinite reverse;
 }
 
@@ -163,7 +162,7 @@ html.lenis body {
   top: 42%;
   right: 10%;
   opacity: 0.08;
-  background: radial-gradient(circle, rgba(172, 123, 47, 0.32) 0%, rgba(172, 123, 47, 0.08) 40%, rgba(172, 123, 47, 0) 70%);
+  background: radial-gradient(circle, rgba(172, 123, 47, 0.35), rgba(172, 123, 47, 0));
   animation: global-wave-float 26s ease-in-out infinite;
 }
 
@@ -226,6 +225,8 @@ html.lenis body {
     radial-gradient(circle at 88% 18%, rgba(208, 103, 82, 0.34), rgba(208, 103, 82, 0) 38%),
     radial-gradient(circle at 52% 92%, rgba(172, 123, 47, 0.16), rgba(172, 123, 47, 0) 48%),
     linear-gradient(170deg, #fffaf5 0%, #f4ede2 44%, #eee5d3 100%);
+  /* Reduced from blur(12px) — heavy on full-viewport elements */
+  backdrop-filter: blur(4px);
 }
 
 .intro-content {
@@ -259,6 +260,8 @@ html.lenis body {
   width: 48vmax;
   aspect-ratio: 1;
   border-radius: 100%;
+  /* Reduced from blur(86px) — massive blur on full-viewport element is the heaviest paint in the intro */
+  filter: blur(52px);
   pointer-events: none;
 }
 
@@ -350,6 +353,33 @@ html.lenis body {
   display: grid;
   place-items: center;
   transform-origin: center;
+}
+
+.compass-screw-active {
+  animation: dial-screw-lock 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-emblem {
+  position: relative;
+  margin: 1rem auto 0;
+  width: 78px;
+  height: 78px;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(18, 38, 58, 0.24);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(238, 228, 204, 0.84));
+  box-shadow:
+    0 20px 30px -24px rgba(14, 29, 43, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+}
+
+.intro-emblem-orbit {
+  position: absolute;
+  inset: -11px;
+  border-radius: 100%;
+  border: 1px dashed rgba(18, 38, 58, 0.34);
+  animation: spin-ring 18s linear infinite;
 }
 
 .intro-title {
@@ -463,12 +493,14 @@ html.lenis body {
 .site-section {
   position: relative;
   padding-block: clamp(4.5rem, 10vw, 8rem);
+  content-visibility: auto;
+  contain-intrinsic-size: 1200px;
 }
 
 .content-wrap {
   width: min(var(--max-content), calc(100% - 2.5rem));
   margin-inline: auto;
-  transform-style: flat;
+  transform-style: preserve-3d;
 }
 
 .section-kicker {
@@ -525,6 +557,7 @@ html.lenis body {
 .intro-grid,
 .intro-aurora,
 .intro-scanline {
+  backface-visibility: hidden;
   will-change: transform;
 }
 
@@ -552,7 +585,7 @@ html.lenis body {
 
 .hero-signal .map-card-hover:hover,
 .hero-signal .map-card-hover:focus-within {
-  translate: none;
+  transform: rotateX(var(--hero-card-rotate-x, 0deg)) rotateY(var(--hero-card-rotate-y, 0deg));
 }
 
 .map-card {
@@ -564,7 +597,6 @@ html.lenis body {
   box-shadow:
     0 35px 55px -42px rgba(14, 29, 43, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.62);
-  -webkit-font-smoothing: antialiased;
 }
 
 .map-card::after {
@@ -586,27 +618,15 @@ html.lenis body {
 }
 
 .map-card-hover {
-  /* `translate`, not `transform`: GSAP owns `transform` during reveals. */
-  transition: translate 260ms var(--ease-smooth), border-color 200ms ease, box-shadow 240ms ease;
-}
-
-/* Vercel/mobile: disable infinite ambient animations to keep scroll thread free */
-@media (max-width: 768px) {
-  .global-wave,
-  .global-drift-points,
-  .section-ambient-grid,
-  .section-ambient-glow,
-  .section-ambient-points {
-    animation: none !important;
-  }
+  transition: transform 320ms var(--ease-smooth), border-color 240ms ease, box-shadow 260ms ease;
 }
 
 .map-card-hover:hover,
 .map-card-hover:focus-within {
-  translate: 0 -6px;
+  transform: translateY(-8px) rotateX(0.35deg) scale(1.0025);
   border-color: rgba(45, 94, 131, 0.36);
   box-shadow:
-    0 30px 50px -32px rgba(14, 29, 43, 0.48),
+    0 40px 60px -38px rgba(14, 29, 43, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
@@ -619,6 +639,7 @@ html.lenis body {
     radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08), transparent 22%);
   opacity: 0.85;
   transition: opacity 200ms ease;
+  transform: translateZ(0);
 }
 
 .map-card-hover:hover::before,
@@ -750,17 +771,6 @@ html.lenis body {
     text-align: right;
   }
 
-.section-ambient {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.section-ambient.is-paused * {
-  animation-play-state: paused;
-}
-
 .section-ambient-grid {
   position: absolute;
   inset: -70px 0 0;
@@ -777,23 +787,22 @@ html.lenis body {
   width: 52vmax;
   aspect-ratio: 1;
   border-radius: 100%;
-  pointer-events: none;
-  transform: translateZ(0);
+  /* Reduced from blur(74px) */
+  filter: blur(48px);
+  opacity: 0.26;
 }
 
 .section-ambient-glow-a {
   top: -26vmax;
   left: -17vmax;
-  opacity: 0.22;
-  background: radial-gradient(circle, rgba(95, 153, 188, 0.45) 0%, rgba(95, 153, 188, 0.12) 40%, rgba(95, 153, 188, 0) 70%);
+  background: radial-gradient(circle, rgba(95, 153, 188, 0.65), rgba(95, 153, 188, 0));
   animation: float-glow 18s ease-in-out infinite;
 }
 
 .section-ambient-glow-b {
   bottom: -30vmax;
   right: -10vmax;
-  opacity: 0.18;
-  background: radial-gradient(circle, rgba(208, 103, 82, 0.35) 0%, rgba(208, 103, 82, 0.10) 40%, rgba(208, 103, 82, 0) 70%);
+  background: radial-gradient(circle, rgba(208, 103, 82, 0.32), rgba(208, 103, 82, 0));
   animation: float-glow 21s ease-in-out infinite reverse;
 }
 
@@ -833,13 +842,6 @@ html.lenis body {
 }
 
 .scroll-cue-line {
-  animation: cue-pulse 2.4s ease-in-out infinite;
-}
-@keyframes cue-pulse {
-  0%, 100% { opacity: 0.45; transform: scaleX(1); }
-  50% { opacity: 1; transform: scaleX(1.35); }
-}
-.scroll-cue-line {
   width: 52px;
   height: 1px;
   background: linear-gradient(90deg, rgba(18, 38, 58, 0.2), rgba(18, 38, 58, 0.7));
@@ -851,6 +853,11 @@ html.lenis body {
 
 .float-slow {
   animation: float-card 4.8s ease-in-out infinite;
+}
+
+.stagger-anchor {
+  transform: translateY(14px);
+  opacity: 0;
 }
 
 @keyframes drift-grid {
@@ -940,6 +947,20 @@ html.lenis body {
   }
 }
 
+@keyframes dial-screw-lock {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  58% {
+    transform: rotate(316deg) scale(0.9);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
 @keyframes float-card {
   0%,
   100% {
@@ -999,36 +1020,7 @@ html.lenis body {
   }
 }
 
-/* Cards swing in from 3D as they enter. `rotate`, so GSAP keeps `transform`. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .arsenal-card > .map-card,
-    .journey-card > article,
-    .about-card {
-      animation: card-swing linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-  }
-}
-
-@keyframes card-swing {
-  from {
-    rotate: x 24deg;
-  }
-
-  to {
-    rotate: x 0deg;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .global-scroll-ambient {
-    display: none;
-  }
-
-  .scroll-cue-line,
-  .intro-ring-inner,
   .section-ambient-grid,
   .section-ambient-glow,
   .section-ambient-points,
@@ -1038,6 +1030,8 @@ html.lenis body {
   .intro-aurora-a,
   .intro-aurora-b,
   .intro-scanline,
+  .intro-emblem-orbit,
+  .compass-screw-active,
   .global-wave-a,
   .global-wave-b,
   .global-wave-c,
@@ -1053,5 +1047,3 @@ html.lenis body {
     transition: none !important;
   }
 }
-
-
