@@ -47,13 +47,13 @@ const milestones = [
   },
   {
     phase: "Phase 06",
-    title: "Full Stack Engineer Intern @ Indus Network LLC",
+    title: "Full Stack Engineer @ Indus Network LLC",
     description: (
       <>
-        Currently interning at <a href="https://www.linkedin.com/company/indus-network-llc/home/" target="_blank" rel="noreferrer" className="text-[#3f769d] hover:underline font-medium">Indus Network LLC</a>. A voyage of professional growth where I co-developed a critical, multi-layered driving license verification system for <a href="https://komute.org/" target="_blank" rel="noreferrer" className="text-[#3f769d] hover:underline font-medium">Komute.org</a> alongside Prasanth Badda.
+        Started as an intern and now a full stack engineer at <a href="https://www.linkedin.com/company/indus-network-llc/home/" target="_blank" rel="noreferrer" className="text-[#3f769d] hover:underline font-medium">Indus Network LLC</a>. I co-developed a critical, multi-layered driving license verification system for <a href="https://komute.org/" target="_blank" rel="noreferrer" className="text-[#3f769d] hover:underline font-medium">Komute.org</a> alongside Prasanth Badda.
       </>
     ),
-    tag: "Active Internship",
+    tag: "Current Role",
     icon: Rocket,
   },
   {
@@ -95,6 +95,9 @@ export default function JourneySection() {
           },
         }
       );
+
+      // The marker's track is as tall as the line, so 100% is the end of the route.
+      gsap.fromTo(".journey-marker", { yPercent: 0 }, { yPercent: 100, ease: "none", scrollTrigger: { trigger: ref.current, start: "top 68%", end: "bottom 72%", scrub: true } });
 
       gsap.utils.toArray<HTMLElement>(".journey-card").forEach((card, index) => {
         gsap.fromTo(
@@ -189,6 +192,9 @@ export default function JourneySection() {
           <div className="relative">
             <div className="absolute left-[14px] top-2 bottom-2 w-[2px] rounded-full bg-[#21405b]/12" />
             <div className="journey-line-fill absolute left-[14px] top-2 bottom-2 w-[2px] origin-top rounded-full bg-gradient-to-b from-[#2d5e83] via-[#3f769d] to-[#ac7b2f]" />
+            <div className="journey-marker pointer-events-none absolute bottom-2 left-[15px] top-2 z-10 motion-reduce:hidden" aria-hidden="true">
+              <span className="absolute -left-[7px] -top-[7px] h-[14px] w-[14px] rounded-full border-2 border-[#f6f2e7] bg-[#ac7b2f] shadow-md" />
+            </div>
 
             <div className="space-y-5 pl-10">
               {milestones.map((milestone) => (

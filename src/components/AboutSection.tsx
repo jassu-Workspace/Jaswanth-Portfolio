@@ -40,6 +40,13 @@ const socials = [
   },
 ];
 
+// Badges are checkable: the Claude Academy links open the issuer's own verification page.
+const certificates = [
+  { name: "Claude 101", issuer: "Claude Academy", date: "Dec 2026", href: "https://academy.claude.com/verify/2d55794eab151978444877fd8c9c8ed8" },
+  { name: "AI Fluency: Framework and foundations", issuer: "Claude Academy", date: "Dec 2026", href: "https://academy.claude.com/verify/26fa84dbfac9850f009fdbb9596b9318" },
+  { name: "AI Foundations", issuer: "OpenAI Academy", date: "", href: "" },
+];
+
 const CONTACT_EMAIL = "jaswanthsrisai0011@gmail.com";
 const CONTACT_PHONE_DISPLAY = "+91 8500923656";
 const CONTACT_PHONE_LINK = "+918500923656";
@@ -101,6 +108,25 @@ export default function AboutSection() {
                 <span className="chip">Route Marker: East Blue</span>
               </div>
             </article>
+
+            <div className="about-card map-card map-card-hover p-5">
+              <p className="section-kicker !text-[0.66rem]">Certificates</p>
+              <ul className="mt-3 space-y-2">
+                {certificates.map((cert) => (
+                  <li key={cert.name} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm text-[#21405b]/86">
+                    <span>
+                      <span className="font-semibold text-[#12263a]">{cert.name}</span>
+                      <span className="text-[#21405b]/70">, {cert.issuer}{cert.date ? `, ${cert.date}` : ""}</span>
+                    </span>
+                    {cert.href && (
+                      <a href={cert.href} target="_blank" rel="noopener noreferrer" className="legend-link inline-flex items-center gap-1 font-semibold text-[#2d5e83]">
+                        Verify <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <div className="about-card map-card map-card-hover p-5">
               <p className="section-kicker !text-[0.66rem]">Connect</p>

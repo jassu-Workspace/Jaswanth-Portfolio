@@ -3,6 +3,7 @@ import { useRef, Suspense, lazy } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Binoculars, FileText, Sparkles } from "lucide-react";
 import SectionAmbient from "@/components/SectionAmbient";
+import SplitName from "@/components/SplitName";
 import { useScrollProgress } from "@/components/hooks/useScrollProgress";
 import { useIntroDone } from "@/components/hooks/useIntroDone";
 
@@ -119,7 +120,7 @@ export default function HeroSection() {
               animate={introComplete ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] as const, delay: 0.05 }}
             >
-              Jaswanth
+              <SplitName text="Jaswanth" effect="letter-wave" />
            </motion.h1>
 
             <motion.p
@@ -173,8 +174,8 @@ export default function HeroSection() {
 
             <motion.div className="mt-10 flex flex-wrap gap-8" variants={itemVariants}>
               {[
-                { label: "Systems Shipped", value: "10+" },
-                { label: "AI Integrations", value: "6" },
+                { label: "Own Repositories", value: "14" },
+                { label: "Merged Open Source Changes", value: "4" },
                 { label: "Years Building", value: "2" },
               ].map((stat) => (
                 <div key={stat.label}>

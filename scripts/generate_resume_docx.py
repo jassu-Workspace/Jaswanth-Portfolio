@@ -66,7 +66,7 @@ for label, items in data["skills"]:
     p.add_run(items)
 heading("Education")
 item(data["education"])
-heading("Awards")
+heading("Awards and certificates")
 for award in data["awards"]:
     line(award, style="List Bullet")
 

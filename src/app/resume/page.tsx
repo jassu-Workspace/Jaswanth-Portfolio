@@ -129,7 +129,7 @@ export default function ResumePage() {
           <Item {...resume.education} points={[]} />
         </Section>
 
-        <Section title="Awards">
+        <Section title="Awards and certificates">
           <ul className="mt-[6px] ml-[13px] list-['•'] space-y-[1.5px] marker:text-[#8aa0b8]">
             {resume.awards.map((award) => (
               <li key={award} className="pl-[6px]">{award}</li>

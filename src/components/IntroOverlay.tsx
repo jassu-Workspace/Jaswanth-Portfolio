@@ -4,9 +4,9 @@ import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Compass, Sparkles, Waves } from "lucide-react";
 import { finishIntro, useIntroDone } from "@/components/hooks/useIntroDone";
+import SplitName from "@/components/SplitName";
+import { waitForLoad } from "@/lib/loader.mjs";
 
-const INTRO_DURATION_MS = 2000;
-const REDUCED_INTRO_DURATION_MS = 600;
 const SEEN_KEY = "intro-seen";
 const SHARED_MORPH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -22,14 +22,22 @@ export default function IntroOverlay() {
     } catch {
       // Storage can be blocked; then the intro simply plays.
     }
-    // Plays once per browser session.
-    const duration = seen ? 0 : reduceMotion ? REDUCED_INTRO_DURATION_MS : INTRO_DURATION_MS;
-    const timeout = window.setTimeout(finishIntro, duration);
+    // Plays once per browser session, and lasts as long as the page needs to load.
+    let cancelled = false;
+    const loaded = new Promise((resolve) => {
+      if (document.readyState === "complete") resolve(null);
+      else window.addEventListener("load", resolve, { once: true });
+    });
+    const ready = Promise.all([document.fonts.ready, loaded]);
+    const wait = seen ? Promise.resolve() : reduceMotion ? waitForLoad(ready, 300, 600) : waitForLoad(ready);
+    wait.then(() => {
+      if (!cancelled) finishIntro();
+    });
 
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
-      window.clearTimeout(timeout);
+      cancelled = true;
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
       } catch {}
@@ -113,7 +121,7 @@ export default function IntroOverlay() {
                     <span className="absolute left-1 top-1/2 -translate-y-1/2">W</span>
                     <span className="absolute right-1 top-1/2 -translate-y-1/2">E</span>
                   </div>
-                  <div className="h-9 w-[2px] rounded-full bg-gradient-to-b from-[#12263a] via-[#3f769d] to-[#c39a4a]" />
+                  <div className="intro-needle h-9 w-[2px] rounded-full bg-gradient-to-b from-[#12263a] via-[#3f769d] to-[#c39a4a]" />
                 </div>
               </div>
             </motion.div>
@@ -130,7 +138,7 @@ export default function IntroOverlay() {
                 delay: reduceMotion ? 0 : 0.24,
               }}
             >
-              Jaswanth
+              <SplitName text="Jaswanth" effect="letter-rise" />
             </motion.h1>
 
             <motion.p

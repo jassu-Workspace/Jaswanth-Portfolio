@@ -115,7 +115,7 @@ export default function ZeroTrustShowcase() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="chip !border-[#2d5e83] !bg-[#2d5e83]/10 !text-[#2d5e83] font-bold">
             <Satellite className="h-3.5 w-3.5" aria-hidden="true" />
-            ISRO SIH Problem Statement 26171 · Project &ldquo;171&rdquo;
+            ISRO · SIH 2026 Problem Statement 26171 · Project &ldquo;171&rdquo;
           </span>
           <span className="chip !border-[#d0675233] !bg-[#d06752]/10 !text-[#d06752] font-semibold">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -198,12 +198,13 @@ export default function ZeroTrustShowcase() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs md:text-sm font-semibold transition-all ${
+                className={`relative isolate inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs md:text-sm font-semibold transition-all ${
                   isActive
-                    ? "bg-[#2d5e83] text-white shadow-sm"
+                    ? "text-white"
                     : "bg-white/50 text-[#21405b] hover:bg-white/90"
                 }`}
               >
+                {isActive && <motion.span layoutId="case-tab" aria-hidden="true" className="absolute inset-0 -z-10 rounded-lg bg-[#2d5e83] shadow-sm" />}
                 <Icon className="h-3.5 w-3.5" />
                 {tab.label}
               </button>
@@ -215,8 +216,8 @@ export default function ZeroTrustShowcase() {
         <div className="mt-5 min-h-[320px]">
           {activeTab === "overview" && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 28 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
               className="space-y-5"
             >
@@ -277,8 +278,8 @@ export default function ZeroTrustShowcase() {
 
           {activeTab === "architecture" && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 28 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
               className="space-y-4"
             >
@@ -362,8 +363,8 @@ export default function ZeroTrustShowcase() {
 
           {activeTab === "pillars" && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 28 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
@@ -393,8 +394,8 @@ export default function ZeroTrustShowcase() {
 
           {activeTab === "isro" && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 28 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
               className="space-y-4"
             >
@@ -449,8 +450,8 @@ export default function ZeroTrustShowcase() {
 
           {activeTab === "benchmarks" && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 28 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
               className="space-y-4"
             >

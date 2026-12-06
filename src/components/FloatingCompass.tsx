@@ -56,7 +56,7 @@ export default function FloatingCompass() {
 
   return (
     <aside
-      className="fixed right-5 top-24 z-40 hidden xl:block"
+      className="fixed right-5 top-24 z-40 hidden min-[1640px]:block"
       style={introComplete ? undefined : { visibility: "hidden" }}
     >
       <div className="float-slow map-card map-card-hover w-[196px] p-4">

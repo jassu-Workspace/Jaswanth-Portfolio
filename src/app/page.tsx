@@ -9,12 +9,14 @@ import ScrollProgress from "@/components/ScrollProgress";
 import IntroOverlay from "@/components/IntroOverlay";
 import MorphLayoutGroup from "@/components/MorphLayoutGroup";
 import GlobalScrollAmbient from "@/components/GlobalScrollAmbient";
+import PointerFx from "@/components/PointerFx";
 
 export default function Home() {
   return (
     <MorphLayoutGroup>
       <div className="site-shell min-h-screen">
         <IntroOverlay />
+        <PointerFx />
         <ScrollProgress />
         <div className="shell-grain" aria-hidden="true" />
         <GlobalScrollAmbient />

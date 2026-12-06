@@ -20,7 +20,7 @@ const techCategories = [
     title: "Core Engineering",
     summary: "Modern front-end, back-end, and high-throughput server foundations.",
     icon: Code2,
-    items: ["TypeScript", "React 19", "Next.js", "FastAPI", "Hono Framework", "Python 3.12"],
+    items: ["TypeScript", "React 19", "Next.js", "FastAPI", "Hono Framework", "Python 3.12", "Rust", "Java 21"],
     iconClass: "text-[#2d5e83]",
   },
   {
@@ -34,6 +34,7 @@ const techCategories = [
       "Cross-Encoder Re-rank",
       "ONNX Runtime Web",
       "YOLOv8n & PP-OCRv4",
+      "GGUF Quantization",
       "Gemini 3.8 Flash",
     ],
     iconClass: "text-[#d06752]",

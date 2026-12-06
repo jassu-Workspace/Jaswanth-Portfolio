@@ -72,6 +72,7 @@ export default function Navigation() {
               }`}
               aria-current={active === link.id ? "page" : undefined}
             >
+              {active === link.id && <motion.span layoutId="nav-pill" aria-hidden="true" className="absolute inset-0 -z-10 rounded-full bg-white/75 shadow-sm" />}
               {link.label}
             </a>
           ))}

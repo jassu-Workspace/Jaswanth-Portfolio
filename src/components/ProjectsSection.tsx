@@ -15,6 +15,7 @@ type Project = {
   stack: string[];
   metrics: string;
   link?: string;
+  repo?: string;
   highlights?: string[];
 };
 
@@ -27,91 +28,237 @@ type Lane = {
 
 const lanes: Lane[] = [
   {
-    title: "Education & Academic Intelligence",
-    marker: "Lane 01",
-    chipClass: "!border-[#2d5e8333] !text-[#2d5e83]",
-    projects: [
+    "title": "Systems and Performance",
+    "marker": "Lane 01",
+    "chipClass": "!border-[#2d5e8333] !text-[#2d5e83]",
+    "projects": [
       {
-        title: "EduAnswer AI",
-        description:
-          "Enterprise academic intelligence platform automating publication-ready, mark-calibrated exam answer keys and examiner rubrics via a multi-agent AI pipeline and hybrid RAG retrieval.",
-        stack: ["Python 3.12", "FastAPI", "React 19", "Celery", "Redis", "PostgreSQL", "pgvector", "Tailwind 4"],
-        metrics: "Hybrid RAG (BM25+Dense+RRF) • 4D verification scoring • 27 JSON APIs",
-        highlights: [
-          "Multi-agent reasoning: Decomposer (Bloom's taxonomy), DomainSolver (domain prompts), and CriticAuditor (claim-level hallucination audit)",
-          "Hybrid RAG: Dense embeddings + BM25 sparse search + Reciprocal Rank Fusion (RRF) + cross-encoder re-ranking",
-          "Production-grade: Celery workers, WebSocket job tracking, semantic LRU caching, and multi-format exports (DOCX/PDF/MD)",
+        "title": "Files: a Windows file explorer",
+        "description": "A small file explorer written in Rust. It looks like Finder, works like Explorer, and shows its own animated copy, move and delete panels. Runs fully offline.",
+        "stack": [
+          "Rust",
+          "Windows"
         ],
+        "metrics": "One 0.9 MB exe • opens in about 130 ms • under 60 MB memory",
+        "repo": "https://github.com/jassu-Workspace/File-explorer-Rust"
       },
       {
-        title: "Horizon AI v2",
-        description:
-          "Serverless career navigator with role-aware dashboards, RAG-backed learning paths, PDF resume interpretation, and AI tutor workflows.",
-        stack: ["React 18", "TypeScript", "Supabase", "PostgreSQL", "FAISS", "RAG"],
-        metrics: "10-week adaptive roadmaps and multi-role analytics",
-        link: "https://horizon-ai-v2.vercel.app/",
+        "title": "LightOCR WeightSpace",
+        "description": "Quantized snapshots of the LightOnOCR-3 0.8B model for CPU-only, low-memory OCR.",
+        "stack": [
+          "GGUF",
+          "Quantization",
+          "Python"
+        ],
+        "metrics": "Model files cut from 970 MB to 456 MB (53% smaller)",
+        "repo": "https://github.com/jassu-Workspace/LightOCR-WeightSpace"
       },
       {
-        title: "Horizon AI v1",
-        description:
-          "SIH 2025 finalist project focused on OCR verification, learner profiling, and biometric-assisted trust for scholarship readiness.",
-        stack: ["React", "Node.js", "Supabase", "Gemini", "PaddleOCR", "YuNet"],
-        metrics: "Selected from 500+ teams",
+        "title": "RAG QB Answerer",
+        "description": "Reads reference documents and a question bank, then writes answers sized to the marks, with diagrams and Word export.",
+        "stack": [
+          "Java 21",
+          "RAG",
+          "Docker"
+        ],
+        "metrics": "Backend written in plain Java with no external JARs",
+        "repo": "https://github.com/jassu-Workspace/RAG-QB-answerer"
       },
-    ],
+      {
+        "title": "Komute-Local",
+        "description": "Offline driver verification: reads the licence barcode, matches the selfie to the licence photo and reads the number plate. Nothing leaves the machine.",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "OpenCV",
+          "YuNet"
+        ],
+        "metrics": "CPU only • prototype, not yet production ready",
+        "repo": "https://github.com/jassu-Workspace/Komute-Local"
+      }
+    ]
   },
   {
-    title: "Health and Lifestyle Systems",
-    marker: "Lane 02",
-    chipClass: "!border-[#d0675233] !text-[#d06752]",
-    projects: [
+    "title": "AI Products and Education",
+    "marker": "Lane 02",
+    "chipClass": "!border-[#d0675233] !text-[#d06752]",
+    "projects": [
       {
-        title: "Physiq-AI",
-        description:
-          "Nutrition and fitness platform combining macro coaching, check-ins, and AI guidance across diverse food datasets.",
-        stack: ["React 19", "TypeScript", "Firebase", "Gemini", "Recharts"],
-        metrics: "12,228 foods and 1000+ exercise references",
-        link: "https://physiq-ai.vercel.app/",
+        "title": "Vaani Tutor",
+        "description": "A voice-first tutor for Class 9 and 10 students who think in Telugu. The student speaks a doubt, hears a short lesson and answers a question out loud.",
+        "stack": [
+          "FastAPI",
+          "React 19",
+          "TypeScript",
+          "Capacitor"
+        ],
+        "metrics": "Entry for the Scaler x Wispr Flow voice hackathon",
+        "link": "https://vaani-tutor.vercel.app",
+        "repo": "https://github.com/jassu-Workspace/bolo-tutor"
       },
       {
-        title: "TripScraper.ai",
-        description:
-          "AI-first itinerary planner balancing budget constraints, travel intent, and route quality through guided multi-step planning.",
-        stack: ["React 19", "Supabase", "Gemini 2.5 Flash", "Recharts", "PDF Export"],
-        metrics: "Scenario-friendly budget optimization",
+        "title": "EduAnswer AI",
+        "description": "Writes mark-sized exam answer keys and rubrics with a multi-agent pipeline and hybrid retrieval.",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Celery",
+          "Redis",
+          "pgvector",
+          "React 19"
+        ],
+        "metrics": "Keyword and meaning search with a claim-checking agent"
       },
-    ],
+      {
+        "title": "Horizon AI v2",
+        "description": "Career navigator with role-aware dashboards, learning paths built from a PDF resume, and an AI tutor.",
+        "stack": [
+          "React 18",
+          "TypeScript",
+          "Supabase",
+          "FAISS"
+        ],
+        "metrics": "10-week adaptive roadmaps",
+        "link": "https://horizon-ai-v2.vercel.app/"
+      },
+      {
+        "title": "Horizon AI v1",
+        "description": "OCR verification, learner profiling and biometric checks for scholarship readiness.",
+        "stack": [
+          "React",
+          "Node.js",
+          "Supabase",
+          "PaddleOCR",
+          "YuNet"
+        ],
+        "metrics": "Smart India Hackathon 2025 finalist"
+      },
+      {
+        "title": "DMflow (Insta-Automation)",
+        "description": "Instagram automation: comment-to-message rules, story replies, AI auto-replies, contacts and analytics.",
+        "stack": [
+          "Next.js 15",
+          "TypeScript",
+          "Supabase",
+          "Groq"
+        ],
+        "metrics": "Rule builder with live phone preview",
+        "repo": "https://github.com/jassu-Workspace/Insta-Automation"
+      },
+      {
+        "title": "Synapse Coder",
+        "description": "A coding workspace for students that runs, debugs, explains and reviews code with Gemini.",
+        "stack": [
+          "React 19",
+          "TypeScript",
+          "Gemini"
+        ],
+        "metrics": "Six AI tools in one editor",
+        "repo": "https://github.com/jassu-Workspace/SynapseCoder-AI"
+      }
+    ]
   },
   {
-    title: "Verification and Applied AI",
-    marker: "Lane 03",
-    chipClass: "!border-[#ac7b2f33] !text-[#ac7b2f]",
-    projects: [
+    "title": "Verification, Health and Travel",
+    "marker": "Lane 03",
+    "chipClass": "!border-[#ac7b2f33] !text-[#ac7b2f]",
+    "projects": [
       {
-        title: "AuthentiTrace",
-        description:
-          "Multi-signal media authenticity verification platform that computes explainable trust scores and records every decision in a tamper-evident hash-chained ledger.",
-        stack: ["FastAPI", "SQLAlchemy", "SQLite", "Next.js 16", "React 19", "TypeScript"],
-        metrics: "5-signal weighted scoring with cryptographic audit trails",
-        link: "http://authenti-trace.vercel.app/",
+        "title": "AuthentiTrace",
+        "description": "Scores whether an image, video or audio file looks authentic and records each verdict in a hash-chained ledger.",
+        "stack": [
+          "FastAPI",
+          "SQLite",
+          "Next.js",
+          "TypeScript"
+        ],
+        "metrics": "Rule-based prototype with a tamper-evident log",
+        "link": "https://authenti-trace.vercel.app",
+        "repo": "https://github.com/jassu-Workspace/AuthentiTrace"
       },
       {
-        title: "Offline Zero-Shot ID Extraction",
-        description:
-          "Air-gapped extraction pipeline for identity cards using local inference orchestration and confidence scoring.",
-        stack: ["Node.js", "Redis", "BullMQ", "FastAPI", "OpenCV", "Ollama"],
-        metrics: "Offline-first reliability with queue-based scaling",
+        "title": "Komute DL Verification",
+        "description": "Driving licence verification co-developed with Prasanth Badda during my work at Indus Network LLC.",
+        "stack": [
+          "Python",
+          "Node.js",
+          "React",
+          "Face matching"
+        ],
+        "metrics": "Used by Komute.org",
+        "link": "https://komute.org/"
       },
       {
-        title: "Komute DL Verification",
-        description:
-          "High-security driving license verification module co-developed with Prasanth Badda during my internship at Indus Network LLC. Features multiple authentication layers.",
-        stack: ["Python", "Node.js", "React", "Face API", "Security Layers"],
-        metrics: "Critical security module for Komute.org",
-        link: "https://komute.org/",
+        "title": "Offline Zero-Shot ID Extraction",
+        "description": "Air-gapped pipeline that reads identity cards with local models and confidence scores.",
+        "stack": [
+          "Node.js",
+          "Redis",
+          "BullMQ",
+          "OpenCV",
+          "Ollama"
+        ],
+        "metrics": "Queue-based and works offline"
       },
-    ],
+      {
+        "title": "Physiq-AI",
+        "description": "Fitness and nutrition app with workout logs, food tracking, daily check-ins and a coach chat.",
+        "stack": [
+          "React 19",
+          "TypeScript",
+          "Supabase",
+          "Gemini"
+        ],
+        "metrics": "Row-level security on user data",
+        "link": "https://physiq-ai.vercel.app/",
+        "repo": "https://github.com/jassu-Workspace/Physiq-AI"
+      },
+      {
+        "title": "TripScraper.ai",
+        "description": "Plans trips day by day within a budget, with charts and PDF export. Travel data is simulated.",
+        "stack": [
+          "React 19",
+          "Supabase",
+          "Gemini",
+          "Recharts"
+        ],
+        "metrics": "Budget-aware itineraries",
+        "repo": "https://github.com/jassu-Workspace/TripScraper-AI"
+      }
+    ]
+  }
+];
+
+// Checked on GitHub, 4 December 2026. Open pull requests are never called merged.
+const contributions = [
+  {
+    "name": "PhoneBox",
+    "stars": "11k stars",
+    "status": "4 changes merged",
+    "text": "A Glass look, better synced lyrics, a choice of PC audio output and local quota reset times. The maintainer finished two of them with my commits.",
+    "href": "https://github.com/ersinkoc/phonebox/pulls?q=author%3Ajassu-Workspace"
   },
+  {
+    "name": "Recordly",
+    "stars": "37k stars",
+    "status": "3 pull requests in review",
+    "text": "Discard and record again, an export shortcut, and backgrounds matched to the video frame, with unit tests.",
+    "href": "https://github.com/webadderallorg/Recordly/pulls?q=author%3Ajassu-Workspace"
+  },
+  {
+    "name": "redis-py",
+    "stars": "13k stars",
+    "status": "1 pull request in review",
+    "text": "Stopping the pub/sub worker thread no longer waits out a long sleep time.",
+    "href": "https://github.com/redis/redis-py/pull/4718"
+  },
+  {
+    "name": "AI-Video-Factory",
+    "stars": "",
+    "status": "1 pull request in review",
+    "text": "Shows a helpful hint when the browser for thumbnail previews is missing.",
+    "href": "https://github.com/ersinkoc/AI-Video-Factory/pull/10"
+  }
 ];
 
 const highlights = [
@@ -227,7 +374,7 @@ export default function ProjectsSection() {
             Project command center with <span className="text-[#ac7b2f]">real-world execution</span>
           </h2>
           <p className="section-copy max-w-[67ch]">
-            A flagship agent plus eight projects across education, health, travel, and verification.
+            A flagship agent, open source work and projects across systems, AI products and verification.
           </p>
         </motion.div>
 
@@ -300,6 +447,25 @@ export default function ProjectsSection() {
             </div>
           </article>
 
+          <article className="project-lane space-y-4">
+            <div>
+              <p className="section-kicker !text-[0.64rem]">Shared Waters</p>
+              <h3 className="mt-2 text-[clamp(1.5rem,3.5vw,2.25rem)] text-[#12263a]">Open Source Contributions</h3>
+            </div>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {contributions.map((item) => (
+                <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className="project-card map-card map-card-hover block p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-[1.35rem] text-[#12263a]">{item.name}</h4>
+                    <span className="chip">{item.status}</span>
+                  </div>
+                  {item.stars && <p className="mt-1 text-xs text-[#21405b]/70">{item.stars}</p>}
+                  <p className="mt-3 text-sm leading-relaxed text-[#21405b]/82">{item.text}</p>
+                </a>
+              ))}
+            </div>
+          </article>
+
           {lanes.map((lane) => (
             <article key={lane.title} className="project-lane space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -329,6 +495,13 @@ export default function ProjectsSection() {
                           <li key={i}>{h}</li>
                         ))}
                       </ul>
+                    ) : null}
+
+                    {project.repo ? (
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer" className="legend-link mr-5 mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#2d5e83]">
+                        View Code
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
                     ) : null}
 
                     {project.link ? (
@@ -368,42 +541,6 @@ export default function ProjectsSection() {
             ))}
           </div>
 
-          <div className="project-card map-card map-card-hover overflow-hidden p-0">
-            <div className="border-b border-[#21405b]/14 bg-white/50 px-4 py-3">
-              <p className="section-kicker !text-[0.64rem]">Comparative Snapshot</p>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-left">
-                <thead>
-                  <tr className="border-b border-[#21405b]/10 text-[11px] uppercase tracking-[0.12em] text-[#21405b]/70">
-                    <th className="px-4 py-3">Project</th>
-                    <th className="px-4 py-3">Domain</th>
-                    <th className="px-4 py-3">AI Layer</th>
-                    <th className="px-4 py-3">Primary Strength</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ["Zero-Trust AI Web Agent", "Sovereign / Defense", "Split-Brain VLM + WebGPU CV", "100% Zero-PII Egress & 515 Verified Tests"],
-                    ["EduAnswer AI", "Academic Intelligence", "Hybrid RAG (BM25+Dense+RRF)", "Mark-calibrated rubrics & 4D verification"],
-                    ["Horizon AI v2", "EdTech", "RAG + conversational guidance", "Role-aware learning pathways"],
-                    ["Physiq-AI", "Health", "Nutrition intelligence", "Data-rich recommendation loops"],
-                    ["TripScraper.ai", "Travel", "Plan generation", "Budget-aware itinerary design"],
-                    ["AuthentiTrace", "Media trust", "Multi-signal scoring + ledger", "Tamper-evident verification receipts"],
-                    ["ID Extraction", "Verification", "Offline vision pipeline", "Air-gapped reliability"],
-                    ["Komute DL", "Verification", "Multi-layer Security", "High-security license verification"],
-                  ].map((row) => (
-                    <tr key={row[0]} className="border-b border-[#21405b]/8 text-sm text-[#21405b]/86">
-                      <td className="px-4 py-3 font-semibold text-[#12263a]">{row[0]}</td>
-                      <td className="px-4 py-3">{row[1]}</td>
-                      <td className="px-4 py-3">{row[2]}</td>
-                      <td className="px-4 py-3">{row[3]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </motion.div>
       </div>
     </section>

@@ -3,11 +3,25 @@
   "fullName": "Jaswanth Sri Sai Venkat Dangeti",
   "headline": "Full stack and AI engineer",
   "contact": [
-    { "text": "Visakhapatnam, India" },
-    { "text": "+91 85009 23656", "href": "tel:+918500923656" },
-    { "text": "jaswanthsrisai0011@gmail.com", "href": "mailto:jaswanthsrisai0011@gmail.com" },
-    { "text": "github.com/jassu-Workspace", "href": "https://github.com/jassu-Workspace" },
-    { "text": "linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243", "href": "https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/" }
+    {
+      "text": "Visakhapatnam, India"
+    },
+    {
+      "text": "+91 85009 23656",
+      "href": "tel:+918500923656"
+    },
+    {
+      "text": "jaswanthsrisai0011@gmail.com",
+      "href": "mailto:jaswanthsrisai0011@gmail.com"
+    },
+    {
+      "text": "github.com/jassu-Workspace",
+      "href": "https://github.com/jassu-Workspace"
+    },
+    {
+      "text": "linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243",
+      "href": "https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/"
+    }
   ],
   "intro": "I build web apps and put AI inside them. Most of my work is in Python and TypeScript. I study Electronics and Computer Engineering, I work at Indus Network, and I send fixes to open source projects I use.",
   "sections": [
@@ -20,7 +34,7 @@
           "href": "https://github.com/ersinkoc/phonebox/pulls?q=author%3Ajassu-Workspace",
           "points": [
             "Four changes shipped: a Glass look, better synced lyrics, PC audio output choice, and local quota reset times.",
-            "Two merged directly. The maintainer finished the other two with my commits. One more is in review."
+            "Two merged directly. The maintainer finished the other two with my commits."
           ]
         },
         {
@@ -35,7 +49,9 @@
           "name": "redis-py",
           "note": "Redis client for Python, 13k stars, pull request in review",
           "href": "https://github.com/redis/redis-py/pull/4718",
-          "points": ["Changed the pub/sub worker so stopping its thread no longer waits out a long sleep time."]
+          "points": [
+            "Changed the pub/sub worker so stopping its thread no longer waits out a long sleep time."
+          ]
         }
       ]
     },
@@ -60,36 +76,56 @@
       "entries": [
         {
           "name": "Browser agent that keeps private data on the device",
-          "note": "Smart India Hackathon, ISRO problem 26171",
+          "note": "Smart India Hackathon 2026, ISRO problem 26171",
+          "href": "https://github.com/jassu-Workspace/171-code",
           "points": [
-            "A Chrome extension that reads the page, hides personal data and faces, then sends only the masked copy to a cloud model.",
-            "Runs YOLOv8n and OCR in the browser with ONNX Runtime Web."
+            "A Chrome extension that hides personal data and faces on the device, then sends only the masked copy to a cloud model."
           ]
         },
         {
-          "name": "EduAnswer AI",
-          "note": "FastAPI, Celery, Redis, pgvector, React",
-          "points": ["Writes exam answer keys. It searches by keyword and by meaning, then a second agent checks each claim."]
+          "name": "Files",
+          "note": "Windows file explorer in Rust",
+          "href": "https://github.com/jassu-Workspace/File-explorer-Rust",
+          "points": [
+            "One 0.9 MB program that opens in about 130 ms, with its own animated copy and delete panels."
+          ]
         },
         {
-          "name": "Horizon AI",
-          "note": "React, Supabase, FAISS",
-          "href": "https://horizon-ai-v2.vercel.app/",
-          "points": ["Reads a student's resume and builds a 10 week study plan. I'm now turning it into a startup."]
+          "name": "Vaani Tutor",
+          "note": "FastAPI, React",
+          "href": "https://vaani-tutor.vercel.app",
+          "points": [
+            "Students ask a doubt aloud in Telugu, hear a short lesson and answer by voice."
+          ]
         },
         {
-          "name": "AuthentiTrace",
-          "note": "FastAPI, Next.js, SQLite",
-          "points": ["Scores whether an image or video was tampered with and logs every result in a hash chain."]
+          "name": "LightOCR WeightSpace",
+          "note": "model quantization",
+          "href": "https://github.com/jassu-Workspace/LightOCR-WeightSpace",
+          "points": [
+            "Cut an OCR model's files from 970 MB to 456 MB for CPU-only machines."
+          ]
         }
       ]
     }
   ],
   "skills": [
-    ["Languages", "Python, TypeScript, JavaScript, SQL, C"],
-    ["Web", "FastAPI, Node.js, Hono, React, Next.js, Tailwind CSS"],
-    ["AI", "ONNX Runtime Web, YOLOv8, MediaPipe, PaddleOCR, FAISS, pgvector, Gemini, Ollama"],
-    ["Data and tools", "PostgreSQL, Redis, Celery, Supabase, Docker, Git, GitHub Actions, Pytest"]
+    [
+      "Languages",
+      "Python, TypeScript, JavaScript, Java, Rust, SQL, C"
+    ],
+    [
+      "Web",
+      "FastAPI, Node.js, Hono, React, Next.js, Tailwind CSS"
+    ],
+    [
+      "AI",
+      "ONNX Runtime Web, YOLOv8, MediaPipe, PaddleOCR, FAISS, pgvector, Gemini, Ollama"
+    ],
+    [
+      "Data and tools",
+      "PostgreSQL, Redis, Celery, Supabase, Docker, Git, GitHub Actions, Pytest"
+    ]
   ],
   "education": {
     "name": "Vignan's Institute of Information Technology, Visakhapatnam",
@@ -98,6 +134,7 @@
   },
   "awards": [
     "Smart India Hackathon 2025 finalist.",
-    "AICTE IDE Bootcamp certificate of appreciation for our idea pitch, among 72 teams from 10+ states."
+    "AICTE IDE Bootcamp certificate of appreciation for our idea pitch, among 72 teams from 10+ states.",
+    "Certificates: Claude 101 and AI Fluency: Framework and foundations (Claude Academy, Dec 2026); AI Foundations (OpenAI Academy)."
   ]
 }
