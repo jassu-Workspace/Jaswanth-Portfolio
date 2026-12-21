@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jaswanth Dangeti, AI systems engineer in Visakhapatnam. Production identity verification, on-device inference and forward deployed engineering."
+    />
+    <title>Jaswanth Dangeti — AI &amp; Forward Deployed Engineering</title>
+    <link rel="icon" href="assets/jd.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="folio.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body id="top">
+    <div class="progress" aria-hidden="true"></div>
+    <main>
+      <section class="hero">
+        <div class="portrait">
+          <img src="assets/2.jpeg" alt="Jaswanth Dangeti" fetchpriority="high" />
+        </div>
+        <svg class="sprig" viewBox="0 0 180 260" aria-hidden="true">
+          <defs>
+            <g id="leaf">
+              <path d="M0 0 Q-21 -31 2 -76 Q24 -30 0 0Z" />
+              <path d="M0 0 Q-3 -36 2 -69" />
+            </g>
+          </defs>
+          <path
+            class="stem"
+            pathLength="1"
+            d="M28 257 Q72 192 85 133 T142 35 M64 193 Q85 160 120 158 M78 160 Q67 126 48 108"
+          />
+          <use href="#leaf" transform="translate(54 214) rotate(-31) scale(.96)" />
+          <use href="#leaf" transform="translate(52 216) rotate(72) scale(1.2)" />
+          <use href="#leaf" transform="translate(104 162) rotate(50) scale(1.1)" />
+          <use href="#leaf" transform="translate(91 118) rotate(54) scale(1.12)" />
+          <use href="#leaf" transform="translate(48 108) rotate(-22) scale(.86)" />
+          <use href="#leaf" transform="translate(81 147) rotate(-6) scale(.78)" />
+          <use href="#leaf" transform="translate(112 77) rotate(-9) scale(.84)" />
+          <use href="#leaf" transform="translate(124 58) rotate(32) scale(.88)" />
+        </svg>
+        <header>
+          <div class="opening" aria-hidden="true"></div>
+          <a class="logo" href="#top" aria-label="Jaswanth Dangeti home">JD<span>.</span></a>
+          <nav>
+            <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a
+            ><a href="#opensource">Open source</a><a href="#reading">Reading</a
+            ><a href="#about">About</a>
+          </nav>
+          <details class="menu">
+            <summary>Menu</summary>
+            <div>
+              <a href="#experience">Experience</a><a href="#work">Work</a
+              ><a href="#skills">Skills</a><a href="#opensource">Open source</a
+              ><a href="#reading">Reading</a><a href="#about">About</a
+              ><a href="#credentials">Credentials</a>
+            </div>
+          </details>
+          <a class="talk" href="mailto:jaswanthsrisai096@gmail.com">Let's talk <i>↗</i></a>
+        </header>
+        <div class="intro">
+          <div class="tag role">AI Engineer · Forward Deployed Engineering</div>
+          <h1>Jaswanth<br />Dangeti<span>.</span></h1>
+          <p>
+            At Indus Network, I built <strong>Komute Local</strong>, the driver verification layer
+            for Komute.
+          </p>
+          <div class="actions">
+            <a class="pill" href="#work">Explore work <i>↓</i></a>
+            <a class="resume" href="assets/resume.pdf">Résumé <i>↗</i></a>
+          </div>
+          <div class="location">Visakhapatnam, India &nbsp;·&nbsp; B.Tech, May 2027</div>
+        </div>
+        <div class="base">
+          <a class="scroll tag" href="#work"><b></b>Scroll to explore</a>
+          <div class="social">
+            <a href="https://www.codechef.com/users/jaswanth_1004">CodeChef ↗</a>
+            <a href="https://github.com/jassu-Workspace">GitHub ↗</a
+            ><a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/"
+              >LinkedIn ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="now" id="experience">
+        <div>
+          <div class="tag role">Indus Network LLC</div>
+          <h2>Full Stack Engineer</h2>
+          <p>Engineering Intern · Nov 2024 → Full Stack Engineer · Dec 2025</p>
+        </div>
+        <p>
+          I contribute to <em>five projects</em> at Indus Network, including two approaching launch.
+          I also built diagnostic tools that run regression tests across 20+ endpoints.
+        </p>
+      </section>
+      <section id="work" class="pad">
+        <div class="tag role">Portfolio / 01</div>
+        <h2>Selected work<span>.</span></h2>
+        <div class="chapters">
+          <div class="jump" aria-label="Project index" role="navigation">
+            <a href="#komute">Komute</a><a href="#ocr">Lightning OCR</a>
+            <a href="#agent">Project 171</a><a href="#media">Media</a>
+          </div>
+          <article id="komute">
+            <div class="story">
+              <small>01 / Company project · Indus Network</small>
+              <h3>Komute</h3>
+              <p>
+                I built <a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>,
+                the driver verification layer for Indus Network’s Komute platform. It reads licence
+                barcodes, matches selfies to licence photos and checks vehicle plates.
+              </p>
+              <strong>Production verification runs on 4 GB of RAM.</strong>
+              <p>
+                Most drivers complete verification automatically. When confidence drops, a reviewer
+                makes the decision.
+              </p>
+              <details>
+                <summary>What three real licences revealed</summary>
+                <p>
+                  All 78 synthetic barcode checks passed. Three real licences exposed two parser
+                  bugs involving field offsets and names. I fixed both and added regression tests.
+                </p>
+              </details>
+              <details>
+                <summary>Privacy and failure handling</summary>
+                <p>
+                  I crop the portrait on the server so the face matcher never sees the licence
+                  number. I added time-limited signatures and replay checks. An unreadable barcode
+                  prompts a retake. An internal error returns no decision.
+                </p>
+              </details>
+              <details>
+                <summary>How I tested the offline prototype</summary>
+                <p>
+                  I ran 50 sequential requests on Windows with two CPU threads. Peak memory excludes
+                  liveness detection. Face-match accuracy needs a separate evaluation.
+                </p>
+                <a
+                  href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md"
+                  >Read the acceptance report ↗</a
+                >
+              </details>
+              <a href="https://komute.org/">Visit Komute ↗</a>
+            </div>
+            <div class="visual field">
+              <div class="identity" aria-hidden="true">
+                <div class="document">
+                  <div class="tag">Identity check &nbsp; / &nbsp; Sample</div>
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="36" r="21" />
+                    <path d="M11 92 Q11 59 50 59 T89 92Z" />
+                  </svg>
+                  <div class="lines"></div>
+                  <div class="reader"></div>
+                  <div class="verified">✓ Verified</div>
+                </div>
+              </div>
+              <div class="report" id="local">
+                <small>Offline prototype · Windows · 50 runs</small>
+                <div class="measure"><b>1.43 s</b> Median</div>
+                <div class="measure"><b>1.85 s</b> 95th percentile</div>
+                <div class="measure"><b>383 MB</b> Peak RAM¹</div>
+                <small>¹ Excludes liveness detection</small>
+              </div>
+            </div>
+          </article>
+          <article id="ocr">
+            <div class="visual weights">
+              <fieldset class="snapshot">
+                <legend class="tag">LightOnOCR-3 · 0.8B / Disk size</legend>
+                <output>455.73 MiB</output>
+
+                <div class="switches">
+                  <label
+                    ><input type="radio" name="version" value="969.72" />Original
+                    <span>969.72 MiB</span></label
+                  >
+                  <label
+                    ><input type="radio" name="version" value="518.25" />First pass
+                    <span>518.25 MiB</span></label
+                  >
+                  <label
+                    ><input type="radio" name="version" value="455.73" checked />Compact
+                    <span>455.73 MiB</span></label
+                  >
+                </div>
+              </fieldset>
+            </div>
+            <div class="story">
+              <small>02 / Research implementation</small>
+              <h3>Lightning OCR</h3>
+              <p>
+                I applied ideas from
+                <a href="https://rikiyat.github.io/blog/weight-space-programming/"
+                  >Sparks of Weight-Space Programming</a
+                >
+                to shrink LightOnOCR-3 for CPU-only machines. I tested two levels of quantization
+                and compared the resulting model files.
+              </p>
+              <strong>969.72 → 455.73 MiB · 53% smaller on disk</strong>
+              <details>
+                <summary>Where I saved the last 62.52 MiB</summary>
+                <p>
+                  I reduced precision in the backbone and vision projector. Changing the token
+                  embeddings from Q6_K to Q4_K saved another 62.52 MiB. These figures measure file
+                  size. Accuracy and runtime need separate tests.
+                </p>
+              </details>
+              <a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace"
+                >Explore my implementation ↗</a
+              >
+            </div>
+          </article>
+          <article id="agent">
+            <div class="visual privacy">
+              <div class="sample">
+                <div class="tag">Payload preview · Sample</div>
+                <div class="record" aria-live="polite">
+                  <div class="raw">Alex Morgan<br /><small>alex@example.org</small></div>
+                  <div class="mask">[Name hidden]<br /><small>[Email hidden]</small></div>
+                </div>
+                <label><input type="checkbox" checked />Redact personal data</label>
+              </div>
+            </div>
+            <div class="story">
+              <small>03 / On-device AI · ISRO PS 26171</small>
+              <h3>Project 171</h3>
+              <p>
+                I built a browser agent that masks personal data before calling a cloud model. Face
+                detection, OCR and page analysis run inside the browser.
+              </p>
+              <strong>25 data categories · 1,200 payload checks</strong>
+              <details>
+                <summary>What the tests prove</summary>
+                <p>
+                  The test intercepts a simulated request and checks for eight secrets across 150
+                  generated examples. It uses pre-masked inputs, so it tests the outgoing payload.
+                  Measuring missed detections requires a separate end-to-end evaluation.
+                </p>
+                <a
+                  href="https://github.com/jassu-Workspace/171-code/blob/main/server/tests/security/piiLeak.test.ts"
+                  >Inspect the test ↗</a
+                >
+              </details>
+              <details>
+                <summary>On-device inference</summary>
+                <p>
+                  I fine-tuned a YOLOv8n detector using two GPUs. The extension uses ONNX Runtime
+                  Web with WebGPU and WebAssembly. The switch here illustrates masking with
+                  fictional data.
+                </p>
+              </details>
+              <a href="https://github.com/jassu-Workspace/171-code">View source ↗</a>
+            </div>
+          </article>
+          <article id="media">
+            <div class="visual forensic">
+              <img
+                loading="lazy"
+                src="assets/3.jpeg"
+                alt="Sample portrait for the media forensics illustration"
+              />
+              <div class="scan"></div>
+              <input
+                hidden
+                id="comparison"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Compare grayscale and color"
+              />
+              <div class="tag">Fig. 04 / Drag to compare</div>
+            </div>
+            <div class="story">
+              <small>04 / Media forensics · Prototype</small>
+              <h3>AuthentiTrace</h3>
+              <p>
+                I built a prototype that checks images, video and audio for signs of editing. When
+                it finds too little evidence, it routes the file to manual review.
+              </p>
+              <strong>Every decision leaves an audit trail</strong>
+              <details>
+                <summary>How I handle uncertainty</summary>
+                <p>
+                  The public prototype uses rules and logs results in a hash chain. The audit view
+                  flags missing or changed records. The slider illustrates a visual change only.
+                </p>
+              </details>
+              <a href="https://github.com/jassu-Workspace/AuthentiTrace">View source ↗</a>
+            </div>
+          </article>
+        </div>
+        <h3>More projects<span>.</span></h3>
+        <div class="index-list">
+          <a href="https://github.com/jassu-Workspace/bolo-tutor"
+            ><b>Vaani Tutor</b>
+            <p>
+              Students ask questions in Telugu mixed with English. The tutor speaks a short lesson
+              and checks their answer aloud.
+            </p>
+            <i>↗</i></a
+          >
+          <a href="https://github.com/jassu-Workspace/RAG-QB-answerer"
+            ><b>Question Bank</b>
+            <p>
+              A Java 21 retrieval pipeline searches course material and adjusts answer depth to the
+              marks available.
+            </p>
+            <i>↗</i></a
+          >
+          <a href="https://github.com/jassu-Workspace/Insta-Automation"
+            ><b>DMflow</b>
+            <p>
+              I connected Instagram webhooks to automated replies for comments, messages and story
+              mentions using Next.js, Supabase and Groq.
+            </p>
+            <i>↗</i></a
+          >
+          <a href="https://github.com/jassu-Workspace/File-explorer-Rust"
+            ><b>Files</b>
+            <p>
+              A 0.9 MB Windows file explorer in Rust. It scopes search to the current folder and
+              loads thumbnails in the background.
+            </p>
+            <i>↗</i></a
+          >
+        </div>
+      </section>
+      <section class="pad bench" id="skills">
+        <div class="tag role">Skills / 02</div>
+        <h2>Engineering skills<span>.</span></h2>
+        <div class="capabilities">
+          <div>
+            <small>01 / Inference</small>
+            <h3>On the device</h3>
+            <p>ONNX Runtime Web, WebGPU, WebAssembly, MediaPipe, OCR and model quantization.</p>
+          </div>
+          <div>
+            <small>02 / Delivery</small>
+            <h3>In production</h3>
+            <p>Python, FastAPI, Redis, Celery, PostgreSQL, Docker, Pytest and GitHub Actions.</p>
+          </div>
+          <div>
+            <small>03 / Product</small>
+            <h3>For the user</h3>
+            <p>
+              TypeScript, React, Next.js, browser extensions, voice interfaces and document
+              retrieval.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="opensource" class="pad">
+        <div class="tag role">Contributions / 03</div>
+        <h2>Open source<span>.</span></h2>
+        <p class="focus">
+          I shipped four changes to PhoneBox and Recordly. My redis-py proposal tackles a worker
+          shutdown delay.
+        </p>
+        <div class="index-list commits">
+          <a data-merged href="https://github.com/webadderallorg/Recordly/pull/1393"
+            ><b>Recordly <small>#1393</small></b>
+            <p>Open the export menu with Ctrl or Cmd + E.</p>
+            <small>Merged ↗</small></a
+          >
+          <a data-merged href="https://github.com/ersinkoc/phonebox/pull/884"
+            ><b>PhoneBox <small>#884</small></b>
+            <p>Choose which Windows audio output the phone captures.</p>
+            <small>Merged ↗</small></a
+          >
+          <a data-merged href="https://github.com/ersinkoc/phonebox/pull/1317"
+            ><b>PhoneBox <small>#1317</small></b>
+            <p>Choose which power controls appear on the phone.</p>
+            <small>Merged ↗</small></a
+          >
+          <a data-merged href="https://github.com/ersinkoc/phonebox/pull/726"
+            ><b>PhoneBox <small>#726</small></b>
+            <p>Show the quota reset time in the phone’s time zone.</p>
+            <small>Merged ↗</small></a
+          >
+          <a href="https://github.com/redis/redis-py/pull/4718"
+            ><b>redis-py <small>#4718</small></b>
+            <p>
+              Limit the wait so a Pub/Sub worker can stop promptly during a long polling interval.
+            </p>
+            <small>Proposed ↗</small></a
+          >
+        </div>
+      </section>
+      <section class="pad" id="reading">
+        <div class="tag role">Reading / 04</div>
+        <h2>Reading notes<span>.</span></h2>
+        <p class="focus">
+          I follow <a href="https://www.anthropic.com/research">Anthropic’s research</a> and
+          <a href="https://www.anthropic.com/news">release updates</a>. These are three pieces I’ve
+          read and the questions they left me with.
+        </p>
+        <div class="shelf">
+          <a class="paper" href="https://arxiv.org/abs/1706.03762"
+            ><small>01 / Architecture ↗</small>
+            <h3>Attention Is All You Need</h3>
+            <div class="print rings"></div>
+            <p>
+              Which words need to attend to each other when a student switches between Telugu and
+              English?
+            </p></a
+          >
+          <a class="paper" href="https://rikiyat.github.io/blog/weight-space-programming/"
+            ><small>02 / Parameters ↗</small>
+            <h3>Sparks of Weight-Space Programming</h3>
+            <div class="print waves"></div>
+            <p>
+              I applied this work in Lightning OCR. How much can I compress the model before
+              recognition accuracy starts to drop?
+            </p></a
+          >
+          <a class="paper" href="https://arxiv.org/abs/2609.03874"
+            ><small>03 / Retrieval ↗</small>
+            <h3>STAIR</h3>
+            <div class="print steps"></div>
+            <p>
+              Could a textbook’s table of contents guide retrieval better than searching fixed-size
+              chunks in a RAG pipeline?
+            </p></a
+          >
+        </div>
+      </section>
+      <section id="about" class="pad">
+        <div class="tag role">About / 05</div>
+        <h2>Behind the work<span>.</span></h2>
+        <div class="bio">
+          <figure>
+            <img
+              src="assets/4.jpeg"
+              width="944"
+              height="1600"
+              loading="lazy"
+              alt="Jaswanth at the Smart India Hackathon 2025 grand finale"
+            />
+            <figcaption>Smart India Hackathon · National finalist, 2025</figcaption>
+          </figure>
+          <div>
+            <h3>Visakhapatnam, India.</h3>
+            <p>
+              I graduate from Vignan’s Institute of Information Technology in May 2027 with a
+              computer science degree. I’m looking for AI Engineer and Forward Deployed Engineer
+              roles.
+            </p>
+            <p>
+              I reached the Smart India Hackathon national finals in 2025. At Indus Network, I
+              received the ADB Memorial Leadership Award for mentoring colleagues and sharing
+              knowledge.
+            </p>
+            <a class="resume" href="assets/resume.pdf">Read my résumé ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="credentials" class="pad">
+        <div class="tag role">Credentials / 06</div>
+        <h2>Credentials<span>.</span></h2>
+        <div class="badges">
+          <a href="https://academy.claude.com/verify/39bcdfa039615e060702d047247cf1c3"
+            ><img
+              src="assets/evals.png"
+              width="450"
+              height="330"
+              alt="Introduction to evals"
+              loading="lazy"
+            />Claude Academy · Verify ↗</a
+          >
+          <a href="https://academy.claude.com/verify/29918e2a46b87a656f9abc8e623ef9a4"
+            ><img
+              src="assets/teams.png"
+              width="450"
+              height="330"
+              alt="Building effective human-agent teams (beta)"
+              loading="lazy"
+            />Claude Academy · Verify ↗</a
+          >
+
+          <a href="https://academy.claude.com/verify/2d55794eab151978444877fd8c9c8ed8"
+            ><img
+              src="assets/claude101.png"
+              width="450"
+              height="330"
+              alt="Claude 101"
+              loading="lazy"
+            />Claude Academy · Verify ↗</a
+          >
+          <a href="https://academy.claude.com/verify/26fa84dbfac9850f009fdbb9596b9318"
+            ><img
+              src="assets/fluency.png"
+              width="450"
+              height="330"
+              alt="AI Fluency, Framework and foundations"
+              loading="lazy"
+            />Claude Academy · Verify ↗</a
+          >
+          <a
+            class="openbadge"
+            href="https://oaiacademy.credential.net/417344cb-3d87-468a-aa6c-0178622de006#acc.osTm548r"
+            ><b>AI Foundations</b>OpenAI Academy · Verify ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="pad">
+      <div class="tag role">Contact / 07</div>
+      <h2><img src="assets/1.jpeg" loading="lazy" alt="" />Let’s talk<span>.</span></h2>
+      <a class="resume" href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com ↗</a>
+      <form hidden id="contact-form" method="post" action="/api/contact">
+        <label>Your name<input name="name" autocomplete="name" maxlength="80" required /></label>
+        <label
+          >Email address<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+        /></label>
+        <label
+          >Message<textarea
+            rows="3"
+            maxlength="2000"
+            name="message"
+            required
+            placeholder="What would you like to build?"
+          ></textarea>
+        </label>
+        <div>
+          <button class="pill" type="submit">Send message <i>↗</i></button>
+          <p role="status"></p>
+        </div>
+        <small>Messages go to my private inbox. Please leave out sensitive details.</small>
+      </form>
+      <div class="end"><small>© Jaswanth Dangeti</small><a href="#top">Back to top ↑</a></div>
+    </footer>
+  </body>
+</html>

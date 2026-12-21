@@ -1,0 +1,229 @@
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const { pathToFileURL } = require("node:url");
+const fs = require("node:fs");
+async function run() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+  try {
+    for (const width of [320, 390, 768, 1440]) {
+      const page = await browser.newPage({
+        viewport: { width, height: 840 },
+        reducedMotion: "reduce",
+      });
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      page.on("requestfailed", (r) => errors.push(r.url()));
+      await page.goto(pathToFileURL("index.html").href);
+      const links = await page.locator("a").evaluateAll((nodes) => nodes.map((a) => a.href));
+      assert.deepEqual(
+        links.filter((url) => url.startsWith("mailto:")),
+        Array(2).fill("mailto:jaswanthsrisai096@gmail.com"),
+      );
+      assert(
+        links.includes("https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/"),
+      );
+      assert(links.includes("https://www.codechef.com/users/jaswanth_1004"));
+      for (const slug of [
+        "171-code",
+        "Komute-Local",
+        "LightOCR-WeightSpace",
+        "bolo-tutor",
+        "RAG-QB-answerer",
+        "Insta-Automation",
+        "File-explorer-Rust",
+        "AuthentiTrace",
+      ])
+        assert(links.includes("https://github.com/jassu-Workspace/" + slug), slug);
+      for (const key of ["skills", "opensource", "reading", "credentials"])
+        assert(await page.locator("#" + key).isVisible(), key);
+      assert.equal(await page.locator("#opensource a[data-merged]").count(), 4);
+      assert.equal(await page.locator("#credentials a[href*='academy.claude.com']").count(), 4);
+      assert(
+        links.includes(
+          "https://oaiacademy.credential.net/417344cb-3d87-468a-aa6c-0178622de006#acc.osTm548r",
+        ),
+      );
+      assert.equal(await page.locator("#reading a.paper").count(), 3);
+      assert(!(await page.locator("main").innerText()).includes("380 ms"));
+      if (width <= 950) {
+        const summary = page.locator(".menu summary");
+        await summary.click();
+        await page.keyboard.press("Escape");
+        assert.equal(await page.locator(".menu[open]").count(), 0);
+        await summary.click();
+        await page.locator(".menu a[href='#reading']").click();
+        assert.equal(new URL(page.url()).hash, "#reading");
+        assert.equal(await page.locator(".menu[open]").count(), 0);
+      }
+      for (const path of ["docs/ACCEPTANCE_REPORT.md", "security/piiLeak.test.ts"])
+        assert(
+          links.some((url) => url.endsWith(path)),
+          path,
+        );
+      const cases = ["komute", "ocr", "agent", "media"];
+      assert.deepEqual(
+        await page.locator("#work article").evaluateAll((nodes) => nodes.map((n) => n.id)),
+        cases,
+      );
+      assert.deepEqual(
+        await page.locator(".jump a").evaluateAll((nodes) => nodes.map((n) => n.hash.slice(1))),
+        cases,
+      );
+      assert.match(await page.locator("#komute").innerText(), /Komute Local/);
+      assert.match(await page.locator("#komute .report").innerText(), /prototype/i);
+      assert.match(await page.locator("#ocr .story").innerText(), /research implementation/i);
+      assert.match(await page.locator("#komute").innerText(), /Indus Network/i);
+      assert.match(await page.locator("#komute").innerText(), /verification layer/i);
+      assert.match(await page.locator("#komute").innerText(), /1.85/);
+      assert.equal(await page.locator("#komute a[href$='/Komute-Local']").count(), 1);
+      assert.match(await page.locator("#ocr").innerText(), /Lightning OCR/);
+      assert.equal(await page.locator("#ocr a[href*='weight-space-programming']").count(), 1);
+      for (const a of ["#komute", "#agent", "#ocr"]) {
+        await page.locator(".jump a[href='" + a + "']").click();
+        assert.equal(new URL(page.url()).hash, a);
+        await page
+          .locator('.jump a[aria-current="location"][href="' + a + '"]')
+          .waitFor({ timeout: 2000 });
+        const box = await page.locator(a).boundingBox();
+        assert(box.y >= 0 && box.y < 150);
+      }
+      const snapshots = page.locator(".snapshot input");
+      await snapshots.first().check();
+      assert((await page.locator(".snapshot output").innerText()).includes("969.72"));
+      await snapshots.nth(1).check();
+      assert.equal(await page.locator(".snapshot output").innerText(), "518.25 MiB");
+      await snapshots.last().check();
+      assert((await page.locator(".snapshot output").innerText()).includes("455.73"));
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator(".portrait img").getAttribute("src"), "assets/2.jpeg");
+      assert.equal(
+        await page.locator(".portrait").evaluate((el) => getComputedStyle(el).borderTopLeftRadius),
+        "50%",
+      );
+      assert(await page.evaluate(() => document.fonts.check("32px Hand")));
+      assert(
+        await page
+          .locator(".hero")
+          .evaluate((el) => getComputedStyle(el, "::after").content.includes("Jaswanth")),
+      );
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      await page.evaluate(() =>
+        Promise.all(
+          [...document.images].map((img) => {
+            img.loading = "eager";
+            return img.decode();
+          }),
+        ),
+      );
+      assert.equal(await page.evaluate(() => document.documentElement.scrollHeight), height);
+      assert(await page.evaluate(() => document.fonts.check("500 20px DM")));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+      assert.equal(await page.locator(".opening").isVisible(), false);
+      assert(
+        await page.evaluate(() =>
+          Array.from(document.links).every((a) =>
+            a.getAttribute("href").startsWith("#")
+              ? document.getElementById(a.hash.slice(1))
+              : /^(https:|mailto:|file:)/.test(a.protocol),
+          ),
+        ),
+      );
+      assert(
+        fs
+          .readFileSync(await page.locator('a[href$=".pdf"]').first().getAttribute("href"))
+          .toString("ascii", 0, 4) === "%PDF",
+      );
+      const toggle = page.getByRole("checkbox");
+      await toggle.focus();
+      for (const state of [false, true]) {
+        await page.keyboard.press("Space");
+        assert.equal(await toggle.isChecked(), state);
+        assert.equal(await page.locator(".mask").isVisible(), state);
+        assert.equal((await page.locator(".record").innerText()).includes("Alex Morgan"), !state);
+      }
+      await page.locator(".story summary").first().click();
+      assert(await page.locator("details[open]").count());
+      assert.deepEqual(errors, []);
+      console.log(width, "PASS");
+      await page.close();
+    }
+    const page = await browser.newPage({
+      viewport: { width: 1280, height: 800 },
+      reducedMotion: "no-preference",
+    });
+    await page.goto(pathToFileURL("index.html").href);
+    const opening = page.locator(".opening");
+    assert.equal(await opening.count(), 1);
+    assert(await opening.isVisible());
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const mark = await page.locator(".logo").evaluate((el) => {
+        const flight = el.getAnimations().find((a) => a.animationName === "dock");
+        if (!flight) return null;
+        flight.pause();
+        return [350, 820, 1400].map((t) => {
+          flight.currentTime = t;
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return { cx: x + width / 2, cy: y + height / 2, width };
+        });
+      });
+      assert(mark, "Header logo must carry the intro");
+      const [start, mid, end] = mark;
+      assert(Math.abs(start.cx - width / 2) < 3 && Math.abs(start.cy - 400) < 3);
+      assert(start.width > 80 && start.width > mid.width && mid.width > end.width);
+      assert(start.cx > mid.cx && mid.cx > end.cx && end.cx < width * 0.2 && end.cy < 70);
+      await page.locator(".logo").evaluate((el) => el.getAnimations().forEach((a) => a.finish()));
+      if (width === 390) await page.reload();
+    }
+    assert.equal(await opening.evaluate((el) => getComputedStyle(el).pointerEvents), "none");
+    await opening.waitFor({ state: "hidden", timeout: 1800 });
+    assert(await page.locator(".intro h1").isVisible());
+    const direct = await browser.newPage({ reducedMotion: "no-preference" });
+    await direct.goto(pathToFileURL("index.html").href + "#ocr");
+    assert.equal(await direct.locator(".opening").isVisible(), false);
+    assert((await direct.locator(".logo").boundingBox()).width < 70);
+    await direct.goto(pathToFileURL("index.html").href + "?keyboard");
+    await direct.keyboard.press("Tab");
+    assert(await direct.locator(".logo").evaluate((el) => document.activeElement === el));
+    assert.equal(await direct.locator(".opening").isVisible(), false);
+    assert((await direct.locator(".logo").boundingBox()).width < 70);
+    await direct.close();
+    console.log("Intro and direct links PASS");
+    const measure = async (fraction) =>
+      page.evaluate(async (fraction) => {
+        const article = document.querySelector("#komute");
+        window.scrollTo({
+          top: article.getBoundingClientRect().top + scrollY - innerHeight * fraction,
+          behavior: "instant",
+        });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return getComputedStyle(article.querySelector(".visual")).clipPath;
+      }, fraction);
+    const entering = await measure(0.85);
+    const settled = await measure(0.12);
+    assert.notEqual(entering, settled);
+    const chart = page.locator(".switches label").first();
+    const chartFrame = async (fraction) =>
+      chart.evaluate(async (label, fraction) => {
+        window.scrollBy({
+          top: label.getBoundingClientRect().top - innerHeight * fraction,
+          behavior: "instant",
+        });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return getComputedStyle(label, "::after").clipPath;
+      }, fraction);
+    assert.notEqual(await chartFrame(0.91), await chartFrame(0.48));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await chartFrame(0.91), "none");
+    assert.equal(await measure(0.85), "none");
+    console.log("Scroll reveal and reduced motion PASS");
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+}
+run().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

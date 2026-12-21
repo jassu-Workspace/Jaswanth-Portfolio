@@ -1,0 +1,95 @@
+@font-face {
+  font-family: Anton;
+  src: url(anton.woff2);
+}
+:root {
+  --accent: #d3ff49;
+  --ink: #121310;
+  --paper: #f0f2ea;
+}
+.hero {
+  background: #0b0c0c;
+  color: white;
+}
+.portrait {
+  left: 29%;
+  mask-image: linear-gradient(90deg, transparent 4%, black 52%);
+  background: #151612;
+}
+.portrait img {
+  filter: grayscale(1) contrast(1.4) brightness(0.77);
+  mix-blend-mode: luminosity;
+}
+.portrait:after {
+  inset: 0;
+  background:
+    linear-gradient(180deg, #080909aa, transparent 45%, #080909be),
+    repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 4px);
+}
+h1,
+h2,
+h3 {
+  font-family: Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  font-weight: 400;
+}
+h1 {
+  font-size: min(11vw, 16.2vh);
+  margin: 0.16em 0;
+}
+.hero p {
+  color: #d6d6d5;
+}
+.hero strong,
+.hero .role,
+.scroll,
+.hero a:hover {
+  color: var(--accent);
+}
+.pill,
+.talk {
+  background: var(--accent);
+  color: #10110e;
+  border-radius: 4px;
+  border: 0;
+}
+.hero .pill:hover,
+.hero .talk:hover {
+  background: white;
+  color: black;
+}
+.scroll b:after {
+  background: var(--accent);
+}
+.identity {
+  background: #c1ef48;
+}
+#work span,
+#experience span,
+#work .role:before,
+#experience .role:before {
+  color: #5c7500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait:after {
+    animation: scanlines 5s infinite linear;
+  }
+  @keyframes scanlines {
+    to {
+      background-position:
+        0 0,
+        0 40px;
+    }
+  }
+}
+@media (max-width: 720px) {
+  h1 {
+    font-size: 18vw;
+  }
+  .portrait {
+    left: auto;
+    mask-image: linear-gradient(transparent, black 36%);
+  }
+}

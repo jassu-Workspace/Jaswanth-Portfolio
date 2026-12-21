@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jaswanth Dangeti, AI systems and full-stack engineer in Visakhapatnam. Identity verification, browser inference and media forensics."
+    />
+    <title>Jaswanth Dangeti — AI Systems Engineer</title>
+    <link rel="icon" href="../../assets/jd.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="studio.css"></head>
+  <body id="top">
+    <main>
+      <section class="hero">
+        <div class="portrait">
+          <img src="../../assets/3.jpeg" alt="Jaswanth Dangeti" fetchpriority="high" />
+        </div>
+        <header>
+          <a class="logo" href="#top" aria-label="Jaswanth Dangeti home">JD<span>.</span></a>
+          <nav>
+            <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a>
+          </nav>
+          <a class="talk" href="mailto:jaswanthsrisai096@gmail.com">Let's talk <i>↗</i></a>
+        </header>
+        <div class="intro">
+          <div class="tag role">AI Systems Engineer</div>
+          <h1>Jaswanth Dangeti<span>.</span></h1>
+          <p>
+            I build AI systems for browsers and servers. At Komute, I cut manual identity reviews by
+            <strong>42%.</strong>
+          </p>
+          <div class="actions">
+            <a class="pill" href="#work">View work <i>↓</i></a>
+            <a class="resume" href="../../assets/resume.pdf">Résumé <i>↗</i></a>
+          </div>
+        </div>
+        <div class="base">
+          <a class="scroll tag" href="#work"><b></b>Scroll to explore</a>
+          <div class="social">
+            <a href="https://www.codechef.com/users/jaswanth_1004">CodeChef ↗</a>
+            <a href="https://github.com/jassu-Workspace">GitHub ↗</a
+            ><a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/"
+              >LinkedIn ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="work" class="pad">
+        <div class="tag role">Portfolio / 01</div>
+        <h2>Selected work<span>.</span></h2>
+        <article>
+          <div class="visual identity" aria-hidden="true">
+            <div class="document">
+              <div class="tag">Identity check &nbsp; / &nbsp; Sample</div>
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="36" r="21" />
+                <path d="M11 92 Q11 59 50 59 T89 92Z" />
+              </svg>
+              <div class="lines"></div>
+              <div class="verified">✓ Verified</div>
+            </div>
+          </div>
+          <div class="story">
+            <small>01 / Production · Indus Network</small>
+            <h3>Komute</h3>
+            <p>
+              I built the service that checks Canadian driving licences against a user’s face. It
+              runs on 4 GB of RAM.
+            </p>
+            <strong>42% fewer manual reviews</strong>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                OCR extracts licence fields. The server crops the portrait before face matching to
+                keep the licence number private. Signed requests expire to prevent photo reuse.
+              </p>
+            </details>
+            <a href="https://komute.org/">Visit Komute ↗</a>
+          </div>
+        </article>
+        <article>
+          <div class="visual privacy">
+            <div class="sample">
+              <div class="tag">Browser preview / Sample</div>
+              <div class="record">
+                <div class="avatar">AM</div>
+                <div>Alex Morgan<br /><small>alex@example.org</small></div>
+                <div class="mask" aria-hidden="true"></div>
+              </div>
+              <label><input type="checkbox" checked />Redact personal data</label>
+            </div>
+          </div>
+          <div class="story">
+            <small>02 / On-device AI · ISRO PS 26171</small>
+            <h3>Project 171</h3>
+            <p>
+              My browser agent detects private information before a cloud model sees the page.
+              Toggle the sample to preview redaction.
+            </p>
+            <strong>25 categories of sensitive data</strong>
+            <details>
+              <summary>Inside the extension</summary>
+              <p>
+                The extension runs a quantized YOLOv8n detector and OCR locally through WebGPU or
+                WebAssembly. The browser sends a masked copy to the model. This illustration uses
+                fixed sample data.
+              </p>
+            </details>
+          </div>
+        </article>
+        <article>
+          <div class="visual forensic">
+            <img
+              loading="lazy"
+              src="../../assets/3.jpeg"
+              alt="Sample portrait for the media forensics illustration"
+            />
+            <div class="scan"></div>
+            <div class="tag">Fig. 03 / Image analysis</div>
+          </div>
+          <div class="story">
+            <small>03 / Media forensics · Lead developer</small>
+            <h3>AuthentiTrace</h3>
+            <p>
+              I built a media verification service that checks image metadata, compression artifacts
+              and signs of synthetic generation.
+            </p>
+            <strong>~380 ms per image on CPU</strong>
+            <details>
+              <summary>Model and inference</summary>
+              <p>
+                I trained a 21.6 million parameter classifier with an EfficientNet-V2-S backbone. I
+                exported it to ONNX for CPU inference and logged results in a hash chain.
+              </p>
+            </details>
+            <a href="https://github.com/jassu-Workspace/AuthentiTrace">View source ↗</a>
+          </div>
+        </article>
+      </section>
+      <section id="about" class="pad">
+        <div class="tag role">About / 02</div>
+        <h2>Behind the work<span>.</span></h2>
+        <div class="bio">
+          <figure>
+            <img
+              src="../../assets/4.jpeg"
+              width="944"
+              height="1600"
+              loading="lazy"
+              alt="Jaswanth at the Smart India Hackathon 2025 grand finale"
+            />
+            <figcaption>Smart India Hackathon · National finalist, 2025</figcaption>
+          </figure>
+          <div>
+            <h3>Based in Visakhapatnam, India.</h3>
+            <p>
+              I’m Jaswanth, a full-stack engineer studying computer science at Vignan’s Institute of
+              Information Technology. I graduate in May 2027.
+            </p>
+            <p>
+              I like working with tight limits. Can a browser hide private data before it leaves a
+              tab? Can a verification service fit on a 4 GB machine? Those questions shape what I
+              build.
+            </p>
+            <a class="resume" href="../../assets/resume.pdf">Read my résumé ↗</a>
+          </div>
+        </div>
+      </section>
+      <section id="experience" class="pad">
+        <div class="tag role">Experience / 03</div>
+        <h2>Track record<span>.</span></h2>
+        <div class="row">
+          <small>Dec 2025 — Present</small>
+          <h3>Full Stack Engineer</h3>
+          Indus Network LLC
+        </div>
+        <div class="row">
+          <small>Nov 2024 — Dec 2025</small>
+          <h3>Engineering Intern</h3>
+          Indus Network LLC
+        </div>
+        <div class="row">
+          <small>Open source</small>
+          <h3>Contributions</h3>
+          <div class="links">
+            <a href="https://github.com/redis/redis-py/pull/4718">redis-py ↗</a
+            ><a href="https://github.com/ersinkoc/phonebox/pulls?q=author%3Ajassu-Workspace"
+              >PhoneBox ↗</a
+            ><a href="https://github.com/webadderallorg/Recordly/pulls?q=author%3Ajassu-Workspace"
+              >Recordly ↗</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="pad">
+      <div class="tag role">Contact / 04</div>
+      <h2><img src="../../assets/2.jpeg" loading="lazy" alt="" />Let’s talk<span>.</span></h2>
+      <a class="resume" href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com ↗</a>
+      <div class="end"><small>© Jaswanth Dangeti</small><a href="#top">Back to top ↑</a></div>
+    </footer>
+  </body>
+</html>
