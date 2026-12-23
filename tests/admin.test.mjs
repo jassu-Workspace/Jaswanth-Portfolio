@@ -142,6 +142,14 @@ test("allows only the two periods", async (t) => {
   await open(password, "/admin?days=9999%20day%20or%201");
   assert(calls.every(({ sql }) => /interval 7 day/.test(sql) && !sql.includes("9999")));
 });
+test("ignores test visits from before launch", async (t) => {
+  const calls = setup(t);
+  await open();
+  for (const { sql } of calls) {
+    const reads = sql.split("from events").length - 1;
+    assert.equal(sql.split("toUnixTimestamp(timestamp) >= 1798046100").length - 1, reads);
+  }
+});
 test("explains an empty period", async (t) => {
   setup(t, {
     reply: (name) =>

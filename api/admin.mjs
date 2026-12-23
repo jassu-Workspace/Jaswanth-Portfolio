@@ -27,6 +27,7 @@ const names = {
   mask: "Text masking",
   face: "Face masking",
 };
+const LAUNCH = 1798046100; // 23 Dec 2026, 17:15 UTC. Earlier events are test visits.
 const label = (name) => (Object.hasOwn(names, name) ? names[name] : String(name));
 // Anyone can send events with the public token, so treat every value as hostile.
 const safe = (text) =>
@@ -101,7 +102,7 @@ async function query(name, sql) {
 }
 
 function load(days) {
-  const period = `properties.$host = 'jaswanth.dpdns.org' and timestamp >= now() - interval ${days} day`;
+  const period = `properties.$host = 'jaswanth.dpdns.org' and toUnixTimestamp(timestamp) >= ${LAUNCH} and timestamp >= now() - interval ${days} day`;
   const source =
     "coalesce(nullIf(toString(properties.utm_source), ''), nullIf(toString(properties.$referring_domain), '$direct'), 'Direct')";
   const visitors = "toFloat(uniq(distinct_id))";
