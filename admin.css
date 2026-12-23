@@ -1,0 +1,144 @@
+@font-face {
+  font-family: DM;
+  src: url(assets/DMSans-latin-variable.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --ink: #2f3c2b;
+  --paper: #f6f0e4;
+  --accent: #b94123;
+  --line: #2f3c2b33;
+}
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  font:
+    500 16px/1.5 DM,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+header,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+header {
+  justify-content: space-between;
+}
+h1 {
+  margin: 0;
+  font:
+    400 40px/1.1 Georgia,
+    serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+nav a {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+nav [aria-current] {
+  border-color: var(--accent);
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  margin: 32px 0 40px;
+  padding: 24px 0;
+  border-block: 1px solid var(--line);
+}
+dt {
+  font-size: 14px;
+}
+dd {
+  margin: 0;
+  font:
+    400 36px/1.2 Georgia,
+    serif;
+}
+main > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 40px 48px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  align-self: start;
+  table-layout: fixed;
+}
+caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 700;
+}
+th,
+td {
+  padding: 6px 0;
+  text-align: left;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+th + td {
+  width: 80px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 4px;
+  appearance: none;
+  border: 0;
+  background: none;
+}
+progress::-webkit-progress-bar {
+  background: none;
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+h2 {
+  margin: 48px 0 8px;
+  font:
+    700 16px/1.5 DM,
+    Arial,
+    sans-serif;
+}
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+time {
+  display: inline-block;
+  min-width: 130px;
+  font-weight: 700;
+}

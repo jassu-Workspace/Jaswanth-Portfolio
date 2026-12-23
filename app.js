@@ -177,3 +177,19 @@ runFace.addEventListener("click", async () => {
     runFace.disabled = false;
   }
 });
+
+// Analytics run only on the live site. Open /?notrack once to exclude a browser.
+let track = location.hostname === "jaswanth.dpdns.org";
+try {
+  if (new URLSearchParams(location.search).has("notrack")) {
+    track = false;
+    localStorage.setItem("folio-notrack", "1");
+  }
+  if (localStorage.getItem("folio-notrack")) track = false;
+} catch {
+  // Storage can be disabled. The page still works without it.
+}
+if (track)
+  addEventListener("load", () =>
+    import("./analytics.mjs").then((analytics) => analytics.start()).catch(() => {}),
+  );

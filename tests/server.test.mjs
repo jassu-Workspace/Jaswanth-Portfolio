@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -46,6 +46,23 @@ test("only public files are served", async (t) => {
     "application/pdf",
   );
   assert.match((await fetch(url)).headers.get("content-security-policy"), /default-src 'self'/);
+});
+test("both hosts send the same security policy", async (t) => {
+  const { url } = await fixture(t);
+  const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url)));
+  const policy = config.headers[0].headers.find((h) => h.key === "Content-Security-Policy").value;
+  assert.equal((await fetch(url)).headers.get("content-security-policy"), policy);
+  assert.match(policy, /connect-src 'self' https:\/\/eu\.i\.posthog\.com;/);
+  assert.match(policy, /script-src 'self' 'wasm-unsafe-eval';/);
+});
+test("serves the analytics files", async (t) => {
+  const { url } = await fixture(t);
+  for (const file of [
+    "/analytics.mjs",
+    "/assets/analytics/posthog.mjs",
+    "/assets/analytics/posthog-license.txt",
+  ])
+    assert.equal((await fetch(url + file)).status, 200, file);
 });
 test("stores messages without echoing private data and limits repeated submissions", async (t) => {
   const { db, send } = await fixture(t);

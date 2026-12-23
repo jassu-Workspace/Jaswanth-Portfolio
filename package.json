@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.mjs",
     "inbox": "node server.mjs inbox",
-    "test": "node --test tests/server.test.mjs",
-    "test:browser": "node tests/portfolio.cjs && node tests/contact.cjs"
+    "test": "node --test tests/server.test.mjs tests/geo.test.mjs tests/admin.test.mjs",
+    "test:browser": "node tests/portfolio.cjs && node tests/contact.cjs && node tests/analytics.cjs"
   }
 }

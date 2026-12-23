@@ -24,6 +24,9 @@ const files = [
   "folio.css",
   "style.css",
   "app.js",
+  "analytics.mjs",
+  "assets/analytics/posthog.mjs",
+  "assets/analytics/posthog-license.txt",
   "evidence/stress.json",
   "evidence/ocr.py",
   "assets/inference/face.mjs",
@@ -79,7 +82,7 @@ export function createApp(db) {
     async (req, res) => {
       res.setHeader(
         "Content-Security-Policy",
-        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://eu.i.posthog.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
       );
       res.setHeader("X-Content-Type-Options", "nosniff");
       res.setHeader("Referrer-Policy", "no-referrer");

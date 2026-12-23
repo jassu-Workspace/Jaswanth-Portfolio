@@ -16,6 +16,23 @@ Set HOST and PORT for your hosting environment. Use HTTPS on public deployments.
 The server accepts five messages per socket IP per ten-minute window.
 A reverse proxy shares its quota across visitors. Configure client rate limits at the proxy before public use.
 
+## Analytics
+
+`analytics.mjs` runs only on jaswanth.dpdns.org. It sends page views, scroll depth, pointer positions, active time per section, link labels and demo use to PostHog (EU).
+It adds the country and city from `api/geo.mjs`. It sets no cookies and sends no typed text or link addresses.
+Keep `autocapture` off. The contact draft link and the masking demo contain what a visitor typed.
+
+Open `/?notrack` once in each browser that you want to exclude.
+Tag shared links by channel and company: `/?utm_source=job_application&utm_campaign=acme`.
+
+View the results at `/admin` on Vercel. The Node server does not serve this page. Add these settings to the Vercel project for Production, then redeploy:
+
+- `ADMIN_PASSWORD`: a random password of 16 characters or more. The username can be anything.
+- `POSTHOG_KEY`: a PostHog personal API key limited to this project, with only the Query Read permission.
+- `POSTHOG_PROJECT_ID`: the number in the PostHog project settings.
+
+To update the library, copy `dist/module.no-external.js` from the `posthog-js` package to `assets/analytics/posthog.mjs`. The current version is 1.467.9. Then run the browser checks.
+
 ## Checks
 
 Run `npm test` for the SQLite and HTTP tests.
