@@ -5,9 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Jaswanth Dangeti is seeking AI Engineer roles. Explore his work in production identity verification, on-device inference and OCR model compression."
+      content="Jaswanth Dangeti is an AI full-stack engineer. He builds React and Next.js apps, FastAPI services and on-device AI, with tests and live demos."
     />
-    <title>Jaswanth Dangeti — AI Engineer Portfolio</title>
+    <title>Jaswanth Dangeti — AI Full-Stack Engineer</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jaswanth.dpdns.org/" />
+    <meta property="og:title" content="Jaswanth Dangeti — AI Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="React and Next.js apps, FastAPI services and on-device AI, with tests and live demos."
+    />
+    <meta property="og:image" content="https://jaswanth.dpdns.org/assets/preview.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/jd.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="folio.css" />
@@ -61,11 +70,12 @@
           <a class="talk" href="mailto:jaswanthsrisai096@gmail.com">Let's talk <i>↗</i></a>
         </header>
         <div class="intro">
-          <div class="tag role">Target role · AI Engineer</div>
+          <div class="tag role">Target role · AI Full-Stack Engineer</div>
           <h1>Jaswanth<br />Dangeti<span>.</span></h1>
           <p>
-            I built <strong>Komute’s driver verification layer</strong> at Indus Network. It runs on
-            4 GB of RAM. I also build browser agents and compress OCR models for CPUs.
+            I build AI products <strong>end to end</strong>: React and Next.js screens, FastAPI
+            services, and the models behind them. At Indus Network, I contribute to Komute’s driver
+            verification.
           </p>
           <div class="actions">
             <a class="pill" href="#work">Explore work <i>↓</i></a>
@@ -91,8 +101,8 @@
           <p>Engineering Intern · Nov 2024 → Full Stack Engineer · Dec 2025</p>
         </div>
         <p>
-          I contribute to <em>five projects</em> at Indus Network. Two are nearing launch. To catch
-          regressions before release, I built tools that test more than 20 endpoints.
+          I contribute to <em>five projects</em> at Indus Network. Two are nearing launch. I work on
+          verification services and build the tools that test more than 20 endpoints before release.
         </p>
       </section>
       <section id="work" class="pad">
@@ -100,28 +110,29 @@
         <h2>Selected work<span>.</span></h2>
         <div class="chapters">
           <div class="jump" aria-label="Project index" role="navigation">
-            <a href="#komute">Komute</a><a href="#ocr">Lightning OCR</a>
-            <a href="#agent">Project 171</a><a href="#media">Media</a>
+            <a href="#komute">Komute</a><a href="#vaani">Vaani Tutor</a>
+            <a href="#agent">Project 171</a><a href="#ocr">Lightning OCR</a>
           </div>
           <article id="komute">
             <div class="story">
-              <small>01 / Company project · Indus Network</small>
+              <small>01 / Company work · Indus Network</small>
               <h3>Komute</h3>
               <p>
-                I built <a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>,
-                the driver verification layer for Indus Network’s Komute platform. It reads licence
-                barcodes, matches selfies to licence photos and checks vehicle plates.
+                Komute is a ride-sharing platform. I’m a contributor to its driver verification
+                services, which replaced manual driver checks and run on a 4 GB server.
               </p>
-              <strong>Production verification runs on 4 GB of RAM.</strong>
+              <strong>My own prototype: Komute Local</strong>
               <p>
-                Drivers upload a licence and selfie. Most complete verification automatically. An
-                uncertain match goes to a reviewer. An unreadable document prompts a retake.
+                I then built
+                <a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>, an offline
+                version. It reads the licence barcode, matches the selfie to the licence photo and
+                checks the plate. No photo leaves the machine.
               </p>
               <div class="routing">
-                <label for="scenario">Try a driver onboarding scenario</label>
+                <label for="scenario">See how the prototype responds</label>
                 <select id="scenario">
                   <option value="pass">Checks pass</option>
-                  <option value="review">Low confidence</option>
+                  <option value="mismatch">Different face</option>
                   <option value="retry">Unreadable licence</option>
                   <option value="error">Service failure</option>
                 </select>
@@ -130,9 +141,7 @@
                   <li>Face match</li>
                   <li>Decision</li>
                 </ol>
-                <output id="decision" for="scenario"
-                  >The driver continues without manual review.</output
-                >
+                <output id="decision" for="scenario">Every check passed. The API returns APPROVED.</output>
               </div>
               <details>
                 <summary>What three real licences revealed</summary>
@@ -144,24 +153,29 @@
                 </p>
               </details>
               <details>
-                <summary>Privacy and failure handling</summary>
+                <summary>How I prepared it for another team</summary>
                 <p>
-                  I crop the portrait on the server so the face matcher never sees the licence
-                  number. I added time-limited signatures and replay checks. An unreadable barcode
-                  prompts a retake. An internal error returns no decision.
+                  I wrote an
+                  <a
+                    href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/INTEGRATION_GUIDE.md"
+                    >integration guide</a
+                  >
+                  for the main app’s developers, with error codes, timeouts and retry rules. One
+                  script sets up a fresh Windows machine. A live page shows CPU, memory and model
+                  status.
                 </p>
               </details>
               <details>
-                <summary>How I tested the offline prototype</summary>
+                <summary>What still blocks production</summary>
                 <p>
-                  I ran 50 sequential requests on Windows with two CPU threads. Peak memory excludes
-                  liveness detection. The integration test used licence photos as stand-ins for
-                  selfies. It cannot establish face-match accuracy.
+                  The prototype has no liveness model, and I haven’t measured face-match accuracy on
+                  real selfies. I listed every open gate in the
+                  <a
+                    href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md"
+                    >acceptance report</a
+                  >. The speed and memory figures come from 50 sequential Windows runs with two CPU
+                  threads.
                 </p>
-                <a
-                  href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md"
-                  >Read the acceptance report ↗</a
-                >
               </details>
               <a href="https://komute.org/">Visit Komute ↗</a>
             </div>
@@ -179,7 +193,7 @@
                 </div>
               </div>
               <div class="report" id="local">
-                <small>Offline prototype · Windows · 50 runs</small>
+                <small>Komute Local prototype · Windows · 50 runs</small>
                 <div class="measure"><b>1.43 s</b> Median</div>
                 <div class="measure"><b>1.85 s</b> 95th percentile</div>
                 <div class="measure"><b>383 MB</b> Peak RAM¹</div>
@@ -187,149 +201,53 @@
               </div>
             </div>
           </article>
-          <article id="ocr">
-            <div class="visual weights">
-              <fieldset class="snapshot">
-                <legend class="tag">LightOnOCR-3 · 0.8B / Disk size</legend>
-                <output>455.73 MiB</output>
-
-                <div class="switches">
-                  <label
-                    ><input
-                      type="radio"
-                      name="version"
-                      value="969.73"
-                      data-exact="24/24"
-                      data-median="2.85 s"
-                      data-peak="2181 MiB"
-                      data-cer="0.00%"
-                      data-wer="0.00%"
-                      data-rate="21.2"
-                    />Original <span>969.73 MiB</span></label
-                  >
-                  <label
-                    ><input
-                      type="radio"
-                      name="version"
-                      value="518.25"
-                      data-exact="24/24"
-                      data-median="1.90 s"
-                      data-peak="1842 MiB"
-                      data-cer="0.00%"
-                      data-wer="0.00%"
-                      data-rate="33.1"
-                    />First pass <span>518.25 MiB</span></label
-                  >
-                  <label
-                    ><input
-                      type="radio"
-                      name="version"
-                      value="455.73"
-                      data-exact="24/24"
-                      data-median="1.93 s"
-                      data-peak="1916 MiB"
-                      data-cer="0.00%"
-                      data-wer="0.00%"
-                      data-rate="32.2"
-                      checked
-                    />Compact <span>455.73 MiB</span></label
-                  >
-                </div>
-                <dl class="readout" aria-live="polite">
-                  <div>
-                    <dt>Exact slips</dt>
-                    <dd id="exact">24/24</dd>
-                  </div>
-                  <div>
-                    <dt>Median</dt>
-                    <dd id="median">1.93 s</dd>
-                  </div>
-                  <div>
-                    <dt>Peak RAM</dt>
-                    <dd id="peak">1916 MiB</dd>
-                  </div>
-                  <div>
-                    <dt>Char. error</dt>
-                    <dd id="cer">0.00%</dd>
-                  </div>
-                  <div>
-                    <dt>Word error</dt>
-                    <dd id="wer">0.00%</dd>
-                  </div>
-                  <div>
-                    <dt>Slips / min</dt>
-                    <dd id="rate">32.2</dd>
-                  </div>
-                </dl>
-                <small class="run-note"
-                  >CPU · 24 synthetic order slips per version · Select a version to compare.</small
-                >
-              </fieldset>
+          <article id="vaani">
+            <div class="visual voice">
+              <img
+                src="assets/vaani.jpeg"
+                width="860"
+                height="720"
+                loading="lazy"
+                alt="Three Vaani Tutor screens: asking a doubt by voice, a three-step Telugu lesson and a spoken quiz"
+              />
             </div>
             <div class="story">
-              <small>02 / Research-inspired compression</small>
-              <h3>Lightning OCR</h3>
+              <small>02 / Full-stack product · Hackathon</small>
+              <h3>Vaani Tutor</h3>
               <p>
-                Could a smaller OCR model read the same orders on a laptop CPU? I quantized
-                LightOnOCR-3 and compared three versions on identical inputs.
+                Students ask a physics doubt in Telugu mixed with English. They hear a short lesson,
+                then answer aloud. A wrong answer gets one hint and one retry.
               </p>
-              <strong>53% less disk space · 32% lower median latency</strong>
+              <strong>React 19 · FastAPI · Docker · Android · 313 passing tests</strong>
               <p>
-                All three versions matched all 24 synthetic slips. The compact model took 1.93
-                seconds per slip at the median, down from 2.85. The first pass had the lowest peak
-                memory. I’d choose it for a RAM limit and the compact version for a smaller
-                download.
+                <a href="https://vaani-tutor.vercel.app/">Try the live app ↗</a><br />The free server
+                can take a minute to wake. Built-in lessons work without an AI key.
               </p>
               <details>
-                <summary>Where all three models failed</summary>
+                <summary>How the pieces fit together</summary>
                 <p>
-                  On six extra slips with similar-looking characters at 80 or 96 pixels wide, no
-                  model got a whole slip right. The compact version read a B as an 8 in this
-                  reference.
-                </p>
-                <pre class="example-case">
-Expected   K0Q1-17975BZ
-Compact    K0Q1-179758Z</pre>
-                <p>
-                  I’d ask for a clearer scan before accepting an order ID from a low-resolution
-                  image. <a href="evidence/stress.json">Inspect the six difficult cases ↗</a>
+                  The React app sends the transcript to FastAPI, which looks for a built-in lesson
+                  first. If none matches and a key is set, it asks a language model. Piper speaks the
+                  Telugu inside the server. Capacitor packages the same screens for Android.
                 </p>
               </details>
               <details>
-                <summary>Compare the CPU runs</summary>
+                <summary>How I handle untrusted model output</summary>
                 <p>
-                  I used four threads on an Intel i7-1255U with one warmup per version. Timing
-                  includes image encoding by the model and text generation. I used llama.cpp build
-                  13548 on Linux. The set includes blur and rotation. Half the slips also use
-                  reduced resolution and more complex product codes.
-                </p>
-                <p>
-                  Character and word error rates use edit distance after normalizing whitespace.
-                  Peak memory covers the whole server process. This small test cannot predict
-                  performance on real invoices.
-                </p>
-                <p>
-                  <a href="evidence/results.json">Raw predictions ↗</a> ·
-                  <a
-                    href="https://github.com/jassu-Workspace/Jaswanth-Portfolio/blob/main/evidence/ocr.py"
-                    >Reproduce the test ↗</a
-                  >
+                  The server checks every AI answer against a schema, and the app shows it as plain
+                  text. Answer keys stay on the server. Daily caps limit what the AI calls can cost.
                 </p>
               </details>
               <details>
-                <summary>What changed in the weights</summary>
+                <summary>What I test, and what’s missing</summary>
                 <p>
-                  <a href="https://rikiyat.github.io/blog/weight-space-programming/"
-                    >Sparks of Weight-Space Programming</a
-                  >
-                  inspired the experiment. I used conventional quantization. The first pass reduced
-                  backbone and vision projector precision. Switching token embeddings from Q6_K to
-                  Q4_K saved another 62.52 MiB.
+                  GitHub Actions runs 251 server tests and 62 web tests. It also builds the Docker
+                  image and checks that Telugu speech works. No students have tried it yet, and a
+                  physics teacher hasn’t reviewed the lessons. I entered it with team Portgas D Ace
+                  and used an AI coding assistant.
                 </p>
               </details>
-              <a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace"
-                >Explore model files ↗</a
-              >
+              <a href="https://github.com/jassu-Workspace/bolo-tutor">View source ↗</a>
             </div>
           </article>
           <article id="agent">
@@ -423,70 +341,175 @@ Alex Morgan · alex@example.org</textarea>
               <a href="https://github.com/jassu-Workspace/171-code">View source ↗</a>
             </div>
           </article>
-          <article id="media">
-            <div class="visual forensic">
-              <img
-                loading="lazy"
-                src="assets/3.jpeg"
-                alt="Sample portrait for the media forensics illustration"
-              />
-              <div class="scan"></div>
-              <input
-                hidden
-                id="comparison"
-                type="range"
-                min="0"
-                max="100"
-                value="50"
-                aria-label="Compare grayscale and color"
-              />
-              <div class="tag">Fig. 04 / Drag to compare</div>
+          <article id="ocr">
+            <div class="visual weights">
+              <fieldset class="snapshot">
+                <legend class="tag">LightOnOCR-3 · 0.8B / Disk size</legend>
+                <output>455.73 MiB</output>
+
+                <div class="switches">
+                  <label
+                    ><input
+                      type="radio"
+                      name="version"
+                      value="969.73"
+                      data-exact="24/24"
+                      data-median="2.85 s"
+                      data-peak="2181 MiB"
+                      data-cer="0.00%"
+                      data-wer="0.00%"
+                      data-rate="21.2"
+                    />Original <span>969.73 MiB</span></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="version"
+                      value="518.25"
+                      data-exact="24/24"
+                      data-median="1.90 s"
+                      data-peak="1842 MiB"
+                      data-cer="0.00%"
+                      data-wer="0.00%"
+                      data-rate="33.1"
+                    />First pass <span>518.25 MiB</span></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="version"
+                      value="455.73"
+                      data-exact="24/24"
+                      data-median="1.93 s"
+                      data-peak="1916 MiB"
+                      data-cer="0.00%"
+                      data-wer="0.00%"
+                      data-rate="32.2"
+                      checked
+                    />Compact <span>455.73 MiB</span></label
+                  >
+                </div>
+                <dl class="readout" aria-live="polite">
+                  <div>
+                    <dt>Exact slips</dt>
+                    <dd id="exact">24/24</dd>
+                  </div>
+                  <div>
+                    <dt>Median</dt>
+                    <dd id="median">1.93 s</dd>
+                  </div>
+                  <div>
+                    <dt>Peak RAM</dt>
+                    <dd id="peak">1916 MiB</dd>
+                  </div>
+                  <div>
+                    <dt>Char. error</dt>
+                    <dd id="cer">0.00%</dd>
+                  </div>
+                  <div>
+                    <dt>Word error</dt>
+                    <dd id="wer">0.00%</dd>
+                  </div>
+                  <div>
+                    <dt>Slips / min</dt>
+                    <dd id="rate">32.2</dd>
+                  </div>
+                </dl>
+                <small class="run-note"
+                  >CPU · 24 synthetic order slips per version · Select a version to compare.</small
+                >
+              </fieldset>
             </div>
             <div class="story">
-              <small>04 / Media forensics · Prototype</small>
-              <h3>AuthentiTrace</h3>
+              <small>04 / Research-inspired compression</small>
+              <h3>Lightning OCR</h3>
               <p>
-                I built a prototype that checks images, video and audio for signs of editing. When
-                it finds too little evidence, it routes the file to manual review.
+                Could a smaller OCR model read the same orders on a laptop CPU? I quantized
+                LightOnOCR-3 and compared three versions on identical inputs.
               </p>
-              <strong>Every decision leaves an audit trail</strong>
+              <strong>53% less disk space · 32% lower median latency</strong>
+              <p>
+                All three versions matched all 24 synthetic slips. The compact model took 1.93
+                seconds per slip at the median, down from 2.85. The first pass had the lowest peak
+                memory. I’d choose it for a RAM limit and the compact version for a smaller
+                download.
+              </p>
               <details>
-                <summary>How I handle uncertainty</summary>
+                <summary>Where all three models failed</summary>
                 <p>
-                  The public prototype uses rules and logs results in a hash chain. The audit view
-                  flags missing or changed records. The slider illustrates a visual change only.
+                  On six extra slips with similar-looking characters at 80 or 96 pixels wide, no
+                  model got a whole slip right. The compact version read a B as an 8 in this
+                  reference.
+                </p>
+                <pre class="example-case">
+Expected   K0Q1-17975BZ
+Compact    K0Q1-179758Z</pre>
+                <p>
+                  I’d ask for a clearer scan before accepting an order ID from a low-resolution
+                  image. <a href="evidence/stress.json">Inspect the six difficult cases ↗</a>
                 </p>
               </details>
-              <a href="https://github.com/jassu-Workspace/AuthentiTrace">View source ↗</a>
+              <details>
+                <summary>Compare the CPU runs</summary>
+                <p>
+                  I used four threads on an Intel i7-1255U with one warmup per version. Timing
+                  includes image encoding by the model and text generation. I used llama.cpp build
+                  13548 on Linux. The set includes blur and rotation. Half the slips also use
+                  reduced resolution and more complex product codes.
+                </p>
+                <p>
+                  Character and word error rates use edit distance after normalizing whitespace.
+                  Peak memory covers the whole server process. This small test cannot predict
+                  performance on real invoices.
+                </p>
+                <p>
+                  <a href="evidence/results.json">Raw predictions ↗</a> ·
+                  <a
+                    href="https://github.com/jassu-Workspace/Jaswanth-Portfolio/blob/main/evidence/ocr.py"
+                    >Reproduce the test ↗</a
+                  >
+                </p>
+              </details>
+              <details>
+                <summary>What changed in the weights</summary>
+                <p>
+                  <a href="https://rikiyat.github.io/blog/weight-space-programming/"
+                    >Sparks of Weight-Space Programming</a
+                  >
+                  inspired the experiment. I used conventional quantization. The first pass reduced
+                  backbone and vision projector precision. Switching token embeddings from Q6_K to
+                  Q4_K saved another 62.52 MiB.
+                </p>
+              </details>
+              <a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace"
+                >Explore model files ↗</a
+              >
             </div>
           </article>
         </div>
         <h3>More projects<span>.</span></h3>
-        <p class="focus">
-          <a href="https://vaani-tutor.vercel.app/">Try Vaani Tutor’s built-in lessons ↗</a>
-        </p>
         <div class="index-list">
-          <a href="https://github.com/jassu-Workspace/bolo-tutor"
-            ><b>Vaani Tutor</b>
-            <p>
-              Students ask questions in Telugu mixed with English. The tutor speaks a short lesson
-              and checks their answer aloud.
-            </p>
-            <i>↗</i></a
-          >
           <a href="https://github.com/jassu-Workspace/RAG-QB-answerer"
             ><b>Question Bank</b>
             <p>
-              A Java 21 retrieval pipeline searches course material and adjusts answer depth to the
-              marks available.
+              Upload notes and an exam paper. A Java 21 retrieval server finds the sources, matches
+              answer depth to the marks and exports Word files. It has 68 passing tests.
             </p>
             <i>↗</i></a
           >
           <a href="https://github.com/jassu-Workspace/Insta-Automation"
             ><b>DMflow</b>
             <p>
-              I connected Instagram webhooks to automated replies for comments, messages and story
-              mentions using Next.js, Supabase and Groq.
+              A Next.js 15 and Supabase app that answers Instagram comments and messages. It drops
+              duplicate webhook events and uses Groq for AI replies.
+            </p>
+            <i>↗</i></a
+          >
+          <a href="https://github.com/jassu-Workspace/AuthentiTrace"
+            ><b>AuthentiTrace</b>
+            <p>
+              A media-check prototype started by my teammate Jahnavi. I added background jobs,
+              detection rules and a log that reveals edited records.
             </p>
             <i>↗</i></a
           >
@@ -505,21 +528,27 @@ Alex Morgan · alex@example.org</textarea>
         <h2>Engineering skills<span>.</span></h2>
         <div class="capabilities">
           <div>
-            <small>01 / Inference</small>
-            <h3>On the device</h3>
-            <p>ONNX Runtime Web, WebGPU, WebAssembly, MediaPipe, OCR and model quantization.</p>
-          </div>
-          <div>
-            <small>02 / Delivery</small>
-            <h3>In production</h3>
-            <p>Python, FastAPI, Redis, Celery, PostgreSQL, Docker, Pytest and GitHub Actions.</p>
-          </div>
-          <div>
-            <small>03 / Product</small>
-            <h3>For the user</h3>
+            <small>01 / Frontend</small>
+            <h3>What people use</h3>
             <p>
-              TypeScript, React, Next.js, browser extensions, voice interfaces and document
-              retrieval.
+              TypeScript, React 19, Next.js, Tailwind CSS, browser extensions and accessible, voice-led
+              interfaces.
+            </p>
+          </div>
+          <div>
+            <small>02 / Backend</small>
+            <h3>What keeps it running</h3>
+            <p>
+              Python, FastAPI, Node.js, Java 21, PostgreSQL, Supabase, Redis, Celery, Docker, Pytest
+              and GitHub Actions.
+            </p>
+          </div>
+          <div>
+            <small>03 / AI</small>
+            <h3>What makes it useful</h3>
+            <p>
+              LLM integration, retrieval, OCR, ONNX Runtime Web, WebGPU, model quantization and
+              evaluation.
             </p>
           </div>
         </div>
@@ -616,13 +645,13 @@ Alex Morgan · alex@example.org</textarea>
           <div>
             <h3>Visakhapatnam, India.</h3>
             <p>
-              I learn new models by putting them under constraints. For Lightning OCR, I tested
-              whether a smaller model could still read a blurred order slip.
+              I like owning a problem from the first screen to the running server. I also write down
+              what I haven’t proved, so the next person knows where to look.
             </p>
             <p>
               I graduate from Vignan’s Institute of Information Technology in May 2027 with a
-              computer science degree. I’m looking for AI Engineer roles where I can take models
-              from experiments to production. I’m also open to Forward Deployed Engineer roles.
+              computer science degree. I’m looking for AI Full-Stack Engineer internships and roles.
+              I’m also open to AI Engineer and Forward Deployed Engineer roles.
             </p>
             <p>
               I reached the Smart India Hackathon national finals in 2025. At Indus Network, I

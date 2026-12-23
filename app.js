@@ -83,13 +83,13 @@ if (form.hasAttribute("data-inbox")) {
 
 const scenario = document.querySelector("#scenario");
 const paths = {
-  pass: ["Verified", "The driver continues without manual review."],
-  review: ["Review", "A reviewer checks the uncertain match before deciding."],
-  retry: ["Retake", "Ask for a retake. An unreadable barcode stops the flow before face matching."],
-  error: [
-    "No decision",
-    "Service unavailable. Return an error without approving or rejecting the driver.",
+  pass: ["Approved", "Every check passed. The API returns APPROVED."],
+  mismatch: [
+    "Rejected",
+    "The selfie doesn’t match the licence photo. The API returns REJECTED and marks it final.",
   ],
+  retry: ["Retake", "The barcode is unreadable. The API returns REJECTED and asks for a new photo."],
+  error: ["No decision", "The engine failed. The API returns an error and never approves the driver."],
 };
 function showDecision() {
   const [badge, explanation] = paths[scenario.value];
@@ -111,14 +111,6 @@ function previewMask() {
 }
 example.addEventListener("input", previewMask);
 previewMask();
-
-const comparison = document.querySelector("#comparison");
-comparison.hidden = false;
-comparison.addEventListener("input", () => {
-  const divider = document.querySelector(".scan");
-  divider.style.animation = "none";
-  divider.style.width = comparison.value + "%";
-});
 
 const snapshots = document.querySelector(".snapshot");
 function showSnapshot() {

@@ -267,41 +267,10 @@ footer {
 .mask {
   border-radius: 3px;
 }
-.scan {
-  border-color: var(--paper);
-  pointer-events: none;
-}
-.scan:after {
-  content: "↔";
-  display: grid;
-  place-items: center;
-  position: absolute;
-  top: 50%;
-  right: 0;
-  translate: 50% -50%;
-  border-radius: 100%;
-  width: 42px;
-  height: 42px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 22px;
-}
-#comparison {
-  position: absolute;
-  inset: 0;
+.voice img {
   width: 100%;
   height: 100%;
-  opacity: 0;
-  cursor: ew-resize;
-  margin: 0;
-  z-index: 2;
-}
-.forensic:has(:focus-visible) {
-  outline: 3px solid var(--accent);
-  outline-offset: 5px;
-}
-.forensic .tag {
-  pointer-events: none;
+  object-fit: cover;
 }
 form:not([hidden]) {
   display: grid;
@@ -1173,16 +1142,16 @@ nav {
     serif;
   letter-spacing: -0.05em;
 }
-#komute details {
+:is(#komute, #vaani) details {
   margin: 0;
 }
-#komute details:first-of-type {
+:is(#komute, #vaani) details:first-of-type {
   margin-top: 1.25em;
 }
-#komute details + details {
+:is(#komute, #vaani) details + details {
   border-top: 0;
 }
-#komute .story > a {
+:is(#komute, #vaani) .story > a {
   margin-top: 1.25em;
 }
 #work .story a {

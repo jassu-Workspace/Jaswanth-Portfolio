@@ -65,8 +65,6 @@ async function check() {
     assert(!(await page.locator("#face-result").isVisible()));
     console.log("On-device face detection, failure recovery and hide PASS");
     await page.reload();
-    await page.getByRole("slider").press("ArrowRight");
-    assert.equal(await page.locator(".scan").evaluate((el) => el.style.width), "51%");
     await page.locator(".talk").click();
     assert.equal(new URL(page.url()).hash, "#contact");
     await page.getByLabel("Your name").fill("Sam");

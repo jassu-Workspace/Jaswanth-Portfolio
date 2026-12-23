@@ -60,7 +60,7 @@ async function run() {
           links.some((url) => url.endsWith(path)),
           path,
         );
-      const cases = ["komute", "ocr", "agent", "media"];
+      const cases = ["komute", "vaani", "agent", "ocr"];
       assert.deepEqual(
         await page.locator("#work article").evaluateAll((nodes) => nodes.map((n) => n.id)),
         cases,
@@ -73,7 +73,7 @@ async function run() {
       assert.match(await page.locator("#komute .report").innerText(), /prototype/i);
       assert.match(await page.locator("#ocr .story").innerText(), /research-inspired/i);
       assert.match(await page.locator("#komute").innerText(), /Indus Network/i);
-      assert.match(await page.locator("#komute").innerText(), /verification layer/i);
+      assert.match(await page.locator("#komute").innerText(), /contributor to its driver verification/i);
       assert.match(await page.locator("#komute").innerText(), /1.85/);
       assert.equal(await page.locator("#komute a[href$='/Komute-Local']").count(), 1);
       assert.match(await page.locator("#ocr").innerText(), /Lightning OCR/);
@@ -88,15 +88,26 @@ async function run() {
         assert(box.y >= 0 && box.y < 150);
       }
       assert.equal(await page.locator('a.resume[href="assets/resume.pdf"]').count(), 2);
-      assert.equal(await page.locator(".hero .role").textContent(), "Target role · AI Engineer");
-      assert.match(await page.title(), /AI Engineer/);
-      assert.match(await page.locator("#about").innerText(), /new models/i);
+      assert.equal(await page.locator(".hero .role").textContent(), "Target role · AI Full-Stack Engineer");
+      assert.match(await page.title(), /AI Full-Stack Engineer/);
+      const copy = await page.locator("body").innerText();
+      // Komute is team work, and the linked prototype isn't in production.
+      assert.doesNotMatch(copy, /built Komute’s|42%|Production verification/);
+      assert.match(await page.locator("#vaani").innerText(), /313 passing tests/);
+      for (const url of ["https://vaani-tutor.vercel.app/", "docs/INTEGRATION_GUIDE.md"])
+        assert(
+          links.some((link) => link.endsWith(url)),
+          url,
+        );
+      assert.match(await page.locator("#about").innerText(), /Forward Deployed Engineer/);
       assert.match(await page.locator("#opensource").innerText(), /merged/i);
-      assert.match(await page.locator(".intro").innerText(), /4 GB/);
-      await page.locator("#scenario").selectOption("review");
-      assert.match(await page.locator("#decision").innerText(), /reviewer/i);
+      assert.match(await page.locator(".intro").innerText(), /end to end/);
+      await page.locator("#scenario").selectOption("mismatch");
+      assert.match(await page.locator("#decision").innerText(), /REJECTED.*final/i);
+      await page.locator("#scenario").selectOption("error");
+      assert.match(await page.locator("#decision").innerText(), /never approves/i);
       await page.locator("#scenario").selectOption("retry");
-      assert.match(await page.locator("#decision").innerText(), /retake/i);
+      assert.match(await page.locator("#decision").innerText(), /new photo/i);
       const snapshots = page.locator(".snapshot input");
       const results = JSON.parse(fs.readFileSync("evidence/results.json", "utf8"));
       for (const [i, result] of results.entries()) {

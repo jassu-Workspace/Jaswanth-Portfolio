@@ -1,49 +1,73 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><title>Jaswanth Dangeti | AI Engineer</title>
+<html lang="en"><head><meta charset="UTF-8"><title>Jaswanth Dangeti | AI Full-Stack Engineer</title>
 <style>
 @page{size:A4;margin:14mm 16mm}
-body{margin:0;font:10.5pt/1.38 Arial,sans-serif;color:#242a23}
+body{margin:0;font:10.5pt/1.42 Arial,sans-serif;color:#242a23}
 h1,h2,h3,p,ul{margin:0}
 h1{font: bold 28pt Georgia,serif;letter-spacing:-1pt;color:#233d2a}
-h2{font:700 9pt Arial,sans-serif;letter-spacing:1.2pt;text-transform:uppercase;color:#90301b;margin:13pt 0 5pt;border-bottom:1px solid #bcc5b8;padding-bottom:3pt}
-h3{font-size:11pt;margin:7pt 0 2pt}
-p,li{margin:2pt 0}
+h2{font:700 9pt Arial,sans-serif;letter-spacing:.3pt;text-transform:uppercase;color:#90301b;margin:14pt 0 5pt;border-bottom:1px solid #bcc5b8;padding-bottom:3pt;break-after:avoid}
+h3{font-size:11pt;margin:9pt 0 2pt;break-after:avoid}
+p,li{margin:2.5pt 0}
+li{break-inside:avoid}
 a{color:#244d37;text-underline-offset:2px}
 header p{font-size:9.5pt}
 header b{font-size:12pt}
-time{float:right;font-size:9.5pt;font-weight:normal}
+time{font-size:9.5pt;font-weight:normal;white-space:nowrap}
+time:before{content:"| "}
 ul{padding-left:15pt}
+.stack{font-size:9.5pt;color:#4b554a;break-after:avoid}
 </style></head><body>
 <header><h1>Jaswanth Dangeti</h1>
-<p><b>AI Engineer</b> &nbsp;·&nbsp; Visakhapatnam, India &nbsp;·&nbsp; +91 85009 23656</p>
-<p><a href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com</a> &nbsp; / &nbsp; <a href="https://github.com/jassu-Workspace">github.com/jassu-Workspace</a> &nbsp; / &nbsp; <a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/">LinkedIn</a> &nbsp; / &nbsp; <a href="https://jaswanth.dpdns.org/">jaswanth.dpdns.org</a></p></header>
-<p>I build AI systems under tight hardware limits. I shipped driver verification on 4 GB of RAM and reduced OCR model storage by 53%. Also open to Forward Deployed Engineer (FDE) roles.</p>
-<h2>Experience</h2>
-<h3>Indus Network LLC · Full Stack Engineer <time>Dec 2025 – Present</time></h3>
-<p>Engineering Intern, Nov 2024 – Dec 2025 · Remote</p>
-<ul><li>Built <a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>, the driver verification layer for <a href="https://komute.org/">Komute</a>. It checks Canadian licences and matches faces on a 4 GB production server. Low-confidence cases go to a reviewer.</li>
-<li>Fixed two licence parsing bugs missed by 78 synthetic checks. Added regression tests for both.</li>
-<li>Measured 1.85 s p95 latency and 383 MB peak memory in <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md">50 Windows CPU runs</a> of the offline prototype without liveness detection.</li>
-<li>Kept licence numbers out of face matching and added replay checks for signed biometric uploads.</li>
-<li>Built CLI and web diagnostics for service health and regression testing across 20+ endpoints.</li>
-<li>Contribute to five company projects in parallel, including two nearing launch.</li></ul>
-<h2>Selected engineering projects</h2>
-<h3><a href="https://github.com/jassu-Workspace/171-code">Project 171</a> · Browser agent for sensitive workflows</h3>
-<ul><li>Built an extension that masks sensitive data locally with OCR and ONNX Runtime Web. Fine-tuned YOLOv8n on two GPUs.</li>
-<li>Measured 98.8% detection recall and 98.5% precision across <a href="https://jaswanth.dpdns.org/evidence/veilsight.json">60 synthetic pages</a> in the VeilSight prototype. Overlap scoring revealed three missed names among 250 labeled items.</li></ul>
-<h3><a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace">Lightning OCR</a> · Research-inspired model compression</h3>
-<p>Quantized LightOnOCR-3 from 969.73 to 455.73 MiB. Across <a href="https://jaswanth.dpdns.org/evidence/results.json">24 synthetic slips</a>, median CPU latency fell from 2.85 to 1.93 s. Both matched 24/24 exactly but scored 0/6 on a <a href="https://jaswanth.dpdns.org/evidence/stress.json">low-resolution test</a>.</p>
-<h3><a href="https://github.com/jassu-Workspace/bolo-tutor">Vaani Tutor</a> · Voice interface for Telugu-speaking students</h3>
-<p>Built a tutor that explains concepts and checks spoken answers in Telugu and English.</p>
-<h3><a href="https://github.com/jassu-Workspace/AuthentiTrace">AuthentiTrace</a> · Media verification</h3>
-<p>Built a FastAPI prototype that flags edits, logs decisions and routes uncertain cases to reviewers.</p>
-<h2>Open source</h2>
-<p><a href="https://github.com/ersinkoc/phonebox/pull/884">PhoneBox</a> merged three of my changes. I corrected <a href="https://github.com/ersinkoc/phonebox/pull/726">local reset times</a> and added audio and power controls. <a href="https://github.com/webadderallorg/Recordly/pull/1393">Recordly</a> merged my export shortcut. I proposed a <a href="https://github.com/redis/redis-py/pull/4718">redis-py</a> fix for slow Pub/Sub worker shutdown.</p>
+<p><b>AI Full-Stack Engineer</b> &nbsp;·&nbsp; Visakhapatnam, India &nbsp;·&nbsp; +91 85009 23656</p>
+<p><a href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com</a> &nbsp; / &nbsp; <a href="https://jaswanth.dpdns.org/">jaswanth.dpdns.org</a> &nbsp; / &nbsp; <a href="https://github.com/jassu-Workspace">github.com/jassu-Workspace</a> &nbsp; / &nbsp; <a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/">LinkedIn</a></p></header>
+<h2>Summary</h2>
+<p>I build AI products end to end: React and Next.js interfaces, FastAPI services, and the models behind them. I have two years at Indus Network, where I contribute to driver verification for a ride-sharing platform. I graduate in May 2027. Also open to AI Engineer and Forward Deployed Engineer roles.</p>
 <h2>Skills</h2>
-<p><b>AI</b> &nbsp; ONNX Runtime, MediaPipe, OCR, WebGPU, RAG, FAISS, pgvector</p>
-<p><b>Engineering</b> &nbsp; Python, TypeScript, React, Next.js, FastAPI, PostgreSQL, Redis, Celery, Docker, Pytest</p>
+<p><b>Frontend:</b> TypeScript, JavaScript, React 19, Next.js, Tailwind CSS, Chrome extensions</p>
+<p><b>Backend:</b> Python, FastAPI, Node.js, Java 21, REST APIs, PostgreSQL, Supabase, Redis, Celery</p>
+<p><b>AI:</b> LLM integration, RAG, embeddings, pgvector, FAISS, OCR, ONNX Runtime, WebGPU, YOLOv8, quantization, evaluation</p>
+<p><b>Delivery:</b> Docker, GitHub Actions, Pytest, Vercel, Render, Linux, Git</p>
+<h2>Experience</h2>
+<h3>Full Stack Engineer, Indus Network LLC (Remote) <time>Dec 2025 – Present</time></h3>
+<p>Engineering Intern <time>Nov 2024 – Dec 2025</time></p>
+<ul><li>Contribute to the driver verification services behind <a href="https://komute.org/">Komute.org</a>, which replaced manual driver checks and run on a 4 GB server.</li>
+<li>Cropped the licence portrait before face matching, so the matcher never receives the licence number. Added time-limited signatures and replay checks to photo uploads.</li>
+<li>Built command-line and web tools that check service health and run regression tests across 20+ endpoints.</li>
+<li>Contribute to five company projects in parallel, including two nearing launch.</li></ul>
+<h3><a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>: offline verification prototype <time>Nov 2026</time></h3>
+<p class="stack">Python, FastAPI, ONNX Runtime, OCR</p>
+<ul><li>Built an offline version that reads Canadian licence barcodes, matches faces and checks vehicle plates on a CPU.</li>
+<li>Tested it on three real licences and found two parser bugs that 78 synthetic checks had missed. Fixed both and added regression tests.</li>
+<li>Measured 1.85 s p95 latency and 383 MB peak memory over <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md">50 runs</a>, without a liveness model.</li>
+<li>Prepared it for the main app’s developers with an <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/INTEGRATION_GUIDE.md">integration guide</a>, a one-command Windows installer, a live system monitor and a list of what still blocks production.</li></ul>
+<h2>Projects</h2>
+<h3><a href="https://github.com/jassu-Workspace/bolo-tutor">Vaani Tutor</a>: voice tutor for Telugu-speaking students (<a href="https://vaani-tutor.vercel.app/">live app</a>) <time>Nov 2026</time></h3>
+<p class="stack">React 19, TypeScript, FastAPI, Docker, Capacitor, GitHub Actions</p>
+<ul><li>Built the web app, API and Android test build for a hackathon entry. Students ask a doubt aloud, hear a lesson and answer by voice.</li>
+<li>Checked every AI answer against a schema, kept answer keys on the server and capped daily AI calls.</li>
+<li>Set up CI that runs 313 tests, builds the Docker image and confirms that Telugu speech works.</li></ul>
+<h3><a href="https://github.com/jassu-Workspace/171-code">Project 171</a>: browser agent that hides personal data <time>Sep – Dec 2026</time></h3>
+<p class="stack">TypeScript, Chrome extension, ONNX Runtime Web, YOLOv8, OCR</p>
+<ul><li>Built an extension that masks names, IDs and faces on the device before a cloud model sees the page. Fine-tuned YOLOv8n on two GPUs.</li>
+<li>Measured 98.8% detection recall and 98.5% precision on <a href="https://jaswanth.dpdns.org/evidence/veilsight.json">60 synthetic pages</a> in a separate prototype. Published the three names it missed out of 250 labeled items.</li></ul>
+<h3><a href="https://github.com/jassu-Workspace/RAG-QB-answerer">Question Bank</a>: answers exam papers from your own notes <time>Dec 2026</time></h3>
+<p class="stack">Java 21, retrieval, embeddings, Docker</p>
+<ul><li>Built a retrieval server that parses PDF, Word and PowerPoint files, cites its sources and matches answer depth to the marks. It uses no external Java libraries and passes 68 tests.</li></ul>
+<h3><a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace">Lightning OCR</a>: smaller OCR model for CPUs <time>Dec 2026</time></h3>
+<p class="stack">Quantization, llama.cpp, Python</p>
+<ul><li>Cut LightOnOCR-3 from 970 to 456 MiB. Median CPU time fell from 2.85 to 1.93 s across <a href="https://jaswanth.dpdns.org/evidence/results.json">24 synthetic slips</a>, and every slip still matched exactly.</li>
+<li>Wrote a harder low-resolution test, where all three model versions scored <a href="https://jaswanth.dpdns.org/evidence/stress.json">0 of 6</a>, and published every output.</li></ul>
+<h3><a href="https://github.com/jassu-Workspace/Insta-Automation">DMflow</a>: automated Instagram replies <time>Oct 2026</time></h3>
+<p class="stack">Next.js 15, TypeScript, Supabase, Groq</p>
+<ul><li>Built a dashboard and webhook service that answers comments and messages, drops duplicate events and drafts AI replies.</li></ul>
+<h2>Open source</h2>
+<ul><li><b>PhoneBox</b> (19k stars): three merged changes. I added <a href="https://github.com/ersinkoc/phonebox/pull/884">audio output</a> and <a href="https://github.com/ersinkoc/phonebox/pull/1317">power controls</a>, and fixed <a href="https://github.com/ersinkoc/phonebox/pull/726">a time-zone mismatch</a>.</li>
+<li><b>Recordly</b> (38k stars): one merged change, an <a href="https://github.com/webadderallorg/Recordly/pull/1393">export shortcut</a>.</li>
+<li><b>redis-py</b>: proposed <a href="https://github.com/redis/redis-py/pull/4718">a fix</a> for slow Pub/Sub worker shutdown. It is open for review.</li></ul>
 <h2>Education and recognition</h2>
 <h3>Vignan’s Institute of Information Technology <time>Expected May 2027</time></h3>
-<p>B.Tech in Computer Science and Engineering · Smart India Hackathon national finalist, 2025</p>
-<p>ADB Memorial Leadership Award, Indus Network LLC · <a href="https://academy.claude.com/verify/39bcdfa039615e060702d047247cf1c3">Introduction to evals</a> · <a href="https://oaiacademy.credential.net/417344cb-3d87-468a-aa6c-0178622de006#acc.osTm548r">AI Foundations</a></p>
+<p>B.Tech in Computer Science and Engineering</p>
+<ul><li>National finalist, Smart India Hackathon 2025</li>
+<li>ADB Memorial Leadership Award, Indus Network LLC</li>
+<li>Certificates: <a href="https://academy.claude.com/verify/39bcdfa039615e060702d047247cf1c3">Introduction to evals</a> (Claude Academy), <a href="https://oaiacademy.credential.net/417344cb-3d87-468a-aa6c-0178622de006#acc.osTm548r">AI Foundations</a> (OpenAI Academy)</li></ul>
 </body></html>

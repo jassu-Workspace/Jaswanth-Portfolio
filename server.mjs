@@ -38,6 +38,8 @@ const files = [
   "evidence/results.json",
   "evidence/veilsight.json",
   "assets/jd.svg",
+  "assets/vaani.jpeg",
+  "assets/preview.jpeg",
   "assets/resume.pdf",
   "assets/evals.png",
   "assets/teams.png",
