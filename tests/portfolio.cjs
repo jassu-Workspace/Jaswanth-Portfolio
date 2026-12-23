@@ -88,6 +88,8 @@ async function run() {
         assert(box.y >= 0 && box.y < 150);
       }
       assert.equal(await page.locator('a.resume[href="assets/resume.pdf"]').count(), 2);
+      assert.equal(await page.locator(".hero .role").textContent(), "Target role · AI Engineer");
+      assert.match(await page.title(), /AI Engineer/);
       assert.match(await page.locator("#about").innerText(), /new models/i);
       assert.match(await page.locator("#opensource").innerText(), /merged/i);
       const snapshots = page.locator(".snapshot input");
