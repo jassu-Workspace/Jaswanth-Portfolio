@@ -1,2 +1,5 @@
 data
 release
+docs
+tests
+**/__pycache__

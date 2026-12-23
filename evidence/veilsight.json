@@ -1,0 +1,683 @@
+{
+  "pages": 60,
+  "detection_recall": 0.988,
+  "typed_recall": 0.964,
+  "redaction_precision": 0.9850644942294636,
+  "pixel_precision": 0.834163714997128,
+  "pixel_recall": 0.978483281805962,
+  "mean_iou": 0.8203563505919367,
+  "leaks": 0,
+  "per_class": {
+    "AADHAAR": {
+      "recall": 1.0,
+      "detected": 20,
+      "total": 20
+    },
+    "ADDRESS": {
+      "recall": 1.0,
+      "detected": 10,
+      "total": 10
+    },
+    "BANK_ACCOUNT": {
+      "recall": 1.0,
+      "detected": 10,
+      "total": 10
+    },
+    "DOB": {
+      "recall": 1.0,
+      "detected": 10,
+      "total": 10
+    },
+    "EMAIL": {
+      "recall": 1.0,
+      "detected": 40,
+      "total": 40
+    },
+    "FACE": {
+      "recall": 1.0,
+      "detected": 20,
+      "total": 20
+    },
+    "IFSC": {
+      "recall": 1.0,
+      "detected": 10,
+      "total": 10
+    },
+    "OTHER": {
+      "recall": 1.0,
+      "detected": 10,
+      "total": 10
+    },
+    "PAN": {
+      "recall": 1.0,
+      "detected": 20,
+      "total": 20
+    },
+    "PASSWORD": {
+      "recall": 1.0,
+      "detected": 10,
+      "total": 10
+    },
+    "PERSON": {
+      "recall": 0.925,
+      "detected": 37,
+      "total": 40
+    },
+    "PHONE": {
+      "recall": 1.0,
+      "detected": 40,
+      "total": 40
+    },
+    "UPI": {
+      "recall": 1.0,
+      "detected": 10,
+      "total": 10
+    }
+  },
+  "client_ms_p50": 449.0,
+  "step_ms_p50": 532.0,
+  "scorer": "https://github.com/jassu-Workspace/171-code/blob/7d3a67b27e16e2c4346daf59374f44643b4d7b8c/eval/score.py",
+  "scope": "VeilSight prototype, synthetic pages on Windows, stub planner. Detection requires overlap only. The leak count covers selected text strings, excludes passwords and does not assess visual leakage.",
+  "runs": [
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": null,
+      "stepMs": null
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 7,
+      "tp_redactions": 4,
+      "clientMs": 426,
+      "stepMs": 526
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 6,
+      "typed": 5,
+      "redactions": 9,
+      "tp_redactions": 9,
+      "clientMs": 1922,
+      "stepMs": 1946
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 122,
+      "tp_redactions": 122,
+      "clientMs": 2973,
+      "stepMs": 2999
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 5,
+      "tp_redactions": 5,
+      "clientMs": 937,
+      "stepMs": 960
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 423,
+      "stepMs": 447
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 443,
+      "stepMs": 466
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 7,
+      "tp_redactions": 4,
+      "clientMs": 449,
+      "stepMs": 467
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 6,
+      "typed": 5,
+      "redactions": 10,
+      "tp_redactions": 10,
+      "clientMs": 460,
+      "stepMs": 562
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 122,
+      "tp_redactions": 122,
+      "clientMs": 1968,
+      "stepMs": 1985
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 932,
+      "stepMs": 959
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 461,
+      "stepMs": 481
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 444,
+      "stepMs": 455
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 6,
+      "tp_redactions": 4,
+      "clientMs": 436,
+      "stepMs": 453
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 5,
+      "typed": 4,
+      "redactions": 7,
+      "tp_redactions": 7,
+      "clientMs": 440,
+      "stepMs": 546
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 122,
+      "tp_redactions": 122,
+      "clientMs": 1983,
+      "stepMs": 1998
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 933,
+      "stepMs": 943
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 417,
+      "stepMs": 430
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 428,
+      "stepMs": 441
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 5,
+      "tp_redactions": 4,
+      "clientMs": 430,
+      "stepMs": 439
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 9,
+      "tp_redactions": 9,
+      "clientMs": 440,
+      "stepMs": 549
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 122,
+      "tp_redactions": 122,
+      "clientMs": 1926,
+      "stepMs": 1932
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 962,
+      "stepMs": 981
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 449,
+      "stepMs": 468
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 403,
+      "stepMs": 418
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 9,
+      "tp_redactions": 4,
+      "clientMs": 449,
+      "stepMs": 456
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 6,
+      "typed": 5,
+      "redactions": 8,
+      "tp_redactions": 8,
+      "clientMs": 418,
+      "stepMs": 643
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 122,
+      "tp_redactions": 122,
+      "clientMs": 1966,
+      "stepMs": 1992
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 953,
+      "stepMs": 967
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 456,
+      "stepMs": 481
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 433,
+      "stepMs": 460
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 5,
+      "tp_redactions": 4,
+      "clientMs": 416,
+      "stepMs": 429
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 5,
+      "typed": 5,
+      "redactions": 7,
+      "tp_redactions": 7,
+      "clientMs": 456,
+      "stepMs": 565
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 122,
+      "tp_redactions": 122,
+      "clientMs": 1965,
+      "stepMs": 1989
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 965,
+      "stepMs": 985
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 439,
+      "stepMs": 445
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 418,
+      "stepMs": 440
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 450,
+      "stepMs": 486
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 6,
+      "typed": 5,
+      "redactions": 9,
+      "tp_redactions": 9,
+      "clientMs": 440,
+      "stepMs": 553
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 115,
+      "tp_redactions": 115,
+      "clientMs": 1978,
+      "stepMs": 2004
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 962,
+      "stepMs": 982
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 444,
+      "stepMs": 467
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 459,
+      "stepMs": 485
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 402,
+      "stepMs": 424
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 5,
+      "typed": 4,
+      "redactions": 8,
+      "tp_redactions": 8,
+      "clientMs": 443,
+      "stepMs": 544
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 115,
+      "tp_redactions": 115,
+      "clientMs": 1919,
+      "stepMs": 1930
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 928,
+      "stepMs": 942
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 413,
+      "stepMs": 430
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 437,
+      "stepMs": 447
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 9,
+      "tp_redactions": 4,
+      "clientMs": 418,
+      "stepMs": 532
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 11,
+      "tp_redactions": 11,
+      "clientMs": 439,
+      "stepMs": 652
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 115,
+      "tp_redactions": 115,
+      "clientMs": 1937,
+      "stepMs": 1957
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 951,
+      "stepMs": 977
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 415,
+      "stepMs": 444
+    },
+    {
+      "template": "kyc",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 6,
+      "tp_redactions": 6,
+      "clientMs": 446,
+      "stepMs": 458
+    },
+    {
+      "template": "statement",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 6,
+      "tp_redactions": 4,
+      "clientMs": 406,
+      "stepMs": 416
+    },
+    {
+      "template": "mail",
+      "gt": 6,
+      "detected": 6,
+      "typed": 6,
+      "redactions": 8,
+      "tp_redactions": 8,
+      "clientMs": 417,
+      "stepMs": 519
+    },
+    {
+      "template": "profile",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 115,
+      "tp_redactions": 115,
+      "clientMs": 1946,
+      "stepMs": 1970
+    },
+    {
+      "template": "invoice_image",
+      "gt": 1,
+      "detected": 1,
+      "typed": 1,
+      "redactions": 3,
+      "tp_redactions": 3,
+      "clientMs": 949,
+      "stepMs": 1062
+    },
+    {
+      "template": "chat",
+      "gt": 4,
+      "detected": 4,
+      "typed": 4,
+      "redactions": 4,
+      "tp_redactions": 4,
+      "clientMs": 440,
+      "stepMs": 457
+    }
+  ]
+}

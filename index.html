@@ -64,8 +64,8 @@
           <div class="tag role">Target role · AI Engineer</div>
           <h1>Jaswanth<br />Dangeti<span>.</span></h1>
           <p>
-            I ship AI tools quickly and test them against real failures. I built
-            <strong>Komute Local</strong> for driver verification at Indus Network.
+            I built <strong>Komute’s driver verification layer</strong> at Indus Network. It runs on
+            4 GB of RAM. I also build browser agents and compress OCR models for CPUs.
           </p>
           <div class="actions">
             <a class="pill" href="#work">Explore work <i>↓</i></a>
@@ -91,8 +91,8 @@
           <p>Engineering Intern · Nov 2024 → Full Stack Engineer · Dec 2025</p>
         </div>
         <p>
-          I contribute to <em>five projects</em> at Indus Network. Two are nearing launch.
-          To catch regressions before release, I built tools that test more than 20 endpoints.
+          I contribute to <em>five projects</em> at Indus Network. Two are nearing launch. To catch
+          regressions before release, I built tools that test more than 20 endpoints.
         </p>
       </section>
       <section id="work" class="pad">
@@ -114,14 +114,33 @@
               </p>
               <strong>Production verification runs on 4 GB of RAM.</strong>
               <p>
-                Most drivers complete verification automatically. When confidence drops, a reviewer
-                makes the decision.
+                Drivers upload a licence and selfie. Most complete verification automatically. An
+                uncertain match goes to a reviewer. An unreadable document prompts a retake.
               </p>
+              <div class="routing">
+                <label for="scenario">Try a driver onboarding scenario</label>
+                <select id="scenario">
+                  <option value="pass">Checks pass</option>
+                  <option value="review">Low confidence</option>
+                  <option value="retry">Unreadable licence</option>
+                  <option value="error">Service failure</option>
+                </select>
+                <ol class="trace" aria-label="Verification workflow">
+                  <li>Licence</li>
+                  <li>Face match</li>
+                  <li>Decision</li>
+                </ol>
+                <output id="decision" for="scenario"
+                  >The driver continues without manual review.</output
+                >
+              </div>
               <details>
                 <summary>What three real licences revealed</summary>
                 <p>
                   All 78 synthetic barcode checks passed. Three real licences exposed two parser
-                  bugs involving field offsets and names. I fixed both and added regression tests.
+                  bugs. The parser read from the wrong offset on one format and missed names stored
+                  in another field. I fixed both and added regression tests. Real cards covered
+                  three of 13 issuers.
                 </p>
               </details>
               <details>
@@ -136,7 +155,8 @@
                 <summary>How I tested the offline prototype</summary>
                 <p>
                   I ran 50 sequential requests on Windows with two CPU threads. Peak memory excludes
-                  liveness detection. Face-match accuracy needs a separate evaluation.
+                  liveness detection. The integration test used licence photos as stand-ins for
+                  selfies. It cannot establish face-match accuracy.
                 </p>
                 <a
                   href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md"
@@ -175,70 +195,201 @@
 
                 <div class="switches">
                   <label
-                    ><input type="radio" name="version" value="969.72" />Original
-                    <span>969.72 MiB</span></label
+                    ><input
+                      type="radio"
+                      name="version"
+                      value="969.73"
+                      data-exact="24/24"
+                      data-median="2.85 s"
+                      data-peak="2181 MiB"
+                      data-cer="0.00%"
+                      data-wer="0.00%"
+                      data-rate="21.2"
+                    />Original <span>969.73 MiB</span></label
                   >
                   <label
-                    ><input type="radio" name="version" value="518.25" />First pass
-                    <span>518.25 MiB</span></label
+                    ><input
+                      type="radio"
+                      name="version"
+                      value="518.25"
+                      data-exact="24/24"
+                      data-median="1.90 s"
+                      data-peak="1842 MiB"
+                      data-cer="0.00%"
+                      data-wer="0.00%"
+                      data-rate="33.1"
+                    />First pass <span>518.25 MiB</span></label
                   >
                   <label
-                    ><input type="radio" name="version" value="455.73" checked />Compact
-                    <span>455.73 MiB</span></label
+                    ><input
+                      type="radio"
+                      name="version"
+                      value="455.73"
+                      data-exact="24/24"
+                      data-median="1.93 s"
+                      data-peak="1916 MiB"
+                      data-cer="0.00%"
+                      data-wer="0.00%"
+                      data-rate="32.2"
+                      checked
+                    />Compact <span>455.73 MiB</span></label
                   >
                 </div>
+                <dl class="readout" aria-live="polite">
+                  <div>
+                    <dt>Exact slips</dt>
+                    <dd id="exact">24/24</dd>
+                  </div>
+                  <div>
+                    <dt>Median</dt>
+                    <dd id="median">1.93 s</dd>
+                  </div>
+                  <div>
+                    <dt>Peak RAM</dt>
+                    <dd id="peak">1916 MiB</dd>
+                  </div>
+                  <div>
+                    <dt>Char. error</dt>
+                    <dd id="cer">0.00%</dd>
+                  </div>
+                  <div>
+                    <dt>Word error</dt>
+                    <dd id="wer">0.00%</dd>
+                  </div>
+                  <div>
+                    <dt>Slips / min</dt>
+                    <dd id="rate">32.2</dd>
+                  </div>
+                </dl>
+                <small class="run-note"
+                  >CPU · 24 synthetic order slips per version · Select a version to compare.</small
+                >
               </fieldset>
             </div>
             <div class="story">
-              <small>02 / Research implementation</small>
+              <small>02 / Research-inspired compression</small>
               <h3>Lightning OCR</h3>
               <p>
-                I applied ideas from
-                <a href="https://rikiyat.github.io/blog/weight-space-programming/"
-                  >Sparks of Weight-Space Programming</a
-                >
-                to shrink LightOnOCR-3 for CPU-only machines. I tested two levels of quantization
-                and compared the resulting model files.
+                Could a smaller OCR model read the same orders on a laptop CPU? I quantized
+                LightOnOCR-3 and compared three versions on identical inputs.
               </p>
-              <strong>969.72 → 455.73 MiB · 53% smaller on disk</strong>
+              <strong>53% less disk space · 32% lower median latency</strong>
+              <p>
+                All three versions matched all 24 synthetic slips. The compact model took 1.93
+                seconds per slip at the median, down from 2.85. The first pass had the lowest peak
+                memory. I’d choose it for a RAM limit and the compact version for a smaller
+                download.
+              </p>
               <details>
-                <summary>Where I saved the last 62.52 MiB</summary>
+                <summary>Where all three models failed</summary>
                 <p>
-                  I reduced precision in the backbone and vision projector. Changing the token
-                  embeddings from Q6_K to Q4_K saved another 62.52 MiB. These figures measure file
-                  size. Accuracy and runtime need separate tests.
+                  On six extra slips with similar-looking characters at 80 or 96 pixels wide, no
+                  model got a whole slip right. The compact version read a B as an 8 in this
+                  reference.
+                </p>
+                <pre class="example-case">
+Expected   K0Q1-17975BZ
+Compact    K0Q1-179758Z</pre>
+                <p>
+                  I’d ask for a clearer scan before accepting an order ID from a low-resolution
+                  image. <a href="evidence/stress.json">Inspect the six difficult cases ↗</a>
+                </p>
+              </details>
+              <details>
+                <summary>Compare the CPU runs</summary>
+                <p>
+                  I used four threads on an Intel i7-1255U with one warmup per version. Timing
+                  includes image encoding by the model and text generation. I used llama.cpp build
+                  13548 on Linux. The set includes blur and rotation. Half the slips also use
+                  reduced resolution and more complex product codes.
+                </p>
+                <p>
+                  Character and word error rates use edit distance after normalizing whitespace.
+                  Peak memory covers the whole server process. This small test cannot predict
+                  performance on real invoices.
+                </p>
+                <p>
+                  <a href="evidence/results.json">Raw predictions ↗</a> ·
+                  <a
+                    href="https://github.com/jassu-Workspace/Jaswanth-Portfolio/blob/main/evidence/ocr.py"
+                    >Reproduce the test ↗</a
+                  >
+                </p>
+              </details>
+              <details>
+                <summary>What changed in the weights</summary>
+                <p>
+                  <a href="https://rikiyat.github.io/blog/weight-space-programming/"
+                    >Sparks of Weight-Space Programming</a
+                  >
+                  inspired the experiment. I used conventional quantization. The first pass reduced
+                  backbone and vision projector precision. Switching token embeddings from Q6_K to
+                  Q4_K saved another 62.52 MiB.
                 </p>
               </details>
               <a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace"
-                >Explore my implementation ↗</a
+                >Explore model files ↗</a
               >
             </div>
           </article>
           <article id="agent">
             <div class="visual privacy">
               <div class="sample">
-                <div class="tag">Payload preview · Sample</div>
+                <div class="tag">Local demo · Text rules</div>
+                <label class="edit" for="example">Edit this fictional message</label>
+                <textarea
+                  id="example"
+                  spellcheck="false"
+                  maxlength="160"
+                  rows="2"
+                  autocomplete="off"
+                >
+Alex Morgan · alex@example.org</textarea>
+                <div class="mask-steps" aria-hidden="true">Read → Detect → Mask</div>
                 <div class="record" aria-live="polite">
-                  <div class="raw">Alex Morgan<br /><small>alex@example.org</small></div>
-                  <div class="mask">[Name hidden]<br /><small>[Email hidden]</small></div>
+                  <div class="raw"></div>
+                  <div class="mask"></div>
                 </div>
                 <label><input type="checkbox" checked />Redact personal data</label>
+                <p>Try an email or international phone number. Nothing leaves this tab.</p>
               </div>
             </div>
             <div class="story">
               <small>03 / On-device AI · ISRO PS 26171</small>
               <h3>Project 171</h3>
               <p>
-                I built a browser agent that masks personal data before calling a cloud model. Face
-                detection, OCR and page analysis run inside the browser.
+                I built a browser agent that masks sensitive page content before a cloud model sees
+                it. The VeilSight prototype combines local text rules, entity recognition, face
+                detection and OCR.
               </p>
-              <strong>25 data categories · 1,200 payload checks</strong>
+              <strong>247 of 250 labeled items detected across 60 synthetic pages</strong>
               <details>
-                <summary>What the tests prove</summary>
+                <summary>Where the prototype missed three names</summary>
                 <p>
-                  The test intercepts a simulated request and checks for eight secrets across 150
-                  generated examples. It uses pre-masked inputs, so it tests the outgoing payload.
-                  Measuring missed detections requires a separate end-to-end evaluation.
+                  All three misses were names on email pages. Any qualifying box overlap counted as
+                  a detection. Recall was 98.8% and precision was 98.5%. An overlap can still leave
+                  part of a word visible.
+                </p>
+                <p>
+                  Median time to the request was 449 ms after warmup, above my 400 ms target. I
+                  rescored saved Windows runs with a simulated planner. These results apply to the
+                  prototype only.
+                </p>
+                <p>
+                  <a href="evidence/veilsight.json">View page scores ↗</a> ·
+                  <a
+                    href="https://github.com/jassu-Workspace/171-code/blob/7d3a67b27e16e2c4346daf59374f44643b4d7b8c/extension/e2e/eval.spec.ts"
+                    >See the browser test ↗</a
+                  >
+                </p>
+              </details>
+              <details>
+                <summary>What 1,200 payload checks cover</summary>
+                <p>
+                  A separate test on the main branch intercepts a simulated request and checks for
+                  eight secrets across 150 generated examples. It uses pre-masked inputs, so it
+                  tests the outgoing payload. Measuring missed detections requires a separate
+                  end-to-end evaluation.
                 </p>
                 <a
                   href="https://github.com/jassu-Workspace/171-code/blob/main/server/tests/security/piiLeak.test.ts"
@@ -249,10 +400,26 @@
                 <summary>On-device inference</summary>
                 <p>
                   I fine-tuned a YOLOv8n detector using two GPUs. The extension uses ONNX Runtime
-                  Web with WebGPU and WebAssembly. The switch here illustrates masking with
-                  fictional data.
+                  Web with WebGPU and WebAssembly. This demo runs a small subset of the text rules
+                  and masks the example name. It does not run the full extension or detect arbitrary
+                  names. Use fictional data only.
                 </p>
               </details>
+              <div class="face-demo">
+                <button type="button" id="run-face" aria-controls="face-result">
+                  Run face detection
+                </button>
+                <p>
+                  YuNet masks my portrait in your browser. Downloads about 15 MB on demand. No
+                  camera or upload.
+                </p>
+                <p id="face-status" role="status"></p>
+                <canvas
+                  hidden
+                  id="face-result"
+                  aria-label="My portrait with the detected face covered"
+                ></canvas>
+              </div>
               <a href="https://github.com/jassu-Workspace/171-code">View source ↗</a>
             </div>
           </article>
@@ -295,6 +462,9 @@
           </article>
         </div>
         <h3>More projects<span>.</span></h3>
+        <p class="focus">
+          <a href="https://vaani-tutor.vercel.app/">Try Vaani Tutor’s built-in lessons ↗</a>
+        </p>
         <div class="index-list">
           <a href="https://github.com/jassu-Workspace/bolo-tutor"
             ><b>Vaani Tutor</b>
@@ -358,9 +528,8 @@
         <div class="tag role">Contributions / 03</div>
         <h2>Open source<span>.</span></h2>
         <p class="focus">
-          PhoneBox and Recordly merged four of my changes. I fixed how PhoneBox displays quota
-          reset times and added a keyboard shortcut for exports in Recordly. I also proposed a
-          fix for slow worker shutdown in redis-py.
+          PhoneBox and Recordly merged four of my changes. In redis-py, I traced a slow shutdown to
+          a worker waiting out its polling interval. My proposed fix bounds that wait.
         </p>
         <div class="index-list commits">
           <a data-merged href="https://github.com/webadderallorg/Recordly/pull/1393"
@@ -380,7 +549,7 @@
           >
           <a data-merged href="https://github.com/ersinkoc/phonebox/pull/726"
             ><b>PhoneBox <small>#726</small></b>
-            <p>Show the quota reset time in the phone’s time zone.</p>
+            <p>Fixed a time-zone mismatch so users see quota resets on their local clock.</p>
             <small>Merged ↗</small></a
           >
           <a href="https://github.com/redis/redis-py/pull/4718"
@@ -397,8 +566,8 @@
         <h2>Reading notes<span>.</span></h2>
         <p class="focus">
           I follow <a href="https://www.anthropic.com/research">Anthropic’s research</a> and
-          <a href="https://www.anthropic.com/news">release updates</a>. These are three pieces I’ve
-          read and the questions they left me with.
+          <a href="https://www.anthropic.com/news">release updates</a>. Here’s what I took from
+          three papers and research posts.
         </p>
         <div class="shelf">
           <a class="paper" href="https://arxiv.org/abs/1706.03762"
@@ -406,8 +575,8 @@
             <h3>Attention Is All You Need</h3>
             <div class="print rings"></div>
             <p>
-              Which words need to attend to each other when a student switches between Telugu and
-              English?
+              Self-attention lets each token use context from the rest of the sentence. In Vaani
+              Tutor, I’d test this with Telugu questions containing English terms.
             </p></a
           >
           <a class="paper" href="https://rikiyat.github.io/blog/weight-space-programming/"
@@ -415,8 +584,8 @@
             <h3>Sparks of Weight-Space Programming</h3>
             <div class="print waves"></div>
             <p>
-              I applied this work in Lightning OCR. How much can I compress the model before
-              recognition accuracy starts to drop?
+              The authors explore models editing weights directly. Lightning OCR took a different
+              route. I lowered the precision of existing weights and measured the trade-off.
             </p></a
           >
           <a class="paper" href="https://arxiv.org/abs/2609.03874"
@@ -424,8 +593,8 @@
             <h3>STAIR</h3>
             <div class="print steps"></div>
             <p>
-              Could a textbook’s table of contents guide retrieval better than searching fixed-size
-              chunks in a RAG pipeline?
+              Headings can guide retrieval. For Question Bank, I’d compare section-based retrieval
+              with fixed chunks using the same exam questions.
             </p></a
           >
         </div>
@@ -447,17 +616,13 @@
           <div>
             <h3>Visakhapatnam, India.</h3>
             <p>
-              I pick up new models and tools quickly by building something I can test.
-              For Lightning OCR, I tried two ways to compress the model and compared the files.
-            </p>
-            <p>
-              When three real licences exposed two parser bugs that 78 synthetic checks missed,
-              I fixed both and added regression tests.
+              I learn new models by putting them under constraints. For Lightning OCR, I tested
+              whether a smaller model could still read a blurred order slip.
             </p>
             <p>
               I graduate from Vignan’s Institute of Information Technology in May 2027 with a
-              computer science degree. I’m targeting AI Engineer roles where I can take models from
-              experiments to production. I’m also open to Forward Deployed Engineer roles.
+              computer science degree. I’m looking for AI Engineer roles where I can take models
+              from experiments to production. I’m also open to Forward Deployed Engineer roles.
             </p>
             <p>
               I reached the Smart India Hackathon national finals in 2025. At Indus Network, I
@@ -472,6 +637,7 @@
       <section id="credentials" class="pad">
         <div class="tag role">Credentials / 06</div>
         <h2>Credentials<span>.</span></h2>
+        <h3 class="academy">Claude Academy</h3>
         <div class="badges">
           <a href="https://academy.claude.com/verify/39bcdfa039615e060702d047247cf1c3"
             ><img
@@ -480,7 +646,7 @@
               height="330"
               alt="Introduction to evals"
               loading="lazy"
-            />Claude Academy · Verify ↗</a
+            />Introduction to evals ↗</a
           >
           <a href="https://academy.claude.com/verify/29918e2a46b87a656f9abc8e623ef9a4"
             ><img
@@ -489,7 +655,7 @@
               height="330"
               alt="Building effective human-agent teams (beta)"
               loading="lazy"
-            />Claude Academy · Verify ↗</a
+            />Human–agent teams ↗</a
           >
 
           <a href="https://academy.claude.com/verify/2d55794eab151978444877fd8c9c8ed8"
@@ -499,7 +665,7 @@
               height="330"
               alt="Claude 101"
               loading="lazy"
-            />Claude Academy · Verify ↗</a
+            />Claude 101 ↗</a
           >
           <a href="https://academy.claude.com/verify/26fa84dbfac9850f009fdbb9596b9318"
             ><img
@@ -508,7 +674,7 @@
               height="330"
               alt="AI Fluency, Framework and foundations"
               loading="lazy"
-            />Claude Academy · Verify ↗</a
+            />AI fluency ↗</a
           >
           <a
             class="openbadge"

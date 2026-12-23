@@ -1392,3 +1392,230 @@ nav {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+/* Keep navigation immediate after the first visit. */
+.returning .opening {
+  display: none;
+}
+.returning :is(header .logo, header .logo span, .intro > *, .hero h1, .portrait, .sprig),
+.returning .hero:after {
+  animation-duration: 0s, auto;
+  animation-delay: 0s;
+}
+.routing {
+  margin: 1.5em 0;
+  padding-left: 1.2em;
+  border-left: 2px solid var(--accent);
+}
+.routing label,
+.sample .edit {
+  font-weight: 600;
+  display: block;
+}
+#scenario {
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  margin: 0.6em 0;
+  font: inherit;
+  padding: 0.6em;
+  border: 1px solid #968e7a;
+  cursor: pointer;
+  min-height: 44px;
+}
+.trace {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  padding: 0;
+  gap: 0.45em;
+  margin: 0.5em 0 1em;
+}
+.trace li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font:
+    600 clamp(12px, 1vw, 18px) DM,
+    sans-serif;
+}
+.trace li:not(:last-child) {
+  flex: 1;
+}
+.trace li:not(:last-child):after {
+  content: "";
+  height: 1px;
+  background: var(--accent);
+  flex: 1;
+  transform-origin: left;
+}
+.trace[data-route="retry"] li:nth-child(2) {
+  text-decoration: line-through;
+}
+#decision {
+  display: block;
+  min-height: 3em;
+  line-height: 1.45;
+}
+#work :is(.privacy, .weights) {
+  max-height: none;
+  aspect-ratio: auto;
+  min-height: clamp(400px, 37vw, 680px);
+  padding-block: clamp(26px, 4vw, 68px);
+  width: 100%;
+}
+#work .sample {
+  padding: 6%;
+  width: 85%;
+}
+#agent .edit {
+  margin: 1.25em 0 0.5em;
+}
+#example {
+  height: 5em;
+  resize: none;
+  color: var(--ink);
+  font-size: 16px;
+  border: 1px solid #9b9d92;
+  padding: 10px;
+  border-radius: 4px;
+}
+.mask-steps {
+  margin-top: 1em;
+  color: #626950;
+  font-size: 14px;
+}
+#agent .sample p {
+  font-size: 14px;
+  margin-top: 1em;
+}
+#agent .record {
+  padding-block: 5%;
+  margin: 4% 0;
+  min-height: 3em;
+}
+#agent .record div {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  white-space: pre-wrap;
+  line-height: 1.2;
+}
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1em 0.25em;
+  margin: 2em 0 0;
+}
+.readout div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.readout dt {
+  font-size: clamp(11px, 1vw, 16px);
+}
+.readout dd {
+  margin: 0;
+  font:
+    italic clamp(18px, 2vw, 38px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.run-note {
+  font:
+    13px/1.4 DM,
+    sans-serif;
+  display: block;
+  margin-top: 1.5em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#ocr details,
+#agent details {
+  margin-bottom: 14px;
+}
+#ocr details + details,
+#agent details + details {
+  border-top: 0;
+  padding-top: 0;
+}
+#work summary {
+  line-height: 1.35;
+  padding-right: 1em;
+}
+#work summary:after {
+  margin-right: -1em;
+}
+#draft {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+form div {
+  flex-wrap: wrap;
+}
+.academy {
+  font-size: clamp(24px, 2vw, 38px);
+  margin-bottom: 1em;
+}
+.badges img {
+  max-width: 180px;
+}
+#work .story .example-case {
+  font: 14px/1.6 monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: #e9e0ce;
+  padding: 1em;
+}
+@media (max-width: 950px) {
+  #work .sample {
+    width: 92%;
+  }
+  #work :is(.privacy, .weights) {
+    min-height: 360px;
+  }
+  .readout dd {
+    font-size: clamp(15px, 4vw, 19px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trace li,
+    .mask-steps {
+      animation: sign linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    .trace li:nth-child(2) {
+      animation-range: cover 5% cover 26%;
+    }
+    .trace li:nth-child(3) {
+      animation-range: cover 10% cover 30%;
+    }
+    .routing:focus-within li {
+      animation: none;
+    }
+  }
+}
+.face-demo {
+  margin: 1.2em 0 1.8em;
+}
+.face-demo button {
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    600 15px DM,
+    sans-serif;
+  cursor: pointer;
+  padding: 14px 19px;
+  border: 0;
+}
+.face-demo p {
+  font-size: 14px;
+  margin-top: 0.7em;
+  line-height: 1.4;
+}
+#face-result {
+  width: min(100%, 260px);
+  margin-top: 1em;
+}

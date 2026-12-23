@@ -1,0 +1,185 @@
+[
+  {
+    "model": "Original",
+    "disk_MiB": 969.7259216308594,
+    "peak_RSS_MiB": 1445.3203125,
+    "median_s": 3.4081082949996926,
+    "p95_s": 4.048890310999923,
+    "documents_per_minute": 17.437204135166056,
+    "CER": 0.09574468085106383,
+    "WER": 0.30952380952380953,
+    "exact": 0,
+    "samples": [
+      {
+        "condition": "clean-96px",
+        "reference": "Ref K0Q1-17975BZ Item S5I8-25XL Due GBP 1475.25",
+        "output": "Ref K00Q1-179758Z Item SS18-25XL Due GBP 1475.25",
+        "seconds": 2.977695759999733,
+        "char_errors": 4,
+        "word_errors": 2
+      },
+      {
+        "condition": "blur-96px",
+        "reference": "Ref K0Q1-18694BZ Item S5I8-26XL Due GBP 1534.38",
+        "output": "Ref K00Q1-186948Z Item 5518-260L Due GBP 1534.38",
+        "seconds": 3.1170724849998805,
+        "char_errors": 5,
+        "word_errors": 2
+      },
+      {
+        "condition": "tilt-96px",
+        "reference": "Ref K0Q1-19413BZ Item S5I8-27XL Due GBP 1593.51",
+        "output": "Ref K0Q1-194138Z Item S518-27XL Due GBP 1593.51",
+        "seconds": 3.6991441049995046,
+        "char_errors": 2,
+        "word_errors": 2
+      },
+      {
+        "condition": "clean-80px",
+        "reference": "Ref K0Q1-20132BZ Item S5I8-28XL Due GBP 1652.64",
+        "output": "Ref K001-2013262 Item 558-280L Due GBP 1652.64",
+        "seconds": 3.738050334000036,
+        "char_errors": 6,
+        "word_errors": 2
+      },
+      {
+        "condition": "blur-80px",
+        "reference": "Ref K0Q1-20851BZ Item S5I8-29XL Due GBP 1711.77",
+        "output": "Ref K00Q1-208518Z Item 5588-290L Due GBP 1711.77",
+        "seconds": 4.048890310999923,
+        "char_errors": 5,
+        "word_errors": 2
+      },
+      {
+        "condition": "tilt-80px",
+        "reference": "Ref K0Q1-21570BZ Item S5I8-30XL Due GBP 1770.90",
+        "output": "Ref K0Q1-215708Z Item 5518-300L Due GBP 1770.99",
+        "seconds": 3.0646585909998976,
+        "char_errors": 5,
+        "word_errors": 3
+      }
+    ]
+  },
+  {
+    "model": "First pass",
+    "disk_MiB": 518.2498474121094,
+    "peak_RSS_MiB": 1106.71484375,
+    "median_s": 2.0388004195001486,
+    "p95_s": 2.195630870000059,
+    "documents_per_minute": 29.465739995443467,
+    "CER": 0.09219858156028368,
+    "WER": 0.30952380952380953,
+    "exact": 0,
+    "samples": [
+      {
+        "condition": "clean-96px",
+        "reference": "Ref K0Q1-17975BZ Item S5I8-25XL Due GBP 1475.25",
+        "output": "Ref K0Q1-179758Z Item SS18-25XL Due GBP 1475.25",
+        "seconds": 1.864863798999977,
+        "char_errors": 3,
+        "word_errors": 2
+      },
+      {
+        "condition": "blur-96px",
+        "reference": "Ref K0Q1-18694BZ Item S5I8-26XL Due GBP 1534.38",
+        "output": "Ref K00Q1-186948Z Item SS18-26XL Due GBP 1534.38",
+        "seconds": 2.195630870000059,
+        "char_errors": 4,
+        "word_errors": 2
+      },
+      {
+        "condition": "tilt-96px",
+        "reference": "Ref K0Q1-19413BZ Item S5I8-27XL Due GBP 1593.51",
+        "output": "Ref KQQ1-194138Z Item S518-27XL Due GBP 1593.51",
+        "seconds": 1.9876080869998987,
+        "char_errors": 3,
+        "word_errors": 2
+      },
+      {
+        "condition": "clean-80px",
+        "reference": "Ref K0Q1-20132BZ Item S5I8-28XL Due GBP 1652.64",
+        "output": "Ref K00Q1-201326Z Item 558-280L Due GBP 1652.64",
+        "seconds": 2.1697016480002276,
+        "char_errors": 5,
+        "word_errors": 2
+      },
+      {
+        "condition": "blur-80px",
+        "reference": "Ref K0Q1-20851BZ Item S5I8-29XL Due GBP 1711.77",
+        "output": "Ref K00Q1-208518Z Item 5588-290L Due GBP 1711.77",
+        "seconds": 2.0899927520003985,
+        "char_errors": 5,
+        "word_errors": 2
+      },
+      {
+        "condition": "tilt-80px",
+        "reference": "Ref K0Q1-21570BZ Item S5I8-30XL Due GBP 1770.90",
+        "output": "Ref K001-215708Z Item $518-300L Due GBP 1770.99",
+        "seconds": 1.9097816339999554,
+        "char_errors": 6,
+        "word_errors": 3
+      }
+    ]
+  },
+  {
+    "model": "Compact",
+    "disk_MiB": 455.7303161621094,
+    "peak_RSS_MiB": 1180.62890625,
+    "median_s": 1.9080695100001321,
+    "p95_s": 2.112088390000281,
+    "documents_per_minute": 31.272087847541098,
+    "CER": 0.08156028368794327,
+    "WER": 0.30952380952380953,
+    "exact": 0,
+    "samples": [
+      {
+        "condition": "clean-96px",
+        "reference": "Ref K0Q1-17975BZ Item S5I8-25XL Due GBP 1475.25",
+        "output": "Ref K0Q1-179758Z Item SS18-25XL Due GBP 1475.25",
+        "seconds": 1.7824801649994697,
+        "char_errors": 3,
+        "word_errors": 2
+      },
+      {
+        "condition": "blur-96px",
+        "reference": "Ref K0Q1-18694BZ Item S5I8-26XL Due GBP 1534.38",
+        "output": "Ref K00Q1-186948Z Item S518-26XL Due GBP 1534.38",
+        "seconds": 1.8911948109998775,
+        "char_errors": 3,
+        "word_errors": 2
+      },
+      {
+        "condition": "tilt-96px",
+        "reference": "Ref K0Q1-19413BZ Item S5I8-27XL Due GBP 1593.51",
+        "output": "Ref KQQ1-194138Z Item S518-27XL Due GBP 1593.51",
+        "seconds": 1.810555612000826,
+        "char_errors": 3,
+        "word_errors": 2
+      },
+      {
+        "condition": "clean-80px",
+        "reference": "Ref K0Q1-20132BZ Item S5I8-28XL Due GBP 1652.64",
+        "output": "Ref KQQ1-201326Z Item 5518-280L Due GBP 1652.64",
+        "seconds": 1.9906001000008473,
+        "char_errors": 5,
+        "word_errors": 2
+      },
+      {
+        "condition": "blur-80px",
+        "reference": "Ref K0Q1-20851BZ Item S5I8-29XL Due GBP 1711.77",
+        "output": "Ref K0Q1-208518Z Item 558-290L Due GBP 1711.77",
+        "seconds": 2.112088390000281,
+        "char_errors": 4,
+        "word_errors": 2
+      },
+      {
+        "condition": "tilt-80px",
+        "reference": "Ref K0Q1-21570BZ Item S5I8-30XL Due GBP 1770.90",
+        "output": "Ref K0Q1-215708Z Item 5518-300L Due GBP 1770.99",
+        "seconds": 1.9249442090003868,
+        "char_errors": 5,
+        "word_errors": 3
+      }
+    ]
+  }
+]

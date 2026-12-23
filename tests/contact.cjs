@@ -15,13 +15,55 @@ async function check() {
     });
     const origin = "http://127.0.0.1:" + server.address().port;
     // Serve the unmodified static page without the local inbox.
-    await page.route(origin + "/", (route) => route.fulfill({
-      path: "index.html", contentType: "text/html",
-    }), { times: 1 });
+    await page.route(
+      origin + "/",
+      (route) =>
+        route.fulfill({
+          path: "index.html",
+          contentType: "text/html",
+        }),
+      { times: 1 },
+    );
     await page.goto(origin);
-    assert.equal(await page.locator("#contact-form").isVisible(), false);
-    assert.equal(await page.locator(".talk").getAttribute("href"), "mailto:jaswanthsrisai096@gmail.com");
+    assert.equal(await page.locator("#contact-form").isVisible(), true);
+    await page.getByLabel("Your name").fill("Sam & Lee");
+    await page.getByLabel("Email address").fill("sam@example.org");
+    await page.getByLabel("Message", { exact: true }).fill("Hello &cc=none@example.org");
+    await page.getByRole("button", { name: "Prepare email" }).click();
+    const draft = new URL(await page.locator("#draft").getAttribute("href"));
+    assert.equal(draft.protocol, "mailto:");
+    assert.equal(draft.pathname, "jaswanthsrisai096@gmail.com");
+    assert.equal(draft.searchParams.has("cc"), false);
+    assert.match(draft.searchParams.get("body"), /Hello &cc=/);
+    await page.getByLabel("Your name").fill("New name");
+    assert.equal(await page.locator("#draft").isVisible(), false);
+    assert.equal(db.prepare("SELECT count(*) n FROM messages").get().n, 0);
+    assert.equal(
+      await page.locator(".talk").getAttribute("href"),
+      "mailto:jaswanthsrisai096@gmail.com",
+    );
     console.log("Static email fallback PASS");
+    assert.equal(
+      await page.evaluate(
+        () =>
+          performance.getEntriesByType("resource").filter((r) => r.name.endsWith(".wasm")).length,
+      ),
+      0,
+    );
+    await page.route("**/yunet.onnx", (route) => route.abort(), { times: 1 });
+    const detect = page.locator("#run-face");
+    await detect.click();
+    await page
+      .locator("#face-status")
+      .getByText(/couldn’t run/i)
+      .waitFor({ timeout: 8000 });
+    assert(!(await page.locator("#face-result").isVisible()));
+    await detect.click();
+    await page.locator("#face-result").waitFor({ state: "visible", timeout: 8000 });
+    assert.match(await page.locator("#face-status").textContent(), /One face masked/);
+    await detect.click();
+    assert(!(await page.locator("#face-result").isVisible()));
+    console.log("On-device face detection, failure recovery and hide PASS");
     await page.reload();
     await page.getByRole("slider").press("ArrowRight");
     assert.equal(await page.locator(".scan").evaluate((el) => el.style.width), "51%");

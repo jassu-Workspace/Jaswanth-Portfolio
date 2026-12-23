@@ -6,6 +6,12 @@ import { extname, join } from "node:path";
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".wasm": "application/wasm",
+  ".onnx": "application/octet-stream",
+  ".txt": "text/plain; charset=utf-8",
+  ".json": "application/json",
+  ".py": "text/plain; charset=utf-8",
   ".js": "text/javascript",
   ".pdf": "application/pdf",
   ".svg": "image/svg+xml",
@@ -18,6 +24,19 @@ const files = [
   "folio.css",
   "style.css",
   "app.js",
+  "evidence/stress.json",
+  "evidence/ocr.py",
+  "assets/inference/face.mjs",
+  "assets/inference/ort-license.txt",
+  "assets/inference/ort-notices.txt",
+  "assets/inference/ort-wasm-simd-threaded.mjs",
+  "assets/inference/ort-wasm-simd-threaded.wasm",
+  "assets/inference/ort.wasm.min.mjs",
+  "assets/inference/yunet-license.txt",
+  "assets/inference/yunet.onnx",
+
+  "evidence/results.json",
+  "evidence/veilsight.json",
   "assets/jd.svg",
   "assets/resume.pdf",
   "assets/evals.png",
@@ -44,7 +63,10 @@ export function createApp(db) {
   );
   // Only the Node server provides a persistent contact inbox.
   const html = assets.get("/index.html").toString("utf8");
-  assets.set("/index.html", Buffer.from(html.replace('id="contact-form"', 'id="contact-form" data-inbox')));
+  assets.set(
+    "/index.html",
+    Buffer.from(html.replace('id="contact-form"', 'id="contact-form" data-inbox')),
+  );
   db.exec(
     "CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL)",
   );
@@ -55,7 +77,7 @@ export function createApp(db) {
     async (req, res) => {
       res.setHeader(
         "Content-Security-Policy",
-        "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
       );
       res.setHeader("X-Content-Type-Options", "nosniff");
       res.setHeader("Referrer-Policy", "no-referrer");

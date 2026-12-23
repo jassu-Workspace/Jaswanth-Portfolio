@@ -16,8 +16,8 @@ ul{padding-left:15pt}
 </style></head><body>
 <header><h1>Jaswanth Dangeti</h1>
 <p><b>AI Engineer</b> &nbsp;·&nbsp; Visakhapatnam, India &nbsp;·&nbsp; +91 85009 23656</p>
-<p><a href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com</a> &nbsp; / &nbsp; <a href="https://github.com/jassu-Workspace">github.com/jassu-Workspace</a> &nbsp; / &nbsp; <a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/">LinkedIn</a></p></header>
-<p>I’m primarily seeking AI Engineer roles. I’m also open to Forward Deployed Engineer (FDE) roles. I ship AI features quickly, test new models and turn failures into regression tests.</p>
+<p><a href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com</a> &nbsp; / &nbsp; <a href="https://github.com/jassu-Workspace">github.com/jassu-Workspace</a> &nbsp; / &nbsp; <a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/">LinkedIn</a> &nbsp; / &nbsp; <a href="https://jaswanth.dpdns.org/">jaswanth.dpdns.org</a></p></header>
+<p>I build AI systems under tight hardware limits. I shipped driver verification on 4 GB of RAM and reduced OCR model storage by 53%. Also open to Forward Deployed Engineer (FDE) roles.</p>
 <h2>Experience</h2>
 <h3>Indus Network LLC · Full Stack Engineer <time>Dec 2025 – Present</time></h3>
 <p>Engineering Intern, Nov 2024 – Dec 2025 · Remote</p>
@@ -25,18 +25,18 @@ ul{padding-left:15pt}
 <li>Fixed two licence parsing bugs missed by 78 synthetic checks. Added regression tests for both.</li>
 <li>Measured 1.85 s p95 latency and 383 MB peak memory in <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md">50 Windows CPU runs</a> of the offline prototype without liveness detection.</li>
 <li>Kept licence numbers out of face matching and added replay checks for signed biometric uploads.</li>
-<li>Built CLI and web tools to check service health and run regression tests across 20+ endpoints.</li>
+<li>Built CLI and web diagnostics for service health and regression testing across 20+ endpoints.</li>
 <li>Contribute to five company projects in parallel, including two nearing launch.</li></ul>
 <h2>Selected engineering projects</h2>
 <h3><a href="https://github.com/jassu-Workspace/171-code">Project 171</a> · Browser agent for sensitive workflows</h3>
-<ul><li>Built an extension that masks 25 categories of sensitive data before sending page context to a cloud model. Ran OCR and UI detection locally with ONNX Runtime Web, WebGPU and WebAssembly.</li>
-<li>Fine-tuned a YOLOv8n detector on two GPUs. Checked <a href="https://github.com/jassu-Workspace/171-code/blob/main/server/tests/security/piiLeak.test.ts">150 simulated requests</a> for eight secrets each using pre-masked inputs.</li></ul>
-<h3><a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace">Lightning OCR</a> · Applied research</h3>
-<p>Applied ideas from <a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming</a>. Quantized LightOnOCR-3 for CPUs and cut its disk footprint by 53%, from 969.72 to 455.73 MiB. Published three GGUF files for comparison.</p>
+<ul><li>Built an extension that masks sensitive data locally with OCR and ONNX Runtime Web. Fine-tuned YOLOv8n on two GPUs.</li>
+<li>Measured 98.8% detection recall and 98.5% precision across <a href="https://jaswanth.dpdns.org/evidence/veilsight.json">60 synthetic pages</a> in the VeilSight prototype. Overlap scoring revealed three missed names among 250 labeled items.</li></ul>
+<h3><a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace">Lightning OCR</a> · Research-inspired model compression</h3>
+<p>Quantized LightOnOCR-3 from 969.73 to 455.73 MiB. Across <a href="https://jaswanth.dpdns.org/evidence/results.json">24 synthetic slips</a>, median CPU latency fell from 2.85 to 1.93 s. Both matched 24/24 exactly but scored 0/6 on a <a href="https://jaswanth.dpdns.org/evidence/stress.json">low-resolution test</a>.</p>
 <h3><a href="https://github.com/jassu-Workspace/bolo-tutor">Vaani Tutor</a> · Voice interface for Telugu-speaking students</h3>
 <p>Built a tutor that explains concepts and checks spoken answers in Telugu and English.</p>
 <h3><a href="https://github.com/jassu-Workspace/AuthentiTrace">AuthentiTrace</a> · Media verification</h3>
-<p>Built a FastAPI prototype that flags signs of editing, records decisions and routes uncertain cases to human review.</p>
+<p>Built a FastAPI prototype that flags edits, logs decisions and routes uncertain cases to reviewers.</p>
 <h2>Open source</h2>
 <p><a href="https://github.com/ersinkoc/phonebox/pull/884">PhoneBox</a> merged three of my changes. I corrected <a href="https://github.com/ersinkoc/phonebox/pull/726">local reset times</a> and added audio and power controls. <a href="https://github.com/webadderallorg/Recordly/pull/1393">Recordly</a> merged my export shortcut. I proposed a <a href="https://github.com/redis/redis-py/pull/4718">redis-py</a> fix for slow Pub/Sub worker shutdown.</p>
 <h2>Skills</h2>

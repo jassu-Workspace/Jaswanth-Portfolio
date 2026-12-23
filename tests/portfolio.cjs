@@ -71,7 +71,7 @@ async function run() {
       );
       assert.match(await page.locator("#komute").innerText(), /Komute Local/);
       assert.match(await page.locator("#komute .report").innerText(), /prototype/i);
-      assert.match(await page.locator("#ocr .story").innerText(), /research implementation/i);
+      assert.match(await page.locator("#ocr .story").innerText(), /research-inspired/i);
       assert.match(await page.locator("#komute").innerText(), /Indus Network/i);
       assert.match(await page.locator("#komute").innerText(), /verification layer/i);
       assert.match(await page.locator("#komute").innerText(), /1.85/);
@@ -92,9 +92,23 @@ async function run() {
       assert.match(await page.title(), /AI Engineer/);
       assert.match(await page.locator("#about").innerText(), /new models/i);
       assert.match(await page.locator("#opensource").innerText(), /merged/i);
+      assert.match(await page.locator(".intro").innerText(), /4 GB/);
+      await page.locator("#scenario").selectOption("review");
+      assert.match(await page.locator("#decision").innerText(), /reviewer/i);
+      await page.locator("#scenario").selectOption("retry");
+      assert.match(await page.locator("#decision").innerText(), /retake/i);
       const snapshots = page.locator(".snapshot input");
+      const results = JSON.parse(fs.readFileSync("evidence/results.json", "utf8"));
+      for (const [i, result] of results.entries()) {
+        await snapshots.nth(i).check();
+        assert.equal(await page.locator("#exact").textContent(), result.exact + "/24");
+        assert.equal(
+          await page.locator("#median").textContent(),
+          result.median_s.toFixed(2) + " s",
+        );
+      }
       await snapshots.first().check();
-      assert((await page.locator(".snapshot output").innerText()).includes("969.72"));
+      assert((await page.locator(".snapshot output").innerText()).includes("969.73"));
       await snapshots.nth(1).check();
       assert.equal(await page.locator(".snapshot output").innerText(), "518.25 MiB");
       await snapshots.last().check();
@@ -124,6 +138,7 @@ async function run() {
       assert(await page.evaluate(() => document.fonts.check("500 20px DM")));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+      assert.match(await page.locator("#agent .story").innerText(), /247 of 250/);
       assert.equal(await page.locator(".opening").isVisible(), false);
       assert(
         await page.evaluate(() =>
@@ -147,6 +162,12 @@ async function run() {
         assert.equal(await page.locator(".mask").isVisible(), state);
         assert.equal((await page.locator(".record").innerText()).includes("Alex Morgan"), !state);
       }
+      const editor = page.locator("#example");
+      await editor.fill("Call +12025550144 or a@example.org");
+      assert.equal(await page.locator(".mask").textContent(), "Call [Phone] or [Email]");
+      await editor.fill("<b>test</b>");
+      assert.equal(await page.locator(".mask").textContent(), "<b>test</b>");
+      assert.equal(await page.locator(".mask b").count(), 0);
       await page.locator(".story summary").first().click();
       assert(await page.locator("details[open]").count());
       assert.deepEqual(errors, []);
@@ -179,7 +200,10 @@ async function run() {
       assert(start.width > 80 && start.width > mid.width && mid.width > end.width);
       assert(start.cx > mid.cx && mid.cx > end.cx && end.cx < width * 0.2 && end.cy < 70);
       await page.locator(".logo").evaluate((el) => el.getAnimations().forEach((a) => a.finish()));
-      if (width === 390) await page.reload();
+      if (width === 390) {
+        await page.evaluate(() => sessionStorage.clear());
+        await page.reload();
+      }
     }
     assert.equal(await opening.evaluate((el) => getComputedStyle(el).pointerEvents), "none");
     await opening.waitFor({ state: "hidden", timeout: 1800 });
@@ -195,6 +219,8 @@ async function run() {
     assert((await direct.locator(".logo").boundingBox()).width < 70);
     await direct.close();
     console.log("Intro and direct links PASS");
+    await page.reload();
+    assert.equal(await opening.isVisible(), false);
     const measure = async (fraction) =>
       page.evaluate(async (fraction) => {
         const article = document.querySelector("#komute");

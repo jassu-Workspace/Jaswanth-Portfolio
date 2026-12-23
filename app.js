@@ -1,3 +1,11 @@
+// Skip the cover on repeat visits in this tab, even after navigating back from the PDF.
+try {
+  if (sessionStorage.getItem("folio-viewed")) document.documentElement.classList.add("returning");
+  sessionStorage.setItem("folio-viewed", "1");
+} catch {
+  // Storage can be disabled. The page still works without it.
+}
+
 const form = document.querySelector("#contact-form");
 if (form.hasAttribute("data-inbox")) {
   form.hidden = false;
@@ -30,7 +38,80 @@ if (form.hasAttribute("data-inbox")) {
       button.disabled = false;
     }
   });
+} else {
+  // Static hosting has no inbox. Retain the visible email link as a fallback.
+  const button = form.querySelector("button");
+  const status = form.querySelector("[role=status]");
+  const draft = document.createElement("a");
+  draft.id = "draft";
+  draft.textContent = "Open email app ↗";
+  draft.hidden = true;
+  status.after(draft);
+  button.textContent = "Prepare email";
+  form.querySelector("small").textContent =
+    "Review and send from your email app. This page only prepares a draft.";
+  form.addEventListener("input", () => {
+    draft.hidden = true;
+    draft.removeAttribute("href");
+    status.textContent = "";
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const body = data.get("message").trim();
+    const name = data.get("name").trim();
+    if (!body || !name) {
+      status.textContent = "Enter a name and a message.";
+      return;
+    }
+    const text = body + "\n\n" + name + "\n" + data.get("email");
+    const url =
+      document.querySelector("#contact .resume").href +
+      "?subject=Portfolio%20enquiry&body=" +
+      encodeURIComponent(text);
+    if (url.length > 1900) {
+      status.textContent = "This draft is long. Copy your message into an email or shorten it.";
+      return;
+    }
+    draft.href = url;
+    draft.hidden = false;
+    status.textContent = "Draft ready.";
+    draft.focus();
+  });
+  form.hidden = false;
 }
+
+const scenario = document.querySelector("#scenario");
+const paths = {
+  pass: ["Verified", "The driver continues without manual review."],
+  review: ["Review", "A reviewer checks the uncertain match before deciding."],
+  retry: ["Retake", "Ask for a retake. An unreadable barcode stops the flow before face matching."],
+  error: [
+    "No decision",
+    "Service unavailable. Return an error without approving or rejecting the driver.",
+  ],
+};
+function showDecision() {
+  const [badge, explanation] = paths[scenario.value];
+  document.querySelector("#decision").textContent = explanation;
+  document.querySelector("#komute .verified").textContent = badge;
+  document.querySelector(".trace").dataset.route = scenario.value;
+}
+scenario.addEventListener("change", showDecision);
+showDecision();
+
+const example = document.querySelector("#example");
+function previewMask() {
+  const text = example.value;
+  document.querySelector("#agent .raw").textContent = text;
+  document.querySelector("#agent .mask").textContent = text
+    .replace(/([\w.%+-]+)@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/gi, "[Email]")
+    .replace(/\+[1-9]\d{7,14}(?!\d)/g, "[Phone]")
+    .replace(/\bAlex Morgan\b/gi, "[Name]");
+}
+example.addEventListener("input", previewMask);
+previewMask();
+
 const comparison = document.querySelector("#comparison");
 comparison.hidden = false;
 comparison.addEventListener("input", () => {
@@ -40,9 +121,15 @@ comparison.addEventListener("input", () => {
 });
 
 const snapshots = document.querySelector(".snapshot");
-snapshots.addEventListener("change", () => {
-  snapshots.querySelector("output").value = snapshots.querySelector(":checked").value + " MiB";
-});
+function showSnapshot() {
+  const selected = snapshots.querySelector(":checked");
+  snapshots.querySelector("output").value = selected.value + " MiB";
+  for (const id of ["exact", "median", "peak", "cer", "wer", "rate"]) {
+    document.getElementById(id).textContent = selected.dataset[id];
+  }
+}
+snapshots.addEventListener("change", showSnapshot);
+showSnapshot();
 const menu = document.querySelector(".menu");
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".menu summary")) menu.open = false;
@@ -72,3 +159,29 @@ if ("IntersectionObserver" in window) {
   );
   for (const chapter of chapters) currentChapter.observe(chapter);
 }
+
+const runFace = document.querySelector("#run-face");
+const faceResult = document.querySelector("#face-result");
+const faceStatus = document.querySelector("#face-status");
+runFace.addEventListener("click", async () => {
+  if (!faceResult.hidden) {
+    faceResult.hidden = true;
+    runFace.textContent = "Run face detection";
+    faceStatus.textContent = "";
+    return;
+  }
+  runFace.disabled = true;
+  faceStatus.textContent = "Loading YuNet on this device…";
+  try {
+    const { maskPortrait } = await import("./assets/inference/face.mjs");
+    const elapsed = await maskPortrait(document.querySelector(".portrait img"), faceResult);
+    faceResult.hidden = false;
+    faceStatus.textContent = "One face masked · " + elapsed + " ms inference on this device";
+    runFace.textContent = "Hide result";
+  } catch {
+    faceStatus.textContent =
+      "Couldn’t run this model. Check your connection and use a browser with WebAssembly enabled.";
+  } finally {
+    runFace.disabled = false;
+  }
+});

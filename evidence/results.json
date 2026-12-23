@@ -1,0 +1,617 @@
+[
+  {
+    "model": "Original",
+    "disk_MiB": 969.7259216308594,
+    "peak_RSS_MiB": 2181.00390625,
+    "median_s": 2.847524773999794,
+    "p95_s": 3.2675933419996,
+    "documents_per_minute": 21.21171711377744,
+    "CER": 0.0,
+    "WER": 0.0,
+    "exact": 24,
+    "samples": [
+      {
+        "condition": "clean",
+        "reference": "Order AB-1966 Quantity 15 Total USD 164.17",
+        "output": "Order AB-1966 Quantity 15 Total USD 164.17",
+        "seconds": 2.528866628999822,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2103 Quantity 18 Total USD 207.34",
+        "output": "Order AB-2103 Quantity 18 Total USD 207.34",
+        "seconds": 2.4964104880000377,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-2240 Quantity 21 Total USD 250.51",
+        "output": "Order AB-2240 Quantity 21 Total USD 250.51",
+        "seconds": 2.7197067880006216,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-2377 Quantity 24 Total USD 293.68",
+        "output": "Order AB-2377 Quantity 24 Total USD 293.68",
+        "seconds": 2.515351967999777,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2514 Quantity 27 Total USD 336.85",
+        "output": "Order AB-2514 Quantity 27 Total USD 336.85",
+        "seconds": 2.435204889000488,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-2651 Quantity 30 Total USD 379.02",
+        "output": "Order AB-2651 Quantity 30 Total USD 379.02",
+        "seconds": 2.4371464699997887,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-2788 Quantity 33 Total USD 422.19",
+        "output": "Order AB-2788 Quantity 33 Total USD 422.19",
+        "seconds": 2.6470255060003183,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2925 Quantity 36 Total USD 465.36",
+        "output": "Order AB-2925 Quantity 36 Total USD 465.36",
+        "seconds": 2.4998256650005715,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-3062 Quantity 39 Total USD 508.53",
+        "output": "Order AB-3062 Quantity 39 Total USD 508.53",
+        "seconds": 2.5049249309995503,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-3199 Quantity 42 Total USD 551.70",
+        "output": "Order AB-3199 Quantity 42 Total USD 551.70",
+        "seconds": 2.4788209130001633,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-3336 Quantity 45 Total USD 594.87",
+        "output": "Order AB-3336 Quantity 45 Total USD 594.87",
+        "seconds": 2.730817196999851,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-3473 Quantity 48 Total USD 637.04",
+        "output": "Order AB-3473 Quantity 48 Total USD 637.04",
+        "seconds": 2.5099040420000165,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-208px",
+        "reference": "Ref 13Q8Z-11999BX Item x221L / 39 pcs Due EUR 5603.43",
+        "output": "Ref 13Q8Z-11999BX Item x221L / 39 pcs Due EUR 5603.43",
+        "seconds": 2.964232350999737,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-208px",
+        "reference": "Ref 14Q8Z-12922BX Item x238L / 42 pcs Due EUR 6034.54",
+        "output": "Ref 14Q8Z-12922BX Item x238L / 42 pcs Due EUR 6034.54",
+        "seconds": 3.2675933419996,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-208px",
+        "reference": "Ref 15Q8Z-13845BX Item x255L / 45 pcs Due EUR 6465.65",
+        "output": "Ref 15Q8Z-13845BX Item x255L / 45 pcs Due EUR 6465.65",
+        "seconds": 3.0577588800006197,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-208px",
+        "reference": "Ref 16Q8Z-14768BX Item x272L / 48 pcs Due EUR 6896.76",
+        "output": "Ref 16Q8Z-14768BX Item x272L / 48 pcs Due EUR 6896.76",
+        "seconds": 3.024198680000154,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-160px",
+        "reference": "Ref 17Q8Z-15691BX Item x289L / 51 pcs Due EUR 7327.87",
+        "output": "Ref 17Q8Z-15691BX Item x289L / 51 pcs Due EUR 7327.87",
+        "seconds": 3.2177077800006373,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-160px",
+        "reference": "Ref 18Q8Z-16614BX Item x306L / 54 pcs Due EUR 7758.98",
+        "output": "Ref 18Q8Z-16614BX Item x306L / 54 pcs Due EUR 7758.98",
+        "seconds": 3.096235076999619,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-160px",
+        "reference": "Ref 19Q8Z-17537BX Item x323L / 57 pcs Due EUR 8189.09",
+        "output": "Ref 19Q8Z-17537BX Item x323L / 57 pcs Due EUR 8189.09",
+        "seconds": 3.0848434099998485,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-160px",
+        "reference": "Ref 20Q8Z-18460BX Item x340L / 60 pcs Due EUR 8620.20",
+        "output": "Ref 20Q8Z-18460BX Item x340L / 60 pcs Due EUR 8620.20",
+        "seconds": 3.135230089000288,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-128px",
+        "reference": "Ref 21Q8Z-19383BX Item x357L / 63 pcs Due EUR 9051.31",
+        "output": "Ref 21Q8Z-19383BX Item x357L / 63 pcs Due EUR 9051.31",
+        "seconds": 3.28623471300034,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-128px",
+        "reference": "Ref 22Q8Z-20306BX Item x374L / 66 pcs Due EUR 9482.42",
+        "output": "Ref 22Q8Z-20306BX Item x374L / 66 pcs Due EUR 9482.42",
+        "seconds": 2.973663700000543,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-128px",
+        "reference": "Ref 23Q8Z-21229BX Item x391L / 69 pcs Due EUR 9913.53",
+        "output": "Ref 23Q8Z-21229BX Item x391L / 69 pcs Due EUR 9913.53",
+        "seconds": 3.010709266000049,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-128px",
+        "reference": "Ref 24Q8Z-22152BX Item x408L / 72 pcs Due EUR 10344.64",
+        "output": "Ref 24Q8Z-22152BX Item x408L / 72 pcs Due EUR 10344.64",
+        "seconds": 3.2645947829996658,
+        "char_errors": 0,
+        "word_errors": 0
+      }
+    ]
+  },
+  {
+    "model": "First pass",
+    "disk_MiB": 518.2498474121094,
+    "peak_RSS_MiB": 1842.23046875,
+    "median_s": 1.8956471520004925,
+    "p95_s": 2.1209089559997665,
+    "documents_per_minute": 33.126552003458386,
+    "CER": 0.0,
+    "WER": 0.0,
+    "exact": 24,
+    "samples": [
+      {
+        "condition": "clean",
+        "reference": "Order AB-1966 Quantity 15 Total USD 164.17",
+        "output": "Order AB-1966 Quantity 15 Total USD 164.17",
+        "seconds": 1.5249987540000802,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2103 Quantity 18 Total USD 207.34",
+        "output": "Order AB-2103 Quantity 18 Total USD 207.34",
+        "seconds": 1.5417337259996202,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-2240 Quantity 21 Total USD 250.51",
+        "output": "Order AB-2240 Quantity 21 Total USD 250.51",
+        "seconds": 1.5786917989998983,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-2377 Quantity 24 Total USD 293.68",
+        "output": "Order AB-2377 Quantity 24 Total USD 293.68",
+        "seconds": 1.8760325420007575,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2514 Quantity 27 Total USD 336.85",
+        "output": "Order AB-2514 Quantity 27 Total USD 336.85",
+        "seconds": 1.5875199820002308,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-2651 Quantity 30 Total USD 379.02",
+        "output": "Order AB-2651 Quantity 30 Total USD 379.02",
+        "seconds": 1.5656618310003978,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-2788 Quantity 33 Total USD 422.19",
+        "output": "Order AB-2788 Quantity 33 Total USD 422.19",
+        "seconds": 1.6364508240003488,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2925 Quantity 36 Total USD 465.36",
+        "output": "Order AB-2925 Quantity 36 Total USD 465.36",
+        "seconds": 1.593936668000424,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-3062 Quantity 39 Total USD 508.53",
+        "output": "Order AB-3062 Quantity 39 Total USD 508.53",
+        "seconds": 1.5840231069996662,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-3199 Quantity 42 Total USD 551.70",
+        "output": "Order AB-3199 Quantity 42 Total USD 551.70",
+        "seconds": 1.8615328809992207,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-3336 Quantity 45 Total USD 594.87",
+        "output": "Order AB-3336 Quantity 45 Total USD 594.87",
+        "seconds": 1.5498587259999113,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-3473 Quantity 48 Total USD 637.04",
+        "output": "Order AB-3473 Quantity 48 Total USD 637.04",
+        "seconds": 1.4950710150005762,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-208px",
+        "reference": "Ref 13Q8Z-11999BX Item x221L / 39 pcs Due EUR 5603.43",
+        "output": "Ref 13Q8Z-11999BX Item x221L / 39 pcs Due EUR 5603.43",
+        "seconds": 1.9529686530004255,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-208px",
+        "reference": "Ref 14Q8Z-12922BX Item x238L / 42 pcs Due EUR 6034.54",
+        "output": "Ref 14Q8Z-12922BX Item x238L / 42 pcs Due EUR 6034.54",
+        "seconds": 1.9152617620002275,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-208px",
+        "reference": "Ref 15Q8Z-13845BX Item x255L / 45 pcs Due EUR 6465.65",
+        "output": "Ref 15Q8Z-13845BX Item x255L / 45 pcs Due EUR 6465.65",
+        "seconds": 2.0846008810003696,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-208px",
+        "reference": "Ref 16Q8Z-14768BX Item x272L / 48 pcs Due EUR 6896.76",
+        "output": "Ref 16Q8Z-14768BX Item x272L / 48 pcs Due EUR 6896.76",
+        "seconds": 2.1209089559997665,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-160px",
+        "reference": "Ref 17Q8Z-15691BX Item x289L / 51 pcs Due EUR 7327.87",
+        "output": "Ref 17Q8Z-15691BX Item x289L / 51 pcs Due EUR 7327.87",
+        "seconds": 1.9931160280002587,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-160px",
+        "reference": "Ref 18Q8Z-16614BX Item x306L / 54 pcs Due EUR 7758.98",
+        "output": "Ref 18Q8Z-16614BX Item x306L / 54 pcs Due EUR 7758.98",
+        "seconds": 1.9802684260002934,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-160px",
+        "reference": "Ref 19Q8Z-17537BX Item x323L / 57 pcs Due EUR 8189.09",
+        "output": "Ref 19Q8Z-17537BX Item x323L / 57 pcs Due EUR 8189.09",
+        "seconds": 1.91790408199995,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-160px",
+        "reference": "Ref 20Q8Z-18460BX Item x340L / 60 pcs Due EUR 8620.20",
+        "output": "Ref 20Q8Z-18460BX Item x340L / 60 pcs Due EUR 8620.20",
+        "seconds": 2.161565359000633,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-128px",
+        "reference": "Ref 21Q8Z-19383BX Item x357L / 63 pcs Due EUR 9051.31",
+        "output": "Ref 21Q8Z-19383BX Item x357L / 63 pcs Due EUR 9051.31",
+        "seconds": 2.0471538889996737,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-128px",
+        "reference": "Ref 22Q8Z-20306BX Item x374L / 66 pcs Due EUR 9482.42",
+        "output": "Ref 22Q8Z-20306BX Item x374L / 66 pcs Due EUR 9482.42",
+        "seconds": 1.9434873660002268,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-128px",
+        "reference": "Ref 23Q8Z-21229BX Item x391L / 69 pcs Due EUR 9913.53",
+        "output": "Ref 23Q8Z-21229BX Item x391L / 69 pcs Due EUR 9913.53",
+        "seconds": 1.946245877000365,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-128px",
+        "reference": "Ref 24Q8Z-22152BX Item x408L / 72 pcs Due EUR 10344.64",
+        "output": "Ref 24Q8Z-22152BX Item x408L / 72 pcs Due EUR 10344.64",
+        "seconds": 2.0106682980003825,
+        "char_errors": 0,
+        "word_errors": 0
+      }
+    ]
+  },
+  {
+    "model": "Compact",
+    "disk_MiB": 455.7303161621094,
+    "peak_RSS_MiB": 1916.2265625,
+    "median_s": 1.9287261045001287,
+    "p95_s": 2.2257523640000727,
+    "documents_per_minute": 32.231805715287116,
+    "CER": 0.0,
+    "WER": 0.0,
+    "exact": 24,
+    "samples": [
+      {
+        "condition": "clean",
+        "reference": "Order AB-1966 Quantity 15 Total USD 164.17",
+        "output": "Order AB-1966 Quantity 15 Total USD 164.17",
+        "seconds": 1.534143308000239,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2103 Quantity 18 Total USD 207.34",
+        "output": "Order AB-2103 Quantity 18 Total USD 207.34",
+        "seconds": 1.5296708630003195,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-2240 Quantity 21 Total USD 250.51",
+        "output": "Order AB-2240 Quantity 21 Total USD 250.51",
+        "seconds": 1.5473526939995281,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-2377 Quantity 24 Total USD 293.68",
+        "output": "Order AB-2377 Quantity 24 Total USD 293.68",
+        "seconds": 1.5511948590001339,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2514 Quantity 27 Total USD 336.85",
+        "output": "Order AB-2514 Quantity 27 Total USD 336.85",
+        "seconds": 1.5267936039999768,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-2651 Quantity 30 Total USD 379.02",
+        "output": "Order AB-2651 Quantity 30 Total USD 379.02",
+        "seconds": 2.350398540000242,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-2788 Quantity 33 Total USD 422.19",
+        "output": "Order AB-2788 Quantity 33 Total USD 422.19",
+        "seconds": 1.9278126290000728,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-2925 Quantity 36 Total USD 465.36",
+        "output": "Order AB-2925 Quantity 36 Total USD 465.36",
+        "seconds": 1.5920509910001783,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-3062 Quantity 39 Total USD 508.53",
+        "output": "Order AB-3062 Quantity 39 Total USD 508.53",
+        "seconds": 1.5927276020001955,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean",
+        "reference": "Order AB-3199 Quantity 42 Total USD 551.70",
+        "output": "Order AB-3199 Quantity 42 Total USD 551.70",
+        "seconds": 1.8007825639997463,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur",
+        "reference": "Order AB-3336 Quantity 45 Total USD 594.87",
+        "output": "Order AB-3336 Quantity 45 Total USD 594.87",
+        "seconds": 1.7298269729999447,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt",
+        "reference": "Order AB-3473 Quantity 48 Total USD 637.04",
+        "output": "Order AB-3473 Quantity 48 Total USD 637.04",
+        "seconds": 1.6698541639998439,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-208px",
+        "reference": "Ref 13Q8Z-11999BX Item x221L / 39 pcs Due EUR 5603.43",
+        "output": "Ref 13Q8Z-11999BX Item x221L / 39 pcs Due EUR 5603.43",
+        "seconds": 2.0009167649996016,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-208px",
+        "reference": "Ref 14Q8Z-12922BX Item x238L / 42 pcs Due EUR 6034.54",
+        "output": "Ref 14Q8Z-12922BX Item x238L / 42 pcs Due EUR 6034.54",
+        "seconds": 2.0496859400000176,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-208px",
+        "reference": "Ref 15Q8Z-13845BX Item x255L / 45 pcs Due EUR 6465.65",
+        "output": "Ref 15Q8Z-13845BX Item x255L / 45 pcs Due EUR 6465.65",
+        "seconds": 1.9652645050000501,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-208px",
+        "reference": "Ref 16Q8Z-14768BX Item x272L / 48 pcs Due EUR 6896.76",
+        "output": "Ref 16Q8Z-14768BX Item x272L / 48 pcs Due EUR 6896.76",
+        "seconds": 2.0978120150002724,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-160px",
+        "reference": "Ref 17Q8Z-15691BX Item x289L / 51 pcs Due EUR 7327.87",
+        "output": "Ref 17Q8Z-15691BX Item x289L / 51 pcs Due EUR 7327.87",
+        "seconds": 2.095264288999715,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-160px",
+        "reference": "Ref 18Q8Z-16614BX Item x306L / 54 pcs Due EUR 7758.98",
+        "output": "Ref 18Q8Z-16614BX Item x306L / 54 pcs Due EUR 7758.98",
+        "seconds": 2.0431494659997043,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-160px",
+        "reference": "Ref 19Q8Z-17537BX Item x323L / 57 pcs Due EUR 8189.09",
+        "output": "Ref 19Q8Z-17537BX Item x323L / 57 pcs Due EUR 8189.09",
+        "seconds": 1.9042496020001636,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-160px",
+        "reference": "Ref 20Q8Z-18460BX Item x340L / 60 pcs Due EUR 8620.20",
+        "output": "Ref 20Q8Z-18460BX Item x340L / 60 pcs Due EUR 8620.20",
+        "seconds": 1.9784785829997418,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-128px",
+        "reference": "Ref 21Q8Z-19383BX Item x357L / 63 pcs Due EUR 9051.31",
+        "output": "Ref 21Q8Z-19383BX Item x357L / 63 pcs Due EUR 9051.31",
+        "seconds": 2.2257523640000727,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "clean-128px",
+        "reference": "Ref 22Q8Z-20306BX Item x374L / 66 pcs Due EUR 9482.42",
+        "output": "Ref 22Q8Z-20306BX Item x374L / 66 pcs Due EUR 9482.42",
+        "seconds": 2.095421666999755,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "blur-128px",
+        "reference": "Ref 23Q8Z-21229BX Item x391L / 69 pcs Due EUR 9913.53",
+        "output": "Ref 23Q8Z-21229BX Item x391L / 69 pcs Due EUR 9913.53",
+        "seconds": 1.9381240160000743,
+        "char_errors": 0,
+        "word_errors": 0
+      },
+      {
+        "condition": "tilt-128px",
+        "reference": "Ref 24Q8Z-22152BX Item x408L / 72 pcs Due EUR 10344.64",
+        "output": "Ref 24Q8Z-22152BX Item x408L / 72 pcs Due EUR 10344.64",
+        "seconds": 1.9296395800001847,
+        "char_errors": 0,
+        "word_errors": 0
+      }
+    ]
+  }
+]
