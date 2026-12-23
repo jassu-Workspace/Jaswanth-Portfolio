@@ -21,7 +21,7 @@ ul{padding-left:15pt}
 <p><b>AI Full-Stack Engineer</b> &nbsp;·&nbsp; Visakhapatnam, India &nbsp;·&nbsp; +91 85009 23656</p>
 <p><a href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com</a> &nbsp; / &nbsp; <a href="https://jaswanth.dpdns.org/">jaswanth.dpdns.org</a> &nbsp; / &nbsp; <a href="https://github.com/jassu-Workspace">github.com/jassu-Workspace</a> &nbsp; / &nbsp; <a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/">LinkedIn</a></p></header>
 <h2>Summary</h2>
-<p>I build AI products end to end: React and Next.js interfaces, FastAPI services, and the models behind them. I have two years at Indus Network, where I contribute to driver verification for a ride-sharing platform. I graduate in May 2027. Also open to AI Engineer and Forward Deployed Engineer roles.</p>
+<p>I write production software for AI products: React and Next.js interfaces, FastAPI services, and the models behind them. At Indus Network, I currently work on five projects, all being built for production release. I care about tests, clear failure handling and code that another team can run. I graduate in May 2027. Also open to AI Engineer and Forward Deployed Engineer roles.</p>
 <h2>Skills</h2>
 <p><b>Frontend:</b> TypeScript, JavaScript, React 19, Next.js, Tailwind CSS, Chrome extensions</p>
 <p><b>Backend:</b> Python, FastAPI, Node.js, Java 21, REST APIs, PostgreSQL, Supabase, Redis, Celery</p>
@@ -30,26 +30,23 @@ ul{padding-left:15pt}
 <h2>Experience</h2>
 <h3>Full Stack Engineer, Indus Network LLC (Remote) <time>Dec 2025 – Present</time></h3>
 <p>Engineering Intern <time>Nov 2024 – Dec 2025</time></p>
-<ul><li>Contribute to the driver verification services behind <a href="https://komute.org/">Komute.org</a>, which replaced manual driver checks and run on a 4 GB server.</li>
-<li>Cropped the licence portrait before face matching, so the matcher never receives the licence number. Added time-limited signatures and replay checks to photo uploads.</li>
-<li>Built command-line and web tools that check service health and run regression tests across 20+ endpoints.</li>
-<li>Contribute to five company projects in parallel, including two nearing launch.</li></ul>
-<h3><a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>: offline verification prototype <time>Nov 2026</time></h3>
-<p class="stack">Python, FastAPI, ONNX Runtime, OCR</p>
-<ul><li>Built an offline version that reads Canadian licence barcodes, matches faces and checks vehicle plates on a CPU.</li>
-<li>Tested it on three real licences and found two parser bugs that 78 synthetic checks had missed. Fixed both and added regression tests.</li>
-<li>Measured 1.85 s p95 latency and 383 MB peak memory over <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md">50 runs</a>, without a liveness model.</li>
-<li>Prepared it for the main app’s developers with an <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/INTEGRATION_GUIDE.md">integration guide</a>, a one-command Windows installer, a live system monitor and a list of what still blocks production.</li></ul>
+<ul><li>Currently work on five projects in parallel, all being built for production release. Two are nearing launch.</li>
+<li>Contribute to driver identity verification services that replaced manual checks and run in production on a 4 GB server.</li>
+<li>Cropped the licence portrait before face matching, so the matcher never receives the licence number.</li>
+<li>Added time-limited signatures and replay checks to biometric uploads in Node.js and Python.</li>
+<li>Built command-line and web diagnostics that check the health of company services.</li>
+<li>Wrote regression suites across 20+ endpoints to catch breakages before release.</li>
+<li>Received the ADB Memorial Leadership Award for mentoring colleagues and sharing knowledge.</li></ul>
 <h2>Projects</h2>
 <h3><a href="https://github.com/jassu-Workspace/bolo-tutor">Vaani Tutor</a>: voice tutor for Telugu-speaking students (<a href="https://vaani-tutor.vercel.app/">live app</a>) <time>Nov 2026</time></h3>
 <p class="stack">React 19, TypeScript, FastAPI, Docker, Capacitor, GitHub Actions</p>
-<ul><li>Built the web app, API and Android test build for a hackathon entry. Students ask a doubt aloud, hear a lesson and answer by voice.</li>
+<ul><li>Built the web app, API and Android test build, with the web app and API deployed. Students ask a doubt aloud, hear a lesson and answer by voice.</li>
 <li>Checked every AI answer against a schema, kept answer keys on the server and capped daily AI calls.</li>
 <li>Set up CI that runs 313 tests, builds the Docker image and confirms that Telugu speech works.</li></ul>
 <h3><a href="https://github.com/jassu-Workspace/171-code">Project 171</a>: browser agent that hides personal data <time>Sep – Dec 2026</time></h3>
 <p class="stack">TypeScript, Chrome extension, ONNX Runtime Web, YOLOv8, OCR</p>
 <ul><li>Built an extension that masks names, IDs and faces on the device before a cloud model sees the page. Fine-tuned YOLOv8n on two GPUs.</li>
-<li>Measured 98.8% detection recall and 98.5% precision on <a href="https://jaswanth.dpdns.org/evidence/veilsight.json">60 synthetic pages</a> in a separate prototype. Published the three names it missed out of 250 labeled items.</li></ul>
+<li>Measured 98.8% detection recall and 98.5% precision on <a href="https://jaswanth.dpdns.org/evidence/veilsight.json">60 synthetic pages</a> in a separate evaluation build. Published the three names it missed out of 250 labeled items.</li></ul>
 <h3><a href="https://github.com/jassu-Workspace/RAG-QB-answerer">Question Bank</a>: answers exam papers from your own notes <time>Dec 2026</time></h3>
 <p class="stack">Java 21, retrieval, embeddings, Docker</p>
 <ul><li>Built a retrieval server that parses PDF, Word and PowerPoint files, cites its sources and matches answer depth to the marks. It uses no external Java libraries and passes 68 tests.</li></ul>
@@ -68,6 +65,5 @@ ul{padding-left:15pt}
 <h3>Vignan’s Institute of Information Technology <time>Expected May 2027</time></h3>
 <p>B.Tech in Computer Science and Engineering</p>
 <ul><li>National finalist, Smart India Hackathon 2025</li>
-<li>ADB Memorial Leadership Award, Indus Network LLC</li>
 <li>Certificates: <a href="https://academy.claude.com/verify/39bcdfa039615e060702d047247cf1c3">Introduction to evals</a> (Claude Academy), <a href="https://oaiacademy.credential.net/417344cb-3d87-468a-aa6c-0178622de006#acc.osTm548r">AI Foundations</a> (OpenAI Academy)</li></ul>
 </body></html>

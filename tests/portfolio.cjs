@@ -101,7 +101,8 @@ async function run() {
         );
       assert.match(await page.locator("#about").innerText(), /Forward Deployed Engineer/);
       assert.match(await page.locator("#opensource").innerText(), /merged/i);
-      assert.match(await page.locator(".intro").innerText(), /end to end/);
+      assert.match(await page.locator(".intro").innerText(), /production software/);
+      assert.match(await page.locator("#experience").innerText(), /five projects.*production release/i);
       await page.locator("#scenario").selectOption("mismatch");
       assert.match(await page.locator("#decision").innerText(), /REJECTED.*final/i);
       await page.locator("#scenario").selectOption("error");
