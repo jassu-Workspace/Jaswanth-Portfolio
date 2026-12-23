@@ -13,7 +13,16 @@ async function check() {
       viewport: { width: 390, height: 844 },
       reducedMotion: "reduce",
     });
-    await page.goto("http://127.0.0.1:" + server.address().port);
+    const origin = "http://127.0.0.1:" + server.address().port;
+    // Serve the unmodified static page without the local inbox.
+    await page.route(origin + "/", (route) => route.fulfill({
+      path: "index.html", contentType: "text/html",
+    }), { times: 1 });
+    await page.goto(origin);
+    assert.equal(await page.locator("#contact-form").isVisible(), false);
+    assert.equal(await page.locator(".talk").getAttribute("href"), "mailto:jaswanthsrisai096@gmail.com");
+    console.log("Static email fallback PASS");
+    await page.reload();
     await page.getByRole("slider").press("ArrowRight");
     assert.equal(await page.locator(".scan").evaluate((el) => el.style.width), "51%");
     await page.locator(".talk").click();

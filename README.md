@@ -8,7 +8,7 @@ The server loads the site files at startup. Restart it after edits.
 Run `npm run inbox` locally to read enquiries, newest first.
 The form saves names, email addresses and messages in `data/inbox.sqlite`.
 It sends no email notifications. The email link opens the visitor’s email client.
-Opening index.html directly shows the email link and hides the form.
+Vercel serves static files. The contact links open an email draft. Only the Node server enables the SQLite form.
 
 Keep the data directory private and persistent. Do not serve the repository with a generic file server.
 Use the included Node server. It serves only the public assets listed in server.mjs.

@@ -42,6 +42,9 @@ export function createApp(db) {
   const assets = new Map(
     files.map((file) => ["/" + file, readFileSync(join(import.meta.dirname, file))]),
   );
+  // Only the Node server provides a persistent contact inbox.
+  const html = assets.get("/index.html").toString("utf8");
+  assets.set("/index.html", Buffer.from(html.replace('id="contact-form"', 'id="contact-form" data-inbox')));
   db.exec(
     "CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL)",
   );

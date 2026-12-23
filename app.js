@@ -1,5 +1,5 @@
 const form = document.querySelector("#contact-form");
-if (location.protocol !== "file:") {
+if (form.hasAttribute("data-inbox")) {
   form.hidden = false;
   document.querySelector(".talk").href = "#contact";
   const button = form.querySelector("button");

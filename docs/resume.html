@@ -17,13 +17,14 @@ ul{padding-left:15pt}
 <header><h1>Jaswanth Dangeti</h1>
 <p><b>AI Systems Engineer</b> &nbsp;·&nbsp; Visakhapatnam, India &nbsp;·&nbsp; +91 85009 23656</p>
 <p><a href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com</a> &nbsp; / &nbsp; <a href="https://github.com/jassu-Workspace">github.com/jassu-Workspace</a> &nbsp; / &nbsp; <a href="https://www.linkedin.com/in/jaswanth-sri-sai-venkat-dangeti-40ab35243/">LinkedIn</a></p></header>
+<p>I ship AI features quickly and learn new tools by building with them. I test new models against hardware limits and turn real failures into regression tests.</p>
 <h2>Experience</h2>
 <h3>Indus Network LLC · Full Stack Engineer <time>Dec 2025 – Present</time></h3>
 <p>Engineering Intern, Nov 2024 – Dec 2025 · Remote</p>
-<ul><li>Built <a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>, the driver verification layer for <a href="https://komute.org/">Komute</a>, an Indus Network platform. Combined Canadian licence checks, face matching and plate recognition.</li>
+<ul><li>Built <a href="https://github.com/jassu-Workspace/Komute-Local">Komute Local</a>, the driver verification layer for <a href="https://komute.org/">Komute</a>. It checks Canadian licences and matches faces on a 4 GB production server. Low-confidence cases go to a reviewer.</li>
 <li>Fixed two licence parsing bugs missed by 78 synthetic checks. Added regression tests for both.</li>
-<li>Measured 1.85 s p95 latency and 383 MB peak memory over <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md">50 Windows CPU runs</a> of the offline prototype without a liveness model. The three-card sample only tested integration.</li>
-<li>Cropped portraits before face matching to keep licence numbers private. Added signed, time-limited requests and replay checks in Python and Node.js.</li>
+<li>Measured 1.85 s p95 latency and 383 MB peak memory in <a href="https://github.com/jassu-Workspace/Komute-Local/blob/feat/verification-engine/docs/ACCEPTANCE_REPORT.md">50 Windows CPU runs</a> of the offline prototype without liveness detection.</li>
+<li>Kept licence numbers out of face matching and added replay checks for signed biometric uploads.</li>
 <li>Built CLI and web tools to check service health and run regression tests across 20+ endpoints.</li>
 <li>Contribute to five company projects in parallel, including two nearing launch.</li></ul>
 <h2>Selected engineering projects</h2>
@@ -31,11 +32,13 @@ ul{padding-left:15pt}
 <ul><li>Built an extension that masks 25 categories of sensitive data before sending page context to a cloud model. Ran OCR and UI detection locally with ONNX Runtime Web, WebGPU and WebAssembly.</li>
 <li>Fine-tuned a YOLOv8n detector on two GPUs. Checked <a href="https://github.com/jassu-Workspace/171-code/blob/main/server/tests/security/piiLeak.test.ts">150 simulated requests</a> for eight secrets each using pre-masked inputs.</li></ul>
 <h3><a href="https://github.com/jassu-Workspace/LightOCR-WeightSpace">Lightning OCR</a> · Applied research</h3>
-<p>Built Lightning OCR by implementing <a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming</a>. Reduced LightOnOCR-3’s disk footprint by 53%, from 969.72 to 455.73 MiB, by quantizing the backbone and vision projector. Published three GGUF snapshots for comparison.</p>
+<p>Applied ideas from <a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming</a>. Quantized LightOnOCR-3 for CPUs and cut its disk footprint by 53%, from 969.72 to 455.73 MiB. Published three GGUF files for comparison.</p>
 <h3><a href="https://github.com/jassu-Workspace/bolo-tutor">Vaani Tutor</a> · Voice interface for Telugu-speaking students</h3>
-<p>Built a spoken learning flow for students who mix Telugu and English. The tutor explains a concept, asks a follow-up question and checks the spoken answer.</p>
+<p>Built a tutor that explains concepts and checks spoken answers in Telugu and English.</p>
+<h3><a href="https://github.com/jassu-Workspace/AuthentiTrace">AuthentiTrace</a> · Media verification</h3>
+<p>Built a FastAPI prototype that flags signs of editing, records decisions and routes uncertain cases to human review.</p>
 <h2>Open source</h2>
-<p>Shipped three changes to <a href="https://github.com/ersinkoc/phonebox/pull/884">PhoneBox</a>, including Windows audio device selection. Added a keyboard export shortcut to <a href="https://github.com/webadderallorg/Recordly/pull/1393">Recordly</a>. Proposed a <a href="https://github.com/redis/redis-py/pull/4718">redis-py</a> fix for slow Pub/Sub worker shutdown.</p>
+<p><a href="https://github.com/ersinkoc/phonebox/pull/884">PhoneBox</a> merged three of my changes. I corrected <a href="https://github.com/ersinkoc/phonebox/pull/726">local reset times</a> and added audio and power controls. <a href="https://github.com/webadderallorg/Recordly/pull/1393">Recordly</a> merged my export shortcut. I proposed a <a href="https://github.com/redis/redis-py/pull/4718">redis-py</a> fix for slow Pub/Sub worker shutdown.</p>
 <h2>Skills</h2>
 <p><b>AI</b> &nbsp; ONNX Runtime, MediaPipe, OCR, WebGPU, RAG, FAISS, pgvector</p>
 <p><b>Engineering</b> &nbsp; Python, TypeScript, React, Next.js, FastAPI, PostgreSQL, Redis, Celery, Docker, Pytest</p>
