@@ -203,7 +203,7 @@ ${visits.length ? `<ol>${visits.map(visit).join("")}</ol>` : "<p>No visits in th
 
 export async function GET(request) {
   const { ADMIN_PASSWORD = "", POSTHOG_KEY, POSTHOG_PROJECT_ID = "" } = process.env;
-  if (ADMIN_PASSWORD.length < 16 || !POSTHOG_KEY || !/^\d+$/.test(POSTHOG_PROJECT_ID))
+  if (!/^\d{6,12}$/.test(ADMIN_PASSWORD) || !POSTHOG_KEY || !/^\d+$/.test(POSTHOG_PROJECT_ID))
     return reply(503, "<main><h1>Not set up</h1><p>Check the settings in Vercel.</p></main>");
   if (!allowed(request, ADMIN_PASSWORD))
     return reply(401, "<main><h1>Password needed</h1></main>", {

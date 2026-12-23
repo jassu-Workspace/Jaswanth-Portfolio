@@ -120,11 +120,11 @@ Added on 2026-12-23. Jaswanth chose a private `/admin` page over embedding PostH
 
 - `/admin` maps to `api/admin.mjs`. The browser asks for a password. The function checks it, queries PostHog and returns finished HTML with no scripts.
 - It covers 7 or 30 days: visitors, résumé opens, contact clicks, average active time, scroll depth, sources, company links, places, time per section, links, demos, devices and the 20 latest visits.
-- Settings live only in Vercel: `ADMIN_PASSWORD` (16 characters or more), `POSTHOG_KEY` (Query Read permission only) and `POSTHOG_PROJECT_ID`. The page stays closed if one is missing or invalid.
+- Settings live only in Vercel: `ADMIN_PASSWORD` (6 to 12 digits, Jaswanth's choice), `POSTHOG_KEY` (Query Read permission only) and `POSTHOG_PROJECT_ID`. The page stays closed if one is missing or invalid.
 - The PostHog key never reaches the browser. Error pages do not show PostHog's response.
 - Anyone can send events with the public token, so every value is escaped before display.
 - Responses are never cached or indexed. No public page links to `/admin`.
-- There is no login attempt limit, because functions share no memory. The long random password is the protection.
+- The function cannot limit login attempts, because functions share no memory. A Vercel Firewall rule must limit `/admin` and `/api/admin` to 20 requests per 10 minutes for each IP address.
 - The heatmap stays in PostHog.
 
 ## Limits

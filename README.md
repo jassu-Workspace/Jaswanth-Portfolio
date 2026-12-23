@@ -27,7 +27,7 @@ Tag shared links by channel and company: `/?utm_source=job_application&utm_campa
 
 View the results at `/admin` on Vercel. The Node server does not serve this page. Add these settings to the Vercel project for Production, then redeploy:
 
-- `ADMIN_PASSWORD`: a random password of 16 characters or more. The username can be anything.
+- `ADMIN_PASSWORD`: 6 to 12 digits. The username can be anything. Keep a Vercel Firewall rate limit on `/admin` and `/api/admin`, because a short code is easy to guess without one.
 - `POSTHOG_KEY`: a PostHog personal API key limited to this project, with only the Query Read permission.
 - `POSTHOG_PROJECT_ID`: the number in the PostHog project settings.
 

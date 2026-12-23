@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GET } from "../api/admin.mjs";
 
-const password = "correct-horse-battery";
+const password = "482915";
 const settings = {
   ADMIN_PASSWORD: password,
   POSTHOG_KEY: "phx_test_key",
@@ -54,7 +54,10 @@ const open = (secret = password, path = "/admin") =>
 test("stays closed when a setting is missing or weak", async (t) => {
   for (const env of [
     { ADMIN_PASSWORD: undefined },
-    { ADMIN_PASSWORD: "short" },
+    { ADMIN_PASSWORD: "48291" },
+    { ADMIN_PASSWORD: "4829154829154" },
+    { ADMIN_PASSWORD: "48291a" },
+    { ADMIN_PASSWORD: "482915\n" },
     { POSTHOG_KEY: undefined },
     { POSTHOG_PROJECT_ID: "1/../2" },
   ]) {
@@ -108,12 +111,10 @@ test("shows the results and keeps secrets on the server", async (t) => {
     assert.equal(options.headers.Authorization, "Bearer phx_test_key");
   }
 });
-test("accepts passwords with colons and non-English letters", async (t) => {
-  const secret = "pässwörd:with:colons";
-  setup(t, { env: { ADMIN_PASSWORD: secret } });
-  const authorization = "Basic " + Buffer.from("me:" + secret).toString("base64");
-  const request = new Request("https://x.test/admin", { headers: { authorization } });
-  assert.equal((await GET(request)).status, 200);
+test("accepts a 12-digit password", async (t) => {
+  setup(t, { env: { ADMIN_PASSWORD: "482915482915" } });
+  assert.equal((await open("482915482915")).status, 200);
+  assert.equal((await open("482915")).status, 401);
 });
 test("escapes values that strangers can send", async (t) => {
   const attack = '"><img src=x onerror=alert(1)>';
