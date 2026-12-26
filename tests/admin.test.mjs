@@ -20,6 +20,7 @@ const totals = [
   ["company", "acme", 2],
   ["place", "Pune|IN", 3],
   ["section", "ocr", 41],
+  ["section", "vision", 12],
   ["demo", "mask", 2],
   ["device", "Mobile", 1],
 ];
@@ -99,6 +100,7 @@ test("shows the results and keeps secrets on the server", async (t) => {
     "<dt>Average scroll</dt><dd>62%</dd>",
     "Pune, India",
     "Lightning OCR",
+    "AuthentiTrace Vision",
     "acme",
     "opened résumé",
   ])

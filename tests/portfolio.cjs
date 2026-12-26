@@ -32,6 +32,7 @@ async function run() {
         "Insta-Automation",
         "File-explorer-Rust",
         "AuthentiTrace",
+        "authentitrace-image-forensics",
       ])
         assert(links.includes("https://github.com/jassu-Workspace/" + slug), slug);
       for (const key of ["skills", "opensource", "reading", "credentials"])
@@ -60,7 +61,7 @@ async function run() {
           links.some((url) => url.endsWith(path)),
           path,
         );
-      const cases = ["komute", "vaani", "agent", "ocr"];
+      const cases = ["komute", "vaani", "agent", "ocr", "vision"];
       assert.deepEqual(
         await page.locator("#work article").evaluateAll((nodes) => nodes.map((n) => n.id)),
         cases,
@@ -77,8 +78,17 @@ async function run() {
       assert.match(await page.locator("#komute").innerText(), /1.85/);
       assert.equal(await page.locator("#komute a[href$='/Komute-Local']").count(), 1);
       assert.match(await page.locator("#ocr").innerText(), /Lightning OCR/);
+      // The familiar-source score misleads without the unseen-source score beside it.
+      for (const part of [".story > strong", ".visual"])
+        assert.match(await page.locator("#vision " + part).innerText(), /0\.995[^]*0\.556/);
+      assert.match(await page.locator("#vision .story").innerText(), /not a working detector/);
+      const panel = await page.locator("#vision .visual").boundingBox();
+      const chart = await page.locator("#vision svg").boundingBox();
+      const report = await page.locator("#vision .report").boundingBox();
+      assert(chart.y >= panel.y && chart.y + chart.height <= report.y + 1, "Chart is clipped");
+      assert(report.y + report.height <= panel.y + panel.height + 1, "Figures are clipped");
       assert.equal(await page.locator("#ocr a[href*='weight-space-programming']").count(), 1);
-      for (const a of ["#komute", "#agent", "#ocr"]) {
+      for (const a of ["#komute", "#agent", "#ocr", "#vision"]) {
         await page.locator(".jump a[href='" + a + "']").click();
         assert.equal(new URL(page.url()).hash, a);
         await page

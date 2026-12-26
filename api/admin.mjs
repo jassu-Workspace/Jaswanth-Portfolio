@@ -9,6 +9,7 @@ const names = {
   vaani: "Vaani Tutor",
   agent: "Project 171",
   ocr: "Lightning OCR",
+  vision: "AuthentiTrace Vision",
   skills: "Skills",
   opensource: "Open source",
   reading: "Reading",

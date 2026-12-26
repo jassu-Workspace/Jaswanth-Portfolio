@@ -113,6 +113,7 @@
           <div class="jump" aria-label="Project index" role="navigation">
             <a href="#komute">Komute</a><a href="#vaani">Vaani Tutor</a>
             <a href="#agent">Project 171</a><a href="#ocr">Lightning OCR</a>
+            <a href="#vision">AuthentiTrace</a>
           </div>
           <article id="komute">
             <div class="story">
@@ -487,6 +488,80 @@ Compact    K0Q1-179758Z</pre>
               >
             </div>
           </article>
+          <article id="vision">
+            <div class="visual field">
+              <svg
+                viewBox="0 0 300 164"
+                width="82%"
+                role="img"
+                aria-label="Bar chart: the score falls from 0.995 on familiar sources to 0.556 on unseen ones, just above the 0.5 coin-flip line"
+                font-size="12"
+                fill="#e7dfce"
+              >
+                <path d="M30 10.7h105V140H30z" fill="#eabf98" />
+                <path d="M165 67.7h105V140H165z" fill="#fc5625" />
+                <path d="M10 75h280" stroke="#e7dfce" stroke-dasharray="4 4" />
+                <path d="M10 140h280" stroke="#e7dfce" />
+                <text x="290" y="58" text-anchor="end">Coin flip: 0.5</text>
+                <text x="82.5" y="158" text-anchor="middle">Familiar sources</text>
+                <text x="217.5" y="158" text-anchor="middle">Unseen sources</text>
+              </svg>
+              <div class="report">
+                <small>V3 · ROC-AUC on public images</small>
+                <div class="measure"><b>0.995</b> Familiar</div>
+                <div class="measure"><b>0.556</b> Unseen</div>
+                <div class="measure"><b>10%</b> Fakes caught¹</div>
+                <small>¹ Separate benchmark of 480 fakes</small>
+              </div>
+            </div>
+            <div class="story">
+              <small>05 / Research · Image forensics</small>
+              <h3>AuthentiTrace Vision</h3>
+              <p>
+                Can one image alone show whether it was edited or made by AI? I fine-tuned a
+                293-million-parameter Vision Transformer, then tested it on image sources it had
+                never seen.
+              </p>
+              <strong>0.995 ROC-AUC on familiar sources · 0.556 on unseen ones</strong>
+              <p>
+                A score of 0.5 is a coin flip. This is a research result, not a working detector, and
+                it doesn’t affect the app’s verdicts.
+              </p>
+              <details>
+                <summary>What changed from V1 to V3</summary>
+                <p>
+                  V1 learned to treat resized and compressed photos as edited. I relabeled those
+                  routine changes as real and retrained. False alarms on reshared real photos fell
+                  from 99.6% to 8.8%. The cost is that V3 calls most images real and misses 90% of the
+                  fakes in the same benchmark.
+                </p>
+              </details>
+              <details>
+                <summary>How I kept the test honest</summary>
+                <p>
+                  Related images stay in one split, so copies can’t leak into the test. The final test
+                  uses sources kept out of training, and I locked the model before running it. V3
+                  failed 15 release checks, so I marked it experimental.
+                  <a
+                    href="https://github.com/jassu-Workspace/authentitrace-image-forensics/blob/main/RESULTS.md"
+                    >Read the full results ↗</a
+                  >
+                </p>
+              </details>
+              <details>
+                <summary>How I trained it</summary>
+                <p>
+                  I used PyTorch on two T4 GPUs with about 159,000 public images. The ONNX export takes
+                  0.70 seconds per image at the median on a laptop CPU. Real edits were only about 2%
+                  of the training images. Next, I’d benchmark a published edit detector such as TruFor
+                  before training another model.
+                </p>
+              </details>
+              <a href="https://github.com/jassu-Workspace/authentitrace-image-forensics"
+                >View source ↗</a
+              >
+            </div>
+          </article>
         </div>
         <h3>More projects<span>.</span></h3>
         <div class="index-list">
@@ -548,8 +623,8 @@ Compact    K0Q1-179758Z</pre>
             <small>03 / AI</small>
             <h3>What makes it useful</h3>
             <p>
-              LLM integration, retrieval, OCR, ONNX Runtime Web, WebGPU, model quantization and
-              evaluation.
+              LLM integration, retrieval, OCR, PyTorch, ONNX Runtime Web, WebGPU, model quantization
+              and evaluation.
             </p>
           </div>
         </div>

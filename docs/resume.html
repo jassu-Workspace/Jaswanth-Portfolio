@@ -25,7 +25,7 @@ ul{padding-left:15pt}
 <h2>Skills</h2>
 <p><b>Frontend:</b> TypeScript, JavaScript, React 19, Next.js, Tailwind CSS, Chrome extensions</p>
 <p><b>Backend:</b> Python, FastAPI, Node.js, Java 21, REST APIs, PostgreSQL, Supabase, Redis, Celery</p>
-<p><b>AI:</b> LLM integration, RAG, embeddings, pgvector, FAISS, OCR, ONNX Runtime, WebGPU, YOLOv8, quantization, evaluation</p>
+<p><b>AI:</b> LLM integration, RAG, embeddings, pgvector, FAISS, OCR, PyTorch, ONNX Runtime, WebGPU, YOLOv8, quantization, evaluation</p>
 <p><b>Delivery:</b> Docker, GitHub Actions, Pytest, Vercel, Render, Linux, Git</p>
 <h2>Experience</h2>
 <h3>Full Stack Engineer, Indus Network LLC (Remote) <time>Dec 2025 – Present</time></h3>
@@ -54,6 +54,10 @@ ul{padding-left:15pt}
 <p class="stack">Quantization, llama.cpp, Python</p>
 <ul><li>Cut LightOnOCR-3 from 970 to 456 MiB. Median CPU time fell from 2.85 to 1.93 s across <a href="https://jaswanth.dpdns.org/evidence/results.json">24 synthetic slips</a>, and every slip still matched exactly.</li>
 <li>Wrote a harder low-resolution test, where all three model versions scored <a href="https://jaswanth.dpdns.org/evidence/stress.json">0 of 6</a>, and published every output.</li></ul>
+<h3><a href="https://github.com/jassu-Workspace/authentitrace-image-forensics">AuthentiTrace Vision</a>: image forensics research <time>Dec 2026</time></h3>
+<p class="stack">PyTorch, Vision Transformer, ONNX</p>
+<ul><li>Fine-tuned a 293M-parameter Vision Transformer on two GPUs with about 159,000 public images to detect edited and AI-generated photos.</li>
+<li>Scored 0.995 ROC-AUC on familiar sources but <a href="https://github.com/jassu-Workspace/authentitrace-image-forensics/blob/main/RESULTS.md">0.556 on unseen ones</a>, so I marked it experimental and kept it out of the app’s verdicts.</li></ul>
 <h3><a href="https://github.com/jassu-Workspace/Insta-Automation">DMflow</a>: automated Instagram replies <time>Oct 2026</time></h3>
 <p class="stack">Next.js 15, TypeScript, Supabase, Groq</p>
 <ul><li>Built a dashboard and webhook service that answers comments and messages, drops duplicate events and drafts AI replies.</li></ul>
