@@ -54,7 +54,7 @@
           <div class="opening" aria-hidden="true"></div>
           <a class="logo" href="#top" aria-label="Jaswanth Dangeti home">JD<span>.</span></a>
           <nav>
-            <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a
+            <a href="#work">Work</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#skills">Skills</a
             ><a href="#opensource">Open source</a><a href="#reading">Reading</a
             ><a href="#about">About</a>
           </nav>
@@ -62,7 +62,7 @@
             <summary>Menu</summary>
             <div>
               <a href="#experience">Experience</a><a href="#work">Work</a
-              ><a href="#skills">Skills</a><a href="#opensource">Open source</a
+              ><a href="#research">Research</a><a href="#skills">Skills</a><a href="#opensource">Open source</a
               ><a href="#reading">Reading</a><a href="#about">About</a
               ><a href="#credentials">Credentials</a>
             </div>
@@ -82,6 +82,7 @@
             <a class="resume" href="assets/resume.pdf">Résumé <i>↗</i></a>
           </div>
           <div class="location">Visakhapatnam, India &nbsp;·&nbsp; B.Tech, May 2027</div>
+          <div class="research-intro">Co-author, WAMS 2027 paper (under review) · Building a hybrid language model from scratch</div>
         </div>
         <div class="base">
           <a class="scroll tag" href="#work"><b></b>Scroll to explore</a>
@@ -599,8 +600,51 @@ Compact    K0Q1-179758Z</pre>
           >
         </div>
       </section>
+      <section class="pad research" id="research">
+        <div class="tag role">Research / 02</div>
+        <h2>Research<span>.</span></h2>
+        <article>
+          <div class="story">
+            <small>01 / Paper · Submitted to WAMS 2027</small>
+            <h3>How Stable Are Explanations Under Noise?</h3>
+            <p>Radio receivers encounter signals at different noise levels. Our team measured how much model explanations change as the noise changes.</p>
+            <strong>The CNN kept 94% of its predictions at 10 dB, while its explanation similarity fell from 0.75 to 0.37.</strong>
+            <details><summary>What the team built</summary><p>We trained a random forest, XGBoost, an SVM and a 1D-CNN on RadioML 2016.10a, using five seeds each. We defined an Explanation Stability Index. Zero means chance agreement. One means the variation matches sampling noise. Adding 100 zero-importance features raised Spearman correlation from 0.913 to 0.998, while our score did not move.</p></details>
+            <details><summary>What we found</summary><p>Across the three feature-based models, explanations changed more between noise levels than between retraining seeds. For the CNN, we compared attribution maps at 30 dB and 10 dB. The maps changed even when the predicted label stayed the same.</p></details>
+            <details><summary>What failed</summary><p>Selecting features separately for each noise band did not help. Hard selection lost 4.2 points, mostly on AM-SSB. Without that class the loss was 0.75 points.</p></details>
+            <details><summary>My contribution</summary><p>I contributed to the research and ran the model training notebooks.</p></details>
+            <details><summary>Limits</summary><p>One synthetic dataset with short frames. The five seeds use overlapping splits. Random forest and SVM explanations use 100 frames per band.</p></details>
+            <p class="research-credit">D. Jaswanth Sri Sai Venkat, fourth of six authors, with T. S. Rohin, A. S. Dakshinamurthy, A. Swathi, K. S. P. Patro and P. V. Rao. PDF on request.</p>
+          </div>
+          <div class="research-stats" aria-label="Paper results">
+            <small>Explanation stability / RadioML</small>
+            <div><b>0.608</b><span>Calibrated stability index</span></div>
+            <div><b>94%</b><span>CNN predictions unchanged at 10 dB noise</span></div>
+            <div><b>~20 / 34</b><span>Features XGBoost needed to match its full accuracy</span></div>
+          </div>
+        </article>
+        <article>
+          <div class="story">
+            <small>02 / Language-model research · In progress</small>
+            <h3>Skimmer</h3>
+            <p>I am building a hybrid language model from scratch and testing a trained planner that selects how much context each layer reads.</p>
+            <strong>Without the planner, the 40M-parameter hybrid had 4.5% lower validation loss than Transformer++ on seed 0.</strong>
+            <details><summary>What I built</summary><p>A PyTorch model combining attention and Gated DeltaNet layers, four rival planners, a training loop and an evaluation suite. I prepared 3 billion FineWeb tokens with a 16K tokenizer. The comparison used 500 million tokens per model.</p></details>
+            <details><summary>How I evaluate it</summary><p>Each result comes from a logged run with its seed. Before training, I set a limit for mean loss across three seeds. The hybrid can exceed the baseline by at most 2%. Training uses Kaggle T4 GPUs.</p></details>
+            <details><summary>What broke</summary><p>The first 4K-context run ran out of memory when the attention kernel used a slow path. I expanded the K/V heads before the attention call to fix it.</p></details>
+            <details><summary>What remains</summary><p>The hybrid comparison currently covers seed 0. Seeds 1 and 2 are pending. I have tested the planner only at XS scale. I have yet to measure its speed on hardware.</p></details>
+            <p class="research-credit"><a href="https://github.com/jassu-Workspace/skimmer">View source ↗</a></p>
+          </div>
+          <div class="research-stats" aria-label="Skimmer results">
+            <small>Early results / seed 0</small>
+            <div><b>3.28 / 3.43</b><span>Validation loss, hybrid without planner vs Transformer++</span></div>
+            <div><b>53%</b><span>KV cache retained in a separate XS planner run (λ = 0.05)</span></div>
+            <div><b>188</b><span>Unit tests in CI</span></div>
+          </div>
+        </article>
+      </section>
       <section class="pad bench" id="skills">
-        <div class="tag role">Skills / 02</div>
+        <div class="tag role">Skills / 03</div>
         <h2>Engineering skills<span>.</span></h2>
         <div class="capabilities">
           <div>
@@ -623,14 +667,13 @@ Compact    K0Q1-179758Z</pre>
             <small>03 / AI</small>
             <h3>What makes it useful</h3>
             <p>
-              LLM integration, retrieval, OCR, PyTorch, ONNX Runtime Web, WebGPU, model quantization
-              and evaluation.
+              LLM integration, retrieval, OCR, PyTorch, LLM pre-training, explainable AI (SHAP), ONNX Runtime Web, WebGPU, model quantization and statistical evaluation.
             </p>
           </div>
         </div>
       </section>
       <section id="opensource" class="pad">
-        <div class="tag role">Contributions / 03</div>
+        <div class="tag role">Contributions / 04</div>
         <h2>Open source<span>.</span></h2>
         <p class="focus">
           PhoneBox and Recordly merged four of my changes. In redis-py, I traced a slow shutdown to
@@ -667,7 +710,7 @@ Compact    K0Q1-179758Z</pre>
         </div>
       </section>
       <section class="pad" id="reading">
-        <div class="tag role">Reading / 04</div>
+        <div class="tag role">Reading / 05</div>
         <h2>Reading notes<span>.</span></h2>
         <p class="focus">
           I follow <a href="https://www.anthropic.com/research">Anthropic’s research</a> and
@@ -705,7 +748,7 @@ Compact    K0Q1-179758Z</pre>
         </div>
       </section>
       <section id="about" class="pad">
-        <div class="tag role">About / 05</div>
+        <div class="tag role">About / 06</div>
         <h2>Behind the work<span>.</span></h2>
         <div class="bio">
           <figure>
@@ -726,11 +769,11 @@ Compact    K0Q1-179758Z</pre>
             </p>
             <p>
               I graduate from Vignan’s Institute of Information Technology in May 2027 with a
-              computer science degree. I’m looking for AI Full-Stack Engineer internships and roles.
+              degree in Electronics and Computer Engineering. I’m looking for AI Full-Stack Engineer internships and roles.
               I’m also open to AI Engineer and Forward Deployed Engineer roles.
             </p>
             <p>
-              I reached the Smart India Hackathon national finals in 2025. At Indus Network, I
+              I reached the Smart India Hackathon national finals in 2025. I co-wrote a paper on explanation stability for WAMS 2027. It’s under review. I’m also building a hybrid language model from scratch. At Indus Network, I
               received the ADB Memorial Leadership Award for mentoring colleagues and sharing
               knowledge.
             </p>
@@ -740,7 +783,7 @@ Compact    K0Q1-179758Z</pre>
       </section>
 
       <section id="credentials" class="pad">
-        <div class="tag role">Credentials / 06</div>
+        <div class="tag role">Credentials / 07</div>
         <h2>Credentials<span>.</span></h2>
         <h3 class="academy">Claude Academy</h3>
         <div class="badges">
@@ -790,7 +833,7 @@ Compact    K0Q1-179758Z</pre>
       </section>
     </main>
     <footer id="contact" class="pad">
-      <div class="tag role">Contact / 07</div>
+      <div class="tag role">Contact / 08</div>
       <h2><img src="assets/1.jpeg" loading="lazy" alt="" />Let’s talk<span>.</span></h2>
       <a class="resume" href="mailto:jaswanthsrisai096@gmail.com">jaswanthsrisai096@gmail.com ↗</a>
       <form hidden id="contact-form" method="post" action="/api/contact">

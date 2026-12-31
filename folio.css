@@ -134,6 +134,7 @@ h3 {
   font-style: italic;
 }
 header {
+  flex-shrink: 0;
   border-bottom: 1px solid #303e2a42;
 }
 h1 {
@@ -239,7 +240,8 @@ footer {
 .progress {
   position: fixed;
   inset: 0 0 auto;
-  height: 3px;
+  height: 2px;
+  pointer-events: none;
   background: var(--accent);
   z-index: 10;
   transform-origin: left;
@@ -1588,4 +1590,99 @@ form div {
 #face-result {
   width: min(100%, 260px);
   margin-top: 1em;
+}
+
+@media (min-width: 721px) {
+  .hero {
+    height: auto;
+    min-height: max(100svh, 53vw, 710px);
+  }
+  .hero .intro { padding-block: 2vh 0; }
+  .hero .actions { margin-top: 3vh; }
+}
+
+/* Research results use the same editorial treatment as the project stories. */
+.research-intro {
+  max-width: min(44vw, 460px);
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.research article {
+  align-items: start;
+  padding-block: clamp(48px, 7vw, 120px);
+}
+.research article .story { min-width: 0; }
+.research article h3 { font-size: clamp(36px, 4vw, 70px); }
+.research details { margin: 0; }
+.research details + details { border-top: 0; }
+.research-credit { margin-top: 1.5em; font-size: 14px; }
+.research-stats {
+  display: grid;
+  align-content: center;
+  gap: clamp(24px, 3vw, 48px);
+  min-height: 430px;
+  padding: clamp(28px, 4vw, 65px);
+  background: var(--ink);
+  color: var(--paper);
+}
+.research-stats small { color: #eabf98; letter-spacing: .04em; text-transform: uppercase; }
+.research-stats div { border-top: 1px solid #e7dfce56; padding-top: 14px; }
+.research-stats b { display: block; font: italic clamp(36px, 4vw, 68px)/1.1 Georgia, serif; letter-spacing: -.05em; }
+.research-stats span { color: inherit; display: block; margin-top: 8px; font-size: 14px; line-height: 1.4; }
+@media (max-width: 720px) {
+  .research-intro { max-width: 100%; }
+  .research article { grid-template-columns: 1fr; gap: 30px; }
+  .research-stats { min-height: 0; }
+}
+
+/* Scroll-led details retain their final, readable layout without timeline support. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pad > .role::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: currentColor;
+      opacity: .26;
+      transform-origin: left;
+      animation: draw-divider cubic-bezier(.22,.66,.32,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .research-stats {
+      animation: research-arch cubic-bezier(.25,.7,.3,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .research-stats > div {
+      animation: research-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .research-stats > div:nth-of-type(2) { animation-range: entry 5% entry 80%; }
+    .research-stats > div:nth-of-type(3) { animation-range: entry 10% entry 85%; }
+    .research article:focus-within .research-stats,
+    .research article:focus-within .research-stats > div { animation: none; }
+    .capabilities > div:nth-child(2),
+    .badges a:nth-child(2),
+    .shelf .paper:nth-child(2) { animation-range: entry 5% cover 20%; }
+    .capabilities > div:nth-child(3),
+    .badges a:nth-child(3),
+    .shelf .paper:nth-child(3) { animation-range: entry 10% cover 24%; }
+    .badges a:nth-child(4) { animation-range: entry 15% cover 28%; }
+    :is(.capabilities, .badges, .shelf):focus-within > * { animation: none; }
+  }
+}
+@keyframes draw-divider {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes research-arch {
+  from { clip-path: inset(0 12% 12% round 48% 48% 0 0); }
+  to { clip-path: inset(0 round 0); }
+}
+@keyframes research-line {
+  from { opacity: .78; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
 }

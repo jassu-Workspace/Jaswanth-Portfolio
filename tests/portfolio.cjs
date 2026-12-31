@@ -25,6 +25,7 @@ async function run() {
       assert(links.includes("https://www.codechef.com/users/jaswanth_1004"));
       for (const slug of [
         "171-code",
+        "skimmer",
         "Komute-Local",
         "LightOCR-WeightSpace",
         "bolo-tutor",
@@ -35,8 +36,18 @@ async function run() {
         "authentitrace-image-forensics",
       ])
         assert(links.includes("https://github.com/jassu-Workspace/" + slug), slug);
-      for (const key of ["skills", "opensource", "reading", "credentials"])
+      for (const key of ["research", "skills", "opensource", "reading", "credentials"])
         assert(await page.locator("#" + key).isVisible(), key);
+      const research = page.locator("#research");
+      assert.equal(await research.locator("article").count(), 2);
+      assert.match(await research.innerText(), /WAMS 2027/i);
+      assert.match(await research.innerText(), /4\.5%[^]*seed 0/i);
+      const researchDetail = research.locator("details").first();
+      await researchDetail.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      assert(await researchDetail.evaluate((el) => el.open));
+      await page.keyboard.press("Enter");
+      assert.equal(await page.locator("nav a[href='#research']").count(), 1);
       assert.equal(await page.locator("#opensource a[data-merged]").count(), 4);
       assert.equal(await page.locator("#credentials a[href*='academy.claude.com']").count(), 4);
       assert(
@@ -51,6 +62,9 @@ async function run() {
         await summary.click();
         await page.keyboard.press("Escape");
         assert.equal(await page.locator(".menu[open]").count(), 0);
+        await summary.click();
+        await page.locator(".menu a[href='#research']").click();
+        assert.equal(new URL(page.url()).hash, "#research");
         await summary.click();
         await page.locator(".menu a[href='#reading']").click();
         assert.equal(new URL(page.url()).hash, "#reading");
@@ -267,7 +281,18 @@ async function run() {
         return getComputedStyle(label, "::after").clipPath;
       }, fraction);
     assert.notEqual(await chartFrame(0.91), await chartFrame(0.48));
+    const researchFrame = (fraction) =>
+      page.locator(".research-stats").first().evaluate(async (panel, fraction) => {
+        window.scrollBy({
+          top: panel.getBoundingClientRect().top - innerHeight * fraction,
+          behavior: "instant",
+        });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return getComputedStyle(panel).clipPath;
+      }, fraction);
+    assert.notEqual(await researchFrame(0.88), await researchFrame(0.22));
     await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await researchFrame(0.88), "none");
     assert.equal(await chartFrame(0.91), "none");
     assert.equal(await measure(0.85), "none");
     console.log("Scroll reveal and reduced motion PASS");
