@@ -256,7 +256,8 @@ async function run() {
     await direct.close();
     console.log("Intro and direct links PASS");
     await page.reload();
-    assert.equal(await opening.isVisible(), false);
+    assert(await opening.isVisible(), "Refresh should replay the intro");
+    await opening.waitFor({ state: "hidden", timeout: 2000 });
     const measure = async (fraction) =>
       page.evaluate(async (fraction) => {
         const article = document.querySelector("#komute");

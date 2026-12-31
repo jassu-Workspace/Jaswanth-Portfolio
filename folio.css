@@ -1686,3 +1686,25 @@ form div {
   from { opacity: .78; translate: 0 12px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+/* Scroll entry animations for browsers without scroll-driven CSS timelines. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports not (animation-timeline: view()) {
+    :is(.story, main h2, .capabilities > div, .badges a, .paper, .index-list a).scroll-enter {
+      animation: rise 0.8s cubic-bezier(0.22, 0.65, 0.28, 1);
+    }
+    #work .visual.scroll-enter {
+      animation: spread 1.05s cubic-bezier(0.22, 0.65, 0.28, 1);
+    }
+    .research-stats.scroll-enter {
+      animation: research-arch 1.05s cubic-bezier(0.25, 0.7, 0.3, 1);
+    }
+    .research-stats > div.scroll-enter {
+      animation: research-line 0.8s cubic-bezier(0.22, 0.65, 0.28, 1);
+    }
+    :is(#work article, .research article, .capabilities, .badges, .shelf, .index-list):focus-within .scroll-enter,
+    .scroll-enter:focus-visible {
+      animation: none;
+    }
+  }
+}

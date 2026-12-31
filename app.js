@@ -1,9 +1,41 @@
-// Skip the cover on repeat visits in this tab, even after navigating back from the PDF.
+// Replay the cover on a deliberate top-of-page refresh, while keeping return navigation immediate.
 try {
-  if (sessionStorage.getItem("folio-viewed")) document.documentElement.classList.add("returning");
+  const navigation = performance.getEntriesByType("navigation")[0];
+  const refreshAtTop = navigation?.type === "reload" && !location.hash && scrollY < 10;
+  if (sessionStorage.getItem("folio-viewed") && !refreshAtTop) {
+    document.documentElement.classList.add("returning");
+  }
   sessionStorage.setItem("folio-viewed", "1");
 } catch {
   // Storage can be disabled. The page still works without it.
+}
+
+// Provide entry motion where scroll-driven CSS animations are unavailable.
+if (!CSS.supports("animation-timeline: view()") && "IntersectionObserver" in window) {
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  const items = document.querySelectorAll(
+    "#work .visual, .research-stats, .story, main h2, .capabilities > div, .badges a, .paper, .index-list a, .research-stats > div",
+  );
+  let observer;
+  const updateMotion = () => {
+    observer?.disconnect();
+    for (const item of items) item.classList.remove("scroll-enter");
+    if (preference.matches) return;
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("scroll-enter");
+        } else if (entry.boundingClientRect.top >= innerHeight) {
+          // A reveal can briefly translate the element back below the viewport.
+          if (entry.target.getAnimations().some((a) => a.playState === "running")) continue;
+          entry.target.classList.remove("scroll-enter");
+        }
+      }
+    });
+    for (const item of items) observer.observe(item);
+  };
+  preference.addEventListener("change", updateMotion);
+  updateMotion();
 }
 
 const form = document.querySelector("#contact-form");
