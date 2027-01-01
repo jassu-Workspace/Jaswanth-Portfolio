@@ -547,6 +547,39 @@ nav {
   letter-spacing: -0.024em;
   text-wrap: pretty;
 }
+.now ul {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: #dddacb;
+}
+@media (min-width: 560px) {
+  .now ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) {
+  .now ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.now li {
+  border-top: 1px solid #dddacb55;
+  padding-top: 14px;
+}
+.now li strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: var(--paper);
+}
+.now li a {
+  color: inherit;
+}
 .now em {
   color: #f9b28d;
 }
